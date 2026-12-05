@@ -2,6 +2,10 @@
 
 A standalone phpMyAdmin 5.2 theme by [Mini Panel](https://mpanel.biz), a lightweight VPS control panel. Mini Panel is not required to use this theme.
 
+## Live demo
+
+Try [Harbor and Harbor Dark](https://pdm.mpanel.biz/) in a standalone phpMyAdmin installation. The demo signs in automatically to read-only sample data; no account is required. Use **Appearance settings → Theme** on the home page to switch palettes. The read-only configuration and demo notice belong to this demonstration site and are not included in the theme package.
+
 ## Install
 
 1. Copy the `harbor-dark` folder into phpMyAdmin's `themes/` directory.
