@@ -1,0 +1,10 @@
+{
+    "name": "Harbor",
+    "version": "1.0.0",
+    "description": "A light blue-and-ink theme with orange accents, local Geist fonts and Lucide icons.",
+    "author": "Mini Panel",
+    "url": "https://mpanel.biz",
+    "supports": [
+        "5.2"
+    ]
+}
