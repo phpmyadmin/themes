@@ -1,0 +1,8 @@
+{
+    "name": "Vellum",
+    "version": "0.1.4",
+    "description": "Material paper look based on Vellum: dark by default, light and auto, elevation, tinted icons",
+    "author": "lp177",
+    "url": "https://lp177.github.io/pma-vellum/",
+    "supports": ["5.2"]
+}
