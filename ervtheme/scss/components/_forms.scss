@@ -1,0 +1,75 @@
+.form-control, .form-select, select, textarea,
+input[type=text], input[type=password], input[type=number], input[type=date], input[type=search], input[type=email], input[type=url], input[type=file] {
+  color: var(--erv-text); background-color: var(--erv-field); border: 1px solid var(--erv-border-strong); border-radius: 6px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+
+  &:hover { border-color: var(--erv-faint); background-color: var(--erv-field); box-shadow: none; }
+  &:focus {
+    color: var(--erv-text); background-color: var(--erv-field); border-color: var(--erv-accent);
+    box-shadow: 0 0 0 3px var(--erv-accent-soft); outline: 0 !important;
+  }
+  &:disabled, &[disabled], &[readonly]:not(.datefield):not(.timefield):not(.datetimefield) {
+    color: var(--erv-muted); background-color: var(--erv-raised); border-color: var(--erv-border);
+  }
+}
+input:not(.form-control)[type=text], input:not(.form-control)[type=password], input:not(.form-control)[type=number], input:not(.form-control)[type=date] { padding: 4px 8px; }
+select:not(.form-select) { padding: 4px 6px; &[multiple] { background: var(--erv-field); } }
+.form-control, .form-select { padding-block: 0.3rem; }
+option { background: var(--erv-surface); color: var(--erv-text); }
+select[multiple] option { background: none; border-radius: 4px; padding: 2px 6px; }
+::placeholder { color: var(--erv-faint) !important; opacity: 1; }
+
+input[type=checkbox], input[type=radio] { accent-color: var(--erv-accent-solid); }
+input:not(.form-check-input)[type=checkbox], input:not(.form-check-input)[type=radio] { vertical-align: middle; margin-block: 0; }
+.form-check-input {
+  background-color: var(--erv-field); border-color: var(--erv-border-strong);
+  &:checked, &[type=checkbox]:indeterminate { background-color: var(--erv-accent-solid); border-color: var(--erv-accent-solid); }
+  &:focus { border-color: var(--erv-accent); box-shadow: 0 0 0 3px var(--erv-accent-soft); }
+}
+.input-group-text { color: var(--erv-muted); background: var(--erv-raised); border-color: var(--erv-border-strong); }
+
+// Buttons
+.btn { --bs-btn-font-weight: 500; --bs-btn-padding-y: 0.3rem; --bs-btn-padding-x: 0.75rem; --bs-btn-border-radius: 6px; .icon { margin-inline: 0 2px; } }
+
+.btn-primary {
+  --bs-btn-color: var(--erv-on-accent); --bs-btn-bg: var(--erv-accent-solid); --bs-btn-border-color: var(--erv-accent-solid);
+  --bs-btn-hover-color: var(--erv-on-accent); --bs-btn-hover-bg: var(--erv-accent-solid-hover); --bs-btn-hover-border-color: var(--erv-accent-solid-hover);
+  --bs-btn-active-color: var(--erv-on-accent); --bs-btn-active-bg: var(--erv-accent-solid-hover); --bs-btn-active-border-color: var(--erv-accent-solid-hover);
+  --bs-btn-disabled-color: var(--erv-faint); --bs-btn-disabled-bg: var(--erv-raised); --bs-btn-disabled-border-color: var(--erv-border);
+  .icon { background-color: currentColor; }
+}
+.btn-secondary, .btn-outline-secondary, .btn-outline-primary, .btn-light, .btn-outline-light, .btn-dark, .btn-info,
+input[type=button]:not(.btn), input[type=reset]:not(.btn), input[type=submit]:not(.btn) {
+  --bs-btn-color: var(--erv-text); --bs-btn-bg: var(--erv-surface); --bs-btn-border-color: var(--erv-border-strong);
+  --bs-btn-hover-color: var(--erv-text); --bs-btn-hover-bg: var(--erv-hover); --bs-btn-hover-border-color: var(--erv-border-strong);
+  --bs-btn-active-color: var(--erv-text); --bs-btn-active-bg: var(--erv-hover); --bs-btn-active-border-color: var(--erv-accent);
+  --bs-btn-disabled-color: var(--erv-faint); --bs-btn-disabled-bg: var(--erv-raised); --bs-btn-disabled-border-color: var(--erv-border);
+}
+input[type=button]:not(.btn), input[type=reset]:not(.btn), input[type=submit]:not(.btn) {
+  color: var(--erv-text); background: var(--erv-surface); border: 1px solid var(--erv-border-strong); border-radius: 6px; padding: 4px 12px; font-weight: 500;
+  &:hover { background: var(--erv-hover); }
+}
+.btn-danger, .btn-outline-danger {
+  --bs-btn-color: var(--erv-danger); --bs-btn-bg: var(--erv-danger-soft); --bs-btn-border-color: var(--erv-danger-line);
+  --bs-btn-hover-color: var(--erv-danger); --bs-btn-hover-bg: var(--erv-danger-soft); --bs-btn-hover-border-color: var(--erv-danger);
+  --bs-btn-active-color: var(--erv-danger); --bs-btn-active-bg: var(--erv-danger-soft); --bs-btn-active-border-color: var(--erv-danger);
+}
+.btn-link {
+  --bs-btn-color: var(--erv-accent); --bs-btn-hover-color: var(--erv-accent); --bs-btn-active-color: var(--erv-accent);
+  --bs-btn-disabled-color: var(--erv-faint);
+}
+.btn-close { filter: var(--erv-arrow-filter); }
+
+button.mult_submit, .checkall_box + label {
+  color: var(--erv-accent);
+  &:hover, &:focus { color: var(--erv-accent); }
+}
+
+.ui-datepicker-trigger { content: url("../img/icons/calendar.svg"); width: 16px; height: 16px; margin-inline-start: 4px; filter: var(--erv-arrow-filter); }
+.form-select { --bs-form-select-bg-img: var(--erv-select-arrow); }
+
+// One arrow for every dropdown, with room around it
+select:not([multiple]):not([size]), select[size="1"], .form-select:not([multiple]):not([size]) {
+  appearance: none; padding-inline-end: 1.9rem; background-image: var(--erv-select-arrow); background-repeat: no-repeat;
+  background-position: right 0.55rem center; background-size: 14px;
+}

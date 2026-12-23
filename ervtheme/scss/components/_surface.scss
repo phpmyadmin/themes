@@ -1,0 +1,120 @@
+// The sheet: depth, data cards and coral where it counts
+#page_content { margin: 1.1rem 1.25rem 0; }
+h2 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.025em; .icon { width: 20px; height: 20px; background-color: var(--erv-accent); } }
+
+.card, .pma-fieldset:not(.tblFooters), .result_query { border-radius: 12px; box-shadow: var(--erv-lift); }
+.card { --bs-card-border-radius: 12px; --bs-card-inner-border-radius: 11px; --bs-card-bg: var(--erv-card); }
+.pma-fieldset:not(.tblFooters) { background: var(--erv-card); .pma-fieldset { box-shadow: none; background: var(--erv-surface); } }
+.pma-fieldset.tblFooters { border-radius: 0 0 12px 12px; }
+.card .card { box-shadow: none; background: var(--erv-surface); }
+.card-header, .pma-fieldset > legend { letter-spacing: -0.01em; }
+.card-header:not(.accordion *)::before, .pma-fieldset > legend::before {
+  content: ""; display: inline-block; width: 4px; height: 0.95em; margin-inline-end: 9px; vertical-align: -0.12em; border-radius: 2px; background: var(--erv-accent-solid);
+}
+.pma-fieldset .pma-fieldset > legend::before { display: none; }
+
+.btn-primary {
+  color: var(--erv-on-accent); font-weight: 600;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.2), transparent 60%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 4px 12px -4px var(--erv-glow);
+  transition: transform 0.12s, box-shadow 0.15s;
+  &:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 8px 18px -5px var(--erv-accent-solid); }
+  &:active { transform: translateY(1px); }
+}
+.btn-secondary, .btn-outline-secondary { background-color: var(--erv-card); }
+
+// SQL sits on ink
+.result_query { background: var(--erv-card); }
+.result_query div.sqlOuter {
+  @include erv-ink;
+  background: var(--erv-sidebar); padding: 0.35rem 0.6rem; box-shadow: inset 3px 0 0 var(--erv-accent-solid);
+}
+.CodeMirror { @include erv-ink; background: #110e0e; border-color: var(--erv-border-strong); border-radius: 10px; }
+.CodeMirror-gutters { background: var(--erv-sidebar); }
+#pma_console .CodeMirror, .CodeMirror pre, .CodeMirror code { background: transparent; }
+.alert { border-radius: 10px; }
+
+// Data cards
+.table_results, #tablestructure, #table_index, .table.data, #table_columns, #tableuserrights, #serverVariables {
+  border-collapse: separate; border-spacing: 0; border: 1px solid var(--erv-border); border-radius: 10px; background: var(--erv-card); box-shadow: var(--erv-lift);
+  > thead > tr:first-child > :first-child { border-start-start-radius: 9px; }
+  > thead > tr:first-child > :last-child { border-start-end-radius: 9px; }
+  > tbody > tr:last-child > :first-child { border-end-start-radius: 9px; }
+  > tbody > tr:last-child > :last-child { border-end-end-radius: 9px; }
+  > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+}
+.table {
+  --bs-table-hover-bg: var(--erv-accent-soft);
+  > thead > tr > * { padding-block: 0.45rem; color: var(--erv-muted); a { color: inherit; } }
+}
+.table_results > thead > tr > th { color: var(--erv-text); }
+.table-striped > tbody > tr:nth-of-type(even) > * { --bs-table-bg-type: var(--erv-stripe); }
+.table-hover > tbody > tr:hover > :first-child, tr.marked > :first-child { box-shadow: inset 3px 0 0 var(--erv-accent-solid), inset 0 0 0 9999px var(--erv-accent-soft); }
+
+// Row actions stay quiet until you reach for them
+.table > tbody > tr > td {
+  > a:has(.icon), > .nowrap a, > a.dropdown-toggle, > .dropdown > a, > a:has(> .text-nowrap > .icon), .nowrap > a:has(.icon), li > a:has(.icon) {
+    color: var(--erv-muted); padding: 2px 5px; margin-inline: -3px; border-radius: 6px; transition: background 0.12s, color 0.12s;
+    &:hover { color: var(--erv-text); background: var(--erv-hover); text-decoration: none; }
+    &:hover:has(.ic_b_drop, .ic_b_empty, .ic_b_deltbl) { color: var(--erv-danger); background: var(--erv-danger-soft); }
+  }
+}
+button.mult_submit { color: var(--erv-text); border-radius: 6px; padding: 4px 8px; .text-nowrap { color: inherit; } &:hover { background: var(--erv-hover); text-decoration: none; } }
+.checkall_box + label { color: var(--erv-muted); }
+
+.nav-pills { border-radius: 10px; .nav-link { border-radius: 8px; padding: 5px 14px; &.active { box-shadow: var(--erv-lift); .icon { background-color: var(--erv-accent); } } } }
+
+// Table names read as text first, links second
+.table > tbody > tr > th > a, #structureTable tbody th a { color: var(--erv-text); &:hover { color: var(--erv-accent); } }
+
+h1, h2, .card-header, .pma-fieldset > legend, .modal-title { font-family: $erv-display; font-weight: 700; }
+.card-header, .pma-fieldset > legend, .modal-title { font-size: 1rem; }
+
+// Home: a boat at dusk, with the cards coming up out of the water
+#maincontainer { position: relative; margin: -1.1rem -1.25rem 0; padding: 232px 1.25rem 0 !important; }
+#maincontainer::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 330px; border-start-start-radius: 14px; pointer-events: none;
+  /*!rtl:ignore*/
+  background:
+    url("../img/ervtheme-hero.svg") right 0 top 14px / auto 316px no-repeat,
+    radial-gradient(620px 340px at calc(100% - 205px) 45%, rgba(255, 129, 114, 0.34), transparent 72%),
+    linear-gradient(#0d0a0a, #1f1213);
+}
+#maincontainer > * { position: relative; }
+#maincontainer .card { box-shadow: var(--erv-lift), 0 18px 40px -24px rgba(0, 0, 0, 0.55); transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s; &:hover { transform: translateY(-2px); border-color: var(--erv-border-strong); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes erv-rise { from { opacity: 0; transform: translateY(18px); } }
+  #maincontainer .card { animation: erv-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #maincontainer .card:nth-of-type(2) { animation-delay: 0.07s; }
+  #maincontainer .card:nth-of-type(3) { animation-delay: 0.14s; }
+
+  // The sun sets as you scroll
+  @supports (animation-timeline: scroll()) {
+    @keyframes erv-set { to { /*!rtl:ignore*/ background-position: right 0 top 150px, 0 0, 0 0; } }
+    #maincontainer::before { animation: erv-set linear both; animation-timeline: scroll(root); animation-range: 0 330px; }
+  }
+}
+
+// Login: the same scene, full screen
+body#loginform {
+  @include erv-ink;
+  padding-top: 5vh;
+  background:
+    radial-gradient(60% 480px at 50% 60px, rgba(255, 129, 114, 0.3), transparent 75%),
+    linear-gradient(#0d0a0a, #1f1213) fixed;
+  a.logo { height: 270px; background: url("../img/ervtheme-sail.svg") center / 270px no-repeat; img { opacity: 0; } }
+  h1 { margin: 0 0 1.2rem; font-size: 1.75rem; font-weight: 700; color: var(--erv-text); letter-spacing: -0.03em; }
+  .card { background: var(--erv-bg); border-color: var(--erv-border-strong); }
+}
+
+@media (max-width: 768px) {
+  #page_content { margin-inline: 0.7rem; }
+  #maincontainer { margin-inline: -0.7rem; padding: 150px 0.7rem 0 !important; }
+  #maincontainer::before { height: 230px; background-size: auto 220px, auto, auto; }
+}
+@media print { #maincontainer { padding-top: 0 !important; } #maincontainer::before { display: none; } }
+
+.table_results > tbody > tr > td:not(.data) a:has(.icon), .table > tbody > tr > td a.dropdown-toggle, .table > tbody > tr > td .dropdown > a { color: var(--erv-muted); &:hover { color: var(--erv-text); } }
+.table > tbody > tr > td .dropdown > .btn-link.dropdown-toggle { color: var(--erv-muted); &:hover, &.show { color: var(--erv-text); } }
+.table > tbody > tr > td .dropdown-menu li > a.dropdown-item:has(.icon) { margin: 0; padding: 5px 12px; border-radius: 0; color: var(--erv-text); }

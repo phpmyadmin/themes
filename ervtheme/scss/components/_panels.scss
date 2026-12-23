@@ -1,0 +1,53 @@
+.card {
+  --bs-card-bg: var(--erv-surface); --bs-card-color: var(--erv-text); --bs-card-border-color: var(--erv-border); --bs-card-cap-bg: transparent;
+  --bs-card-cap-color: var(--erv-text); --bs-card-title-color: var(--erv-text); --bs-card-border-radius: 8px;
+  margin-block: 0.75rem;
+}
+.card-header { font-weight: 600; font-size: 0.875rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--erv-border); }
+.card-footer, .tblFooters, .pma-fieldset.tblFooters { color: var(--erv-text); background: var(--erv-raised); border-top: 1px solid var(--erv-border); }
+
+.pma-fieldset {
+  margin-top: 1rem; padding: 0.75rem 1rem; background: var(--erv-surface); border: 1px solid var(--erv-border); border-radius: 8px;
+  .pma-fieldset { background: none; border-color: var(--erv-border); }
+  legend {
+    float: inline-start; width: 100%; box-shadow: none; margin: 0 0 0.6rem; padding: 0; background: none; border: 0; color: var(--erv-text); font-weight: 600; font-size: 0.875rem;
+    + *, ~ table, ~ .table-responsive, ~ .responsivetable, ~ .jsresponsive { clear: both; }
+  }
+  &.tblFooters { margin-top: -1px; padding-block: 0.6rem; border-radius: 0 0 8px 8px; }
+}
+
+.alert {
+  --bs-alert-padding-y: 0.55rem; --bs-alert-padding-x: 0.8rem; --bs-alert-margin-bottom: 0.6rem; --bs-alert-border-radius: 8px;
+  color: var(--erv-text);
+  @each $n, $t in (primary: accent, info: accent, success: success, warning: warning, danger: danger) {
+    &.alert-#{$n} { background: var(--erv-#{$t}-soft); border-color: var(--erv-#{$t}-line); > .icon, > img.icon { background-color: var(--erv-#{$t}); } }
+  }
+}
+.error, div.error { color: var(--erv-text); background: var(--erv-danger-soft); border-color: var(--erv-danger-line) !important; border-radius: 8px; padding: 0.55rem 0.8rem; }
+.confirmation { color: var(--erv-text); background: var(--erv-warning-soft); }
+
+.list-group {
+  --bs-list-group-bg: transparent; --bs-list-group-color: var(--erv-text); --bs-list-group-border-color: var(--erv-border);
+  --bs-list-group-action-hover-bg: var(--erv-hover); --bs-list-group-action-hover-color: var(--erv-text); --bs-list-group-action-color: var(--erv-text);
+  --bs-list-group-active-bg: var(--erv-accent-solid); --bs-list-group-active-border-color: var(--erv-accent-solid);
+}
+.accordion {
+  --bs-accordion-bg: var(--erv-surface); --bs-accordion-color: var(--erv-text); --bs-accordion-border-color: var(--erv-border);
+  --bs-accordion-btn-color: var(--erv-text); --bs-accordion-active-color: var(--erv-text); --bs-accordion-active-bg: var(--erv-raised);
+}
+.badge { font-weight: 500; }
+
+// Query box: message, SQL and its links read as one block
+.result_query {
+  margin-top: 0.75rem !important; border: 1px solid var(--erv-border); border-radius: 8px; overflow: hidden; background: var(--erv-surface);
+  .alert { margin: 0; border-width: 0 0 1px; border-radius: 0; }
+  div.sqlOuter { background: none; color: var(--erv-text); padding: 0.7rem 0.8rem; margin: 0; }
+}
+div.tools {
+  margin: 0; padding: 0.35rem 0.8rem; color: var(--erv-muted); background: none; border-top: 1px solid var(--erv-border); border-radius: 0; font-size: 0.75rem;
+  a, a:link, a:visited { color: var(--erv-muted) !important; font-weight: 500; }
+  a:hover { color: var(--erv-accent) !important; }
+  form, div { display: inline; }
+  label { color: var(--erv-muted); margin-inline-end: 0.6em; }
+}
+.accordion-button::after { filter: var(--erv-arrow-filter); }

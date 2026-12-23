@@ -1,0 +1,63 @@
+// The ink frame: sidebar + top bar, with the page as a sheet tucked under its corner
+#pma_navigation, #floating_menubar, #pma_console { @include erv-ink; }
+
+#pma_navigation {
+  background:
+    radial-gradient(130% 260px at 0 0, var(--erv-glow), transparent 70%),
+    var(--erv-sidebar);
+}
+#pma_navigation_header { position: relative; }
+#pma_navigation_header::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 150px; pointer-events: none;
+  background: radial-gradient(var(--erv-accent-line) 1px, transparent 1.4px) 0 0 / 9px 9px;
+  mask: linear-gradient(150deg, #000, transparent 55%);
+}
+#pma_navigation_header > * { position: relative; }
+#pma_navigation_resizer { background: transparent; }
+
+#pma_navigation_collapser { background: transparent; border: 0; color: #afa29e; &:hover { color: #fff; background: rgba(255, 255, 255, 0.1); } }
+
+#floating_menubar {
+  background: var(--erv-sidebar); border: 0; padding-top: 2px;
+  &::after {
+    content: ""; position: absolute; top: 100%; left: 0; width: 14px; height: 14px; pointer-events: none;
+    border-top-left-radius: 14px; box-shadow: -5px -5px 0 5px #0d0a0a; clip-path: inset(0);
+  }
+}
+.breadcrumb-navbar, #topmenucontainer .navbar { background: none !important; }
+#page_nav_icons { @include erv-ink; a:hover { background: var(--erv-hover); border-radius: 6px; } }
+
+// Tabs: the active one is part of the page below it
+#topmenucontainer { padding: 4px 24px 0 14px; }
+#topmenu {
+  > .nav-item { margin-inline-end: 2px; }
+  > .nav-item > .nav-link {
+    padding: 8px 13px 9px; border-radius: 9px 9px 0 0; transition: background 0.15s, color 0.15s;
+    &::after { display: none; }
+    &:hover { background: var(--erv-raised); }
+  }
+}
+@media (min-width: 992px) {
+  #topmenu > .nav-item.active > .nav-link {
+    color: var(--erv-page-text); background: var(--erv-page); font-weight: 600;
+    .icon { background-color: var(--erv-accent-solid); }
+    &::before { content: ""; position: absolute; inset: 0 13px auto; height: 3px; border-radius: 0 0 3px 3px; background: var(--erv-accent-solid); }
+  }
+}
+
+// Tree
+#pma_navigation_tree {
+  a.hover_show_full { padding-block: 1px; border-radius: 5px; }
+  .ic_s_db, .ic_database { background-color: var(--erv-accent); }
+  li.selected > a.hover_show_full, li.selected > div + a {
+    color: #fff; background: linear-gradient(90deg, var(--erv-glow), transparent); box-shadow: inset 2px 0 0 var(--erv-accent-solid); padding-inline: 8px;
+  }
+  li.activePointer { background: none; > a.hover_show_full { color: var(--erv-accent); } }
+}
+.pma_quick_warp .drop_button { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
+
+#pma_console {
+  .toolbar { background: var(--erv-sidebar); }
+  .toolbar.collapsed:not(:hover) { border-color: var(--erv-border-strong); }
+  .content, .content.console_dark_theme { background: var(--erv-sidebar); }
+}

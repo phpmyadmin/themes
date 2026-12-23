@@ -1,0 +1,172 @@
+// Lucide icons (lucide.dev, ISC licence), drawn as masks so they follow the theme colours.
+
+.icon {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0 !important;
+  vertical-align: -3px;
+  background-color: var(--erv-icon);
+  background-image: none;
+  mask: center / contain no-repeat;
+  transition: background-color 0.12s;
+}
+
+.icon_fulltext { width: 50px; height: 19px; }
+
+.ic_b_tblanalyse, .ic_s_status { mask-image: url("../img/icons/activity.svg"); }
+.ic_s_desc { mask-image: url("../img/icons/arrow-down.svg"); }
+.ic_s_asc { mask-image: url("../img/icons/arrow-up.svg"); }
+.ic_s_asci, .ic_s_sortable { mask-image: url("../img/icons/arrow-up-down.svg"); }
+.ic_asc_order { mask-image: url("../img/icons/arrow-up-narrow-wide.svg"); }
+.ic_s_top { mask-image: url("../img/icons/arrow-up-to-line.svg"); }
+.ic_s_notice { mask-image: url("../img/icons/bell.svg"); }
+.ic_b_column_add { mask-image: url("../img/icons/between-vertical-start.svg"); }
+.ic_b_docs { mask-image: url("../img/icons/book-open.svg"); }
+.ic_b_sqldoc { mask-image: url("../img/icons/book-open-text.svg"); }
+.ic_b_bookmark { mask-image: url("../img/icons/bookmark.svg"); }
+.ic_b_routines { mask-image: url("../img/icons/braces.svg"); }
+.ic_b_calendar { mask-image: url("../img/icons/calendar.svg"); }
+.ic_b_events { mask-image: url("../img/icons/calendar-clock.svg"); }
+.ic_b_event_add { mask-image: url("../img/icons/calendar-plus.svg"); }
+.ic_b_chart { mask-image: url("../img/icons/chart-column.svg"); }
+.ic_b_dbstatistics { mask-image: url("../img/icons/chart-pie.svg"); }
+.ic_b_minus { mask-image: url("../img/icons/chevron-down.svg"); }
+.ic_b_left, .ic_b_prevpage, .ic_bd_prevpage { mask-image: url("../img/icons/chevron-left.svg"); }
+.ic_b_nextpage, .ic_b_plus, .ic_b_right, .ic_bd_nextpage { mask-image: url("../img/icons/chevron-right.svg"); }
+.ic_b_firstpage, .ic_bd_firstpage { mask-image: url("../img/icons/chevrons-left.svg"); }
+.ic_b_lastpage, .ic_bd_lastpage { mask-image: url("../img/icons/chevrons-right.svg"); }
+.ic_s_really { mask-image: url("../img/icons/circle-alert.svg"); }
+.ic_s_okay, .ic_s_success { mask-image: url("../img/icons/circle-check.svg"); }
+.ic_b_help, .ic_b_sqlhelp { mask-image: url("../img/icons/circle-question-mark.svg"); }
+.ic_s_cancel, .ic_s_cancel2, .ic_s_error { mask-image: url("../img/icons/circle-x.svg"); }
+.ic_b_report { mask-image: url("../img/icons/clipboard-list.svg"); }
+.ic_php_sym { mask-image: url("../img/icons/code-xml.svg"); }
+.ic_b_props, .ic_centralColumns { mask-image: url("../img/icons/columns-3.svg"); }
+.ic_s_replication { mask-image: url("../img/icons/copy.svg"); }
+.ic_b_engine, .ic_s_process { mask-image: url("../img/icons/cpu.svg"); }
+.ic_b_sdb, .ic_database, .ic_s_db { mask-image: url("../img/icons/database.svg"); }
+.ic_item { mask-image: url("../img/icons/dot.svg"); }
+.ic_b_export, .ic_b_tblexport, .ic_bd_export { mask-image: url("../img/icons/download.svg"); }
+.ic_b_more, .ic_more { mask-image: url("../img/icons/ellipsis.svg"); }
+.ic_b_empty, .ic_bd_empty { mask-image: url("../img/icons/eraser.svg"); }
+.ic_b_view, .ic_eye, .ic_show { mask-image: url("../img/icons/eye.svg"); }
+.ic_eye_grey, .ic_hide { mask-image: url("../img/icons/eye-off.svg"); }
+.ic_b_docsql, .ic_b_routine_add, .ic_bd_routine_add { mask-image: url("../img/icons/file-code.svg"); }
+.ic_new_data, .ic_new_data_hovered, .ic_new_data_selected, .ic_new_data_selected_hovered { mask-image: url("../img/icons/file-plus.svg"); }
+.ic_b_pdfdoc { mask-image: url("../img/icons/file-text.svg"); }
+.ic_b_unique, .ic_bd_unique { mask-image: url("../img/icons/fingerprint.svg"); }
+.ic_b_tbloptimize { mask-image: url("../img/icons/gauge.svg"); }
+.ic_b_relations { mask-image: url("../img/icons/git-fork.svg"); }
+.ic_b_globe { mask-image: url("../img/icons/globe.svg"); }
+.ic_b_newtbl, .ic_b_snewtbl, .ic_b_table_add { mask-image: url("../img/icons/grid-2x2-plus.svg"); }
+.ic_b_versions { mask-image: url("../img/icons/history.svg"); }
+.ic_b_home { mask-image: url("../img/icons/house.svg"); }
+.ic_b_saveimage { mask-image: url("../img/icons/image-down.svg"); }
+.ic_s_info { mask-image: url("../img/icons/info.svg"); }
+.ic_b_primary, .ic_bd_primary, .ic_s_passwd { mask-image: url("../img/icons/key-round.svg"); }
+.ic_s_lang { mask-image: url("../img/icons/languages.svg"); }
+.ic_normalize { mask-image: url("../img/icons/layers.svg"); }
+.ic_new_struct, .ic_new_struct_hovered, .ic_new_struct_selected, .ic_new_struct_selected_hovered { mask-image: url("../img/icons/layout-grid.svg"); }
+.ic_b_tipp, .ic_lightbulb { mask-image: url("../img/icons/lightbulb.svg"); }
+.ic_lightbulb_off { mask-image: url("../img/icons/lightbulb-off.svg"); }
+.ic_s_link { mask-image: url("../img/icons/link.svg"); }
+.ic_b_select, .ic_bd_select { mask-image: url("../img/icons/list-checks.svg"); }
+.ic_s_collapseall { mask-image: url("../img/icons/list-collapse.svg"); }
+.ic_b_index, .ic_bd_index { mask-image: url("../img/icons/list-ordered.svg"); }
+.ic_b_index_add { mask-image: url("../img/icons/list-plus.svg"); }
+.ic_b_insrow, .ic_bd_insrow { mask-image: url("../img/icons/copy-plus.svg"); }
+.ic_ajax_clock_small { mask-image: url("../img/icons/loader-circle.svg"); }
+.ic_s_lock { mask-image: url("../img/icons/lock.svg"); }
+.ic_s_unlock { mask-image: url("../img/icons/lock-open.svg"); }
+.ic_s_loggoff { mask-image: url("../img/icons/log-out.svg"); }
+.ic_b_spatial, .ic_bd_spatial { mask-image: url("../img/icons/map.svg"); }
+.ic_b_comment { mask-image: url("../img/icons/message-square.svg"); }
+.ic_b_move { mask-image: url("../img/icons/move.svg"); }
+.ic_s_theme { mask-image: url("../img/icons/palette.svg"); }
+.ic_pause { mask-image: url("../img/icons/pause.svg"); }
+.ic_b_edit, .ic_b_inline_edit, .ic_bd_edit { mask-image: url("../img/icons/pencil.svg"); }
+.ic_play { mask-image: url("../img/icons/play.svg"); }
+.ic_b_newdb, .ic_centralColumns_add { mask-image: url("../img/icons/plus.svg"); }
+.ic_b_print { mask-image: url("../img/icons/printer.svg"); }
+.ic_b_plugin { mask-image: url("../img/icons/puzzle.svg"); }
+.ic_s_sync { mask-image: url("../img/icons/refresh-ccw.svg"); }
+.ic_s_reload { mask-image: url("../img/icons/refresh-cw.svg"); }
+.ic_b_find_replace { mask-image: url("../img/icons/replace.svg"); }
+.ic_b_save { mask-image: url("../img/icons/save.svg"); }
+.ic_b_view_add, .ic_b_views, .ic_s_views { mask-image: url("../img/icons/scan-eye.svg"); }
+.ic_b_search { mask-image: url("../img/icons/search.svg"); }
+.ic_s_host { mask-image: url("../img/icons/server.svg"); }
+.ic_s_cog { mask-image: url("../img/icons/settings.svg"); }
+.ic_s_rights { mask-image: url("../img/icons/shield-check.svg"); }
+.ic_s_vars { mask-image: url("../img/icons/sliders-horizontal.svg"); }
+.ic_b_sql { mask-image: url("../img/icons/square-code.svg"); }
+.ic_console { mask-image: url("../img/icons/square-terminal.svg"); }
+.ic_b_favorite, .ic_b_no_favorite { mask-image: url("../img/icons/star.svg"); }
+.ic_b_browse, .ic_b_sbrowse, .ic_bd_browse, .ic_bd_sbrowse { mask-image: url("../img/icons/table.svg"); }
+.ic_s_tbl { mask-image: url("../img/icons/table-2.svg"); }
+.ic_s_partialtext { mask-image: url("../img/icons/text.svg"); }
+.ic_b_rename { mask-image: url("../img/icons/text-cursor-input.svg"); }
+.ic_b_deltbl, .ic_b_drop, .ic_bd_deltbl, .ic_bd_drop, .ic_centralColumns_delete, .ic_col_drop, .ic_db_drop { mask-image: url("../img/icons/trash-2.svg"); }
+.ic_s_attention { mask-image: url("../img/icons/triangle-alert.svg"); }
+.ic_b_undo { mask-image: url("../img/icons/undo-2.svg"); }
+.ic_s_unlink { mask-image: url("../img/icons/unlink.svg"); }
+.ic_b_import, .ic_b_tblimport { mask-image: url("../img/icons/upload.svg"); }
+.ic_b_usrcheck { mask-image: url("../img/icons/user-check.svg"); }
+.ic_b_usredit { mask-image: url("../img/icons/user-pen.svg"); }
+.ic_b_usradd { mask-image: url("../img/icons/user-plus.svg"); }
+.ic_b_usrdrop { mask-image: url("../img/icons/user-x.svg"); }
+.ic_b_group, .ic_b_usrlist { mask-image: url("../img/icons/users.svg"); }
+.ic_b_ftext, .ic_bd_ftext, .ic_s_fulltext { mask-image: url("../img/icons/whole-word.svg"); }
+.ic_b_trigger_add, .ic_b_triggers { mask-image: url("../img/icons/workflow.svg"); }
+.ic_b_tblops { mask-image: url("../img/icons/wrench.svg"); }
+.ic_b_close { mask-image: url("../img/icons/x.svg"); }
+
+// Colour only where it carries meaning
+.ic_b_deltbl,
+.ic_b_drop,
+.ic_b_empty,
+.ic_b_usrdrop,
+.ic_centralColumns_delete,
+.ic_col_drop,
+.ic_db_drop,
+.ic_s_cancel,
+.ic_s_error { background-color: var(--erv-danger); }
+.ic_b_favorite,
+.ic_b_primary,
+.ic_b_tipp,
+.ic_lightbulb,
+.ic_s_attention,
+.ic_s_notice,
+.ic_s_really { background-color: var(--erv-warning); }
+.ic_b_usrcheck,
+.ic_s_okay,
+.ic_s_success { background-color: var(--erv-success); }
+.ic_bd_browse,
+.ic_bd_deltbl,
+.ic_bd_drop,
+.ic_bd_edit,
+.ic_bd_empty,
+.ic_bd_export,
+.ic_bd_firstpage,
+.ic_bd_ftext,
+.ic_bd_index,
+.ic_bd_insrow,
+.ic_bd_lastpage,
+.ic_bd_nextpage,
+.ic_bd_prevpage,
+.ic_bd_primary,
+.ic_bd_routine_add,
+.ic_bd_sbrowse,
+.ic_bd_select,
+.ic_bd_spatial,
+.ic_bd_unique,
+.ic_b_no_favorite,
+.ic_eye_grey,
+.ic_lightbulb_off { background-color: var(--erv-faint); }
+
+a:hover > .icon:not([class*="ic_bd_"]):not(.ic_b_drop):not(.ic_b_deltbl):not(.ic_b_empty),
+button:hover > .icon:not([class*="ic_bd_"]):not(.ic_b_drop):not(.ic_b_deltbl):not(.ic_b_empty) { background-color: currentColor; }
+.ic_ajax_clock_small { animation: erv-spin 0.9s linear infinite; }
+@keyframes erv-spin { to { transform: rotate(360deg); } }
+.ic_window-new { mask-image: url("../img/icons/external-link.svg"); }
