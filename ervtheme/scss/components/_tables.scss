@@ -1,0 +1,69 @@
+.table {
+  --bs-table-bg: transparent; --bs-table-color: var(--erv-text); --bs-table-border-color: var(--erv-border);
+  --bs-table-striped-bg: transparent; --bs-table-striped-color: var(--erv-text);
+  --bs-table-hover-bg: var(--erv-raised); --bs-table-hover-color: var(--erv-text);
+  --bs-table-active-bg: var(--erv-accent-soft); --bs-table-active-color: var(--erv-text);
+  color: var(--erv-text); border-color: var(--erv-border); caption-side: top; font-variant-numeric: tabular-nums;
+
+  > :not(caption) > * > * { border-bottom: 1px solid var(--erv-border); vertical-align: middle; }
+  > :not(:first-child) { border-top: 0; }
+
+  > thead > tr > th, > thead > tr > td, > tbody > tr > th:not([scope=row]):not(:first-child) { font-weight: 600; }
+  > thead > tr > * {
+    background: var(--erv-raised); border-bottom-color: var(--erv-border-strong); white-space: nowrap; font-size: 0.75rem;
+  }
+  caption {
+    padding: 0.5rem 0.6rem; color: var(--erv-text); font-weight: 600; text-align: start; background: none;
+  }
+}
+.table-light, .table-dark, .table-secondary { --bs-table-bg: var(--erv-raised); --bs-table-color: var(--erv-text); --bs-table-border-color: var(--erv-border); color: var(--erv-text); }
+@each $n, $t in (primary: accent, info: accent, success: success, warning: warning, danger: danger) {
+  .table-#{$n} { --bs-table-bg: var(--erv-#{$t}-soft); --bs-table-color: var(--erv-text); --bs-table-hover-bg: var(--erv-#{$t}-soft); color: var(--erv-text); }
+}
+
+// Clicked rows
+tr.marked > *, .table tr.marked > *, .table-hover > tbody > tr.marked:hover > * {
+  --bs-table-bg-state: var(--erv-accent-soft); --bs-table-color-state: var(--erv-text);
+  > a { color: var(--erv-accent); }
+}
+
+// Query results: data reads as data
+.table_results {
+  > tbody > tr > td.data { font-family: $font-family-monospace; font-size: 0.75rem; }
+  td.null { font-style: normal; color: var(--erv-faint) !important; font-size: 0.6875rem; letter-spacing: 0.02em; }
+  th.draggable a, th a { color: var(--erv-text); &:hover { color: var(--erv-accent); text-decoration: none; } }
+  th.condition, td.condition { border-color: var(--erv-accent-line) !important; }
+  .column_action, th small { color: var(--erv-muted); }
+}
+td.null { color: var(--erv-faint) !important; }
+.tblcomment { color: var(--erv-muted); }
+
+.navigation {
+  margin: 0.6rem 0; padding: 0; background: none; border-radius: 0;
+  > tbody > tr > td, td { padding-block: 0; color: var(--erv-text); }
+  label { color: var(--erv-text); }
+  input[type=submit], .btn-link {
+    color: var(--erv-text); padding: 4px 9px; background: none; border-radius: 6px; border: 0; font-weight: 500;
+    &:hover { color: var(--erv-text); background: var(--erv-hover); }
+  }
+  input.edit_mode_active { color: var(--erv-accent); background: var(--erv-accent-soft); }
+}
+.navigation_separator { color: var(--erv-border-strong); font-weight: 300; font-size: 1.1em; }
+
+.cEdit {
+  .edit_area { border: 1px solid var(--erv-border-strong); border-radius: 8px; background: var(--erv-surface); box-shadow: var(--erv-shadow); }
+  input[type=text], .edit_box { background: var(--erv-field); border-color: var(--erv-accent); font-family: $font-family-monospace; }
+  .cell_edit_hint, .goto_link { color: var(--erv-muted); background: none; }
+}
+.cPointer { filter: var(--erv-arrow-filter); }
+.cCpy, .cRsz, .dHint { color: var(--erv-text); background: var(--erv-surface); }
+.showAllColBtn:hover { background: var(--erv-hover); }
+.cList { background: var(--erv-surface); border: 1px solid var(--erv-border-strong); border-radius: 8px; color: var(--erv-text); box-shadow: var(--erv-shadow); }
+
+.pagination {
+  --bs-pagination-color: var(--erv-accent); --bs-pagination-bg: var(--erv-surface); --bs-pagination-border-color: var(--erv-border);
+  --bs-pagination-hover-color: var(--erv-accent); --bs-pagination-hover-bg: var(--erv-hover); --bs-pagination-hover-border-color: var(--erv-border-strong);
+  --bs-pagination-active-bg: var(--erv-accent-solid); --bs-pagination-active-border-color: var(--erv-accent-solid);
+  --bs-pagination-disabled-color: var(--erv-faint); --bs-pagination-disabled-bg: transparent; --bs-pagination-disabled-border-color: var(--erv-border);
+}
+.navigation input.filter_rows { margin-inline-end: 1rem; }

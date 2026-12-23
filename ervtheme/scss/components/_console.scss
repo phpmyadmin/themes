@@ -1,0 +1,26 @@
+#pma_console {
+  .toolbar {
+    padding: 3px 6px; color: var(--erv-text); background: var(--erv-raised); border-top: 1px solid var(--erv-border); font-size: 0.75rem;
+    &.collapsed:not(:hover) { border: 1px solid var(--erv-border); border-width: 1px 1px 0 0; border-radius: 0 6px 0 0; }
+    .button, .text { padding: 1px 7px; border-radius: 4px; }
+    .button.active { color: var(--erv-text); background: var(--erv-accent-soft); }
+  }
+  .switch_button { border-radius: 4px; }
+  .toolbar .button:hover, .switch_button:hover, .message span.action:hover { background: var(--erv-hover); }
+
+  .content, .content.console_dark_theme {
+    color: var(--erv-text); background: var(--erv-bg); border-top-color: var(--erv-border);
+    .CodeMirror-wrap { color: var(--erv-text); background: transparent; }
+    .CodeMirror-cursor { border-color: var(--erv-text); }
+    .action_content { color: var(--erv-text); }
+    .message { border-color: var(--erv-border); }
+    .cm-keyword { color: var(--erv-syn-keyword); }
+  }
+  .CodeMirror { border: 0; border-radius: 0; box-shadow: none; }
+  .message, .query_input { font-family: $font-family-monospace; }
+  .message .action_content { background: var(--erv-raised); border-color: var(--erv-border); border-start-end-radius: 6px; font-family: $font-family-base; }
+  .message .text { background: none; }
+  .message .bookmark_label { color: var(--erv-accent); background: var(--erv-accent-soft); &.shared { color: var(--erv-success); background: var(--erv-success-soft); } }
+  .mid_layer { background: var(--erv-overlay); }
+  .card { margin: 0; border-radius: 0; background: var(--erv-surface); }
+}

@@ -1,0 +1,184 @@
+// Every colour in the theme comes from this file.
+
+$erv-accents: (
+  coral: (light: #b23f33, light-solid: #ff8172, dark: #ff9486, dark-solid: #ff8172, on: #2a0f0b),
+  cobalt: (light: #2f50d8, light-solid: #3557e6, dark: #93abff, dark-solid: #4263eb, on: #fff),
+  jade: (light: #0b7355, light-solid: #0b7a5a, dark: #5fd3ab, dark-solid: #0f7f5f, on: #fff),
+  plum: (light: #8c2f96, light-solid: #96369f, dark: #e3a1ea, dark-solid: #9c3ba6, on: #fff),
+);
+
+$erv-a: map-get($erv-accents, $erv-accent);
+
+@mixin erv-shared($accent, $solid) {
+  --erv-accent: #{$accent};
+  --erv-accent-solid: #{$solid};
+  --erv-accent-solid-hover: #{mix(if(map-get($erv-a, on) == #fff, #000, #fff), $solid, 14%)};
+  --erv-glow: #{rgba($solid, 0.28)};
+  --erv-on-accent: #{map-get($erv-a, on)};
+
+  --bs-body-color: var(--erv-text);
+  --bs-body-bg: var(--erv-bg);
+  --bs-emphasis-color: var(--erv-text);
+  --bs-heading-color: var(--erv-text);
+  --bs-secondary-color: var(--erv-muted);
+  --bs-secondary-bg: var(--erv-raised);
+  --bs-tertiary-color: var(--erv-muted);
+  --bs-tertiary-bg: var(--erv-surface);
+  --bs-border-color: var(--erv-border);
+  --bs-border-color-translucent: var(--erv-border);
+  --bs-link-color: #{$accent};
+  --bs-link-hover-color: #{$accent};
+  --bs-link-color-rgb: #{red($accent)}, #{green($accent)}, #{blue($accent)};
+  --bs-link-hover-color-rgb: #{red($accent)}, #{green($accent)}, #{blue($accent)};
+  --bs-code-color: var(--erv-syn-keyword);
+  --bs-highlight-bg: var(--erv-warning-soft);
+  --bs-highlight-color: var(--erv-text);
+  --bs-form-valid-color: var(--erv-success);
+  --bs-form-invalid-color: var(--erv-danger);
+  --bs-form-valid-border-color: var(--erv-success);
+  --bs-form-invalid-border-color: var(--erv-danger);
+
+  @each $bs, $erv in (primary: accent, secondary: neutral, success: success, info: accent, warning: warning, danger: danger, light: neutral, dark: neutral) {
+    --bs-#{$bs}-text-emphasis: var(--erv-#{if($erv == neutral, text, $erv)});
+    --bs-#{$bs}-bg-subtle: var(--erv-#{if($erv == neutral, raised, #{$erv}-soft)});
+    --bs-#{$bs}-border-subtle: var(--erv-#{if($erv == neutral, border, #{$erv}-line)});
+  }
+}
+
+@mixin erv-light {
+  color-scheme: light;
+  --erv-bg: #fff;
+  --erv-sidebar: #f7f3f1;
+  --erv-surface: #fbf8f7;
+  --erv-raised: #f5efec;
+  --erv-hover: #ede5e1;
+  --erv-field: #fff;
+  --erv-card: #fff;
+  --erv-stripe: #fdfaf9;
+  --erv-lift: 0 1px 2px rgba(48, 28, 16, 0.05), 0 6px 20px -12px rgba(48, 28, 16, 0.22);
+  --erv-inverse: #241b19;
+  --erv-on-inverse: #fff;
+  --erv-border: #eae0dc;
+  --erv-border-strong: #d1c3bd;
+  --erv-text: #201917;
+  --erv-muted: #685b56;
+  --erv-faint: #9b8d87;
+  --erv-icon: #756762;
+  --erv-overlay: rgba(56, 28, 20, 0.45);
+  --erv-accent-soft: #{rgba(map-get($erv-a, light-solid), 0.09)};
+  --erv-accent-line: #{rgba(map-get($erv-a, light-solid), 0.35)};
+  --erv-danger: #b3123f;
+  --erv-danger-soft: #fdedf1;
+  --erv-danger-line: #efc2cd;
+  --erv-success: #14713f;
+  --erv-success-soft: #ebf7f0;
+  --erv-success-line: #bfe3cd;
+  --erv-warning: #875300;
+  --erv-warning-soft: #fdf4e0;
+  --erv-warning-line: #ecd7a6;
+  --erv-syn-keyword: #b23f33;
+  --erv-syn-string: #14713f;
+  --erv-syn-number: #7a5b00;
+  --erv-syn-name: #1f5f8f;
+  --erv-shadow: 0 1px 2px rgba(56, 28, 20, 0.06), 0 8px 24px -8px rgba(56, 28, 20, 0.18);
+  --erv-arrow-filter: opacity(0.55);
+  --erv-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23685b56' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 6 4 4 4-4'/%3e%3c/svg%3e");
+  --bs-body-color-rgb: 32, 25, 23;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-light-rgb: 255, 255, 255;
+  --bs-dark-rgb: 32, 25, 23;
+  --bs-tertiary-bg-rgb: 251, 248, 247;
+  --bs-secondary-bg-rgb: 245, 239, 236;
+  --bs-white-rgb: 255, 255, 255;
+  @include erv-shared(map-get($erv-a, light), map-get($erv-a, light-solid));
+}
+
+@mixin erv-dark {
+  color-scheme: dark;
+  --erv-bg: #171313;
+  --erv-sidebar: #0d0a0a;
+  --erv-surface: #1e1919;
+  --erv-raised: #282121;
+  --erv-hover: #332a2a;
+  --erv-field: #110e0e;
+  --erv-card: #1c1717;
+  --erv-stripe: #201a1a;
+  --erv-lift: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 28px -18px #000;
+  --erv-inverse: #f1eae8;
+  --erv-on-inverse: #1a1414;
+  --erv-border: #302828;
+  --erv-border-strong: #504444;
+  --erv-text: #f1eae8;
+  --erv-muted: #afa29e;
+  --erv-faint: #7c6f6b;
+  --erv-icon: #ab9d99;
+  --erv-overlay: rgba(0, 0, 0, 0.6);
+  --erv-accent-soft: #{rgba(map-get($erv-a, dark), 0.13)};
+  --erv-accent-line: #{rgba(map-get($erv-a, dark), 0.4)};
+  --erv-danger: #ff7597;
+  --erv-danger-soft: #2f181e;
+  --erv-danger-line: #5b2a37;
+  --erv-success: #7bd6a2;
+  --erv-success-soft: #14261d;
+  --erv-success-line: #24503a;
+  --erv-warning: #eabf62;
+  --erv-warning-soft: #2a2213;
+  --erv-warning-line: #564419;
+  --erv-syn-keyword: #ff9486;
+  --erv-syn-string: #8fd9a8;
+  --erv-syn-number: #eabf62;
+  --erv-syn-name: #8cc8ef;
+  --erv-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+  --erv-arrow-filter: invert(1) opacity(0.6);
+  --erv-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23afa29e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 6 4 4 4-4'/%3e%3c/svg%3e");
+  --bs-body-color-rgb: 241, 234, 232;
+  --bs-body-bg-rgb: 23, 19, 19;
+  --bs-light-rgb: 23, 19, 19;
+  --bs-dark-rgb: 241, 234, 232;
+  --bs-tertiary-bg-rgb: 30, 25, 25;
+  --bs-secondary-bg-rgb: 40, 33, 33;
+  --bs-white-rgb: 30, 25, 25;
+  @include erv-shared(map-get($erv-a, dark), map-get($erv-a, dark-solid));
+}
+
+:root,
+[data-bs-theme=light],
+[data-bs-theme=dark] {
+  @if $erv-mode == dark {
+    @include erv-dark;
+    --erv-page: #171313;
+    --erv-page-text: #f1eae8;
+  } @else {
+    @include erv-light;
+    --erv-page: #fff;
+    --erv-page-text: #201917;
+  }
+}
+
+@if $erv-mode == auto {
+  @media screen and (prefers-color-scheme: dark) {
+    :root,
+    [data-bs-theme=light],
+    [data-bs-theme=dark] {
+      @include erv-dark;
+      --erv-page: #171313;
+      --erv-page-text: #f1eae8;
+    }
+  }
+}
+
+@if $erv-mode == dark {
+  @media print {
+    :root,
+    [data-bs-theme=light],
+    [data-bs-theme=dark] {
+      @include erv-light;
+    }
+  }
+}
+
+// The frame, SQL and console stay on warm ink in both modes
+@mixin erv-ink {
+  @if $erv-mode != dark { @include erv-dark; }
+  color: var(--erv-text);
+}

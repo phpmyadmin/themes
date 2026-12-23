@@ -1,0 +1,10 @@
+{
+    "name": "ervtheme",
+    "version": "1.0.0",
+    "description": "Coral and ink: a striking frame around a calm workspace.",
+    "author": "Ravi Gupta",
+    "url": "https://rg-portfolio-opal.vercel.app/",
+    "supports": [
+        "5.2"
+    ]
+}

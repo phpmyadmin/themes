@@ -1,0 +1,33 @@
+code, pre, kbd, samp, .value, textarea { font-family: $font-family-monospace; }
+.CodeMirror {
+  color: var(--erv-text); background: var(--erv-field); border: 1px solid var(--erv-border-strong); border-radius: 8px;
+  font-family: $font-family-monospace; font-size: 0.8125rem; line-height: 1.6;
+  &.CodeMirror-focused { border-color: var(--erv-accent); box-shadow: 0 0 0 3px var(--erv-accent-soft); }
+}
+.CodeMirror-gutters { background: var(--erv-surface); border-color: var(--erv-border); }
+.CodeMirror-linenumber { color: var(--erv-muted); }
+.CodeMirror-cursor { border-left-color: var(--erv-text); }
+.CodeMirror-selected, .CodeMirror-focused .CodeMirror-selected { background: var(--erv-accent-line); }
+.CodeMirror-activeline-background { background: var(--erv-raised); }
+.CodeMirror-placeholder { color: var(--erv-faint) !important; }
+.CodeMirror-hints {
+  padding: 4px; color: var(--erv-text); background: var(--erv-surface); border: 1px solid var(--erv-border-strong); border-radius: 8px; box-shadow: var(--erv-shadow);
+  font-family: $font-family-monospace;
+}
+.CodeMirror-hint { color: var(--erv-text); padding: 3px 8px; border-radius: 4px; }
+li.CodeMirror-hint-active { color: var(--erv-on-accent); background: var(--erv-accent-solid); .autocomplete-column-hint { color: inherit; } }
+.CodeMirror-lint-tooltip { color: var(--erv-text); background: var(--erv-surface); border: 1px solid var(--erv-border-strong); border-radius: 6px; }
+
+@mixin erv-syntax {
+  .cm-keyword, .cm-statement-verb { color: var(--erv-syn-keyword); }
+  .cm-variable, .cm-mysql-word, .cm-bracket, .cm-punctuation { color: var(--erv-text); }
+  .cm-variable-2, .cm-variable-3 { color: var(--erv-syn-name); }
+  .cm-string, .cm-mysql-string { color: var(--erv-syn-string); }
+  .cm-number, .cm-atom { color: var(--erv-syn-number); }
+  .cm-builtin, .cm-type { color: var(--erv-accent); }
+  .cm-operator, .cm-separator { color: var(--erv-muted); }
+  .cm-comment { color: var(--erv-muted); font-style: italic; }
+  .cm-sql-doc { border-bottom-color: var(--erv-border-strong); }
+}
+.cm-s-default, .cm-s-pma, .sqlOuter, code.sql, #pma_console { @include erv-syntax; }
+code.sql, .sqlOuter pre, pre { color: var(--erv-text); font-size: 0.8125rem; }

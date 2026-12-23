@@ -1,0 +1,39 @@
+.modal { --bs-modal-bg: var(--erv-surface); --bs-modal-color: var(--erv-text); --bs-modal-border-color: var(--erv-border-strong); --bs-modal-header-border-color: var(--erv-border); --bs-modal-footer-border-color: var(--erv-border); --bs-modal-border-radius: 10px; }
+.modal-content { box-shadow: var(--erv-shadow); }
+.modal-header { padding: 0.75rem 1rem; }
+.modal-title { font-size: 0.9375rem; }
+
+.ui-widget-content { color: var(--erv-text); background: var(--erv-surface); border-color: var(--erv-border); }
+.ui-widget { font-family: inherit; }
+.ui-dialog, .ui-datepicker, .ui-menu.ui-autocomplete { border: 1px solid var(--erv-border-strong); border-radius: 10px; box-shadow: var(--erv-shadow); }
+.ui-dialog { padding: 0; }
+.ui-dialog .ui-dialog-titlebar, .ui-widget-header { color: var(--erv-text); background: none; border: 0; border-bottom: 1px solid var(--erv-border); border-radius: 0; font-weight: 600; }
+.ui-dialog .ui-dialog-titlebar { padding: 0.7rem 1rem; }
+.ui-dialog .ui-dialog-content { color: var(--erv-text); padding: 0.8rem 1rem; }
+.ui-dialog .ui-dialog-buttonpane { margin: 0; background: none; border-color: var(--erv-border); }
+body .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button {
+  color: var(--erv-text); background: var(--erv-surface) !important; border: 1px solid var(--erv-border-strong); border-radius: 6px; padding: 5px 14px; font-weight: 500;
+  &:hover { background: var(--erv-hover) !important; }
+  &:first-child:not(:only-child) { color: var(--erv-on-accent); background: var(--erv-accent-solid) !important; border-color: var(--erv-accent-solid); }
+}
+.ui-widget-overlay, div#modalOverlay { background: var(--erv-overlay); opacity: 1; }
+.ui-state-default, .ui-widget-content .ui-state-default { color: var(--erv-text); background: var(--erv-raised); border-color: var(--erv-border); }
+.ui-state-hover, .ui-widget-content .ui-state-hover, .ui-state-focus { color: var(--erv-text); background: var(--erv-hover); border-color: var(--erv-border-strong); }
+.ui-state-active, .ui-widget-content .ui-state-active, .ui-menu .ui-state-active { color: var(--erv-on-accent); background: var(--erv-accent-solid); border-color: var(--erv-accent-solid); }
+.ui-state-highlight, .ui-widget-content .ui-state-highlight { color: var(--erv-accent); background: var(--erv-accent-soft); border-color: var(--erv-accent-line); }
+.ui-icon { filter: var(--erv-arrow-filter); }
+.ui-tooltip, .tooltip-inner, #TooltipContainer {
+  color: var(--erv-on-inverse); background: var(--erv-inverse); border: 0; border-radius: 6px; padding: 5px 9px; font-size: 0.75rem; box-shadow: none;
+  a { color: inherit; text-decoration: underline; }
+}
+
+.ajax_notification {
+  color: var(--erv-text); background-color: var(--erv-surface); border: 1px solid var(--erv-border-strong); border-top: 0; border-radius: 0 0 8px 8px; box-shadow: var(--erv-shadow);
+}
+.pma_drop_handler { color: #fff; background: var(--erv-overlay); }
+.pma_sql_import_status, .pma_drop_result {
+  color: var(--erv-text); background: var(--erv-surface); border: 1px solid var(--erv-border-strong); border-radius: 10px; overflow: hidden; box-shadow: var(--erv-shadow);
+  h2 { color: var(--erv-text); background: var(--erv-raised); font-size: 0.875rem; padding: 0.5rem 0.8rem; font-weight: 600; }
+}
+.pma_sql_import_status div li { background: none; border-color: var(--erv-border); }
+.ui-datepicker .ui-datepicker-title select.ui-datepicker-year, .ui-datepicker .ui-datepicker-title select.ui-datepicker-month { width: auto; min-width: 5.2rem; }
