@@ -1,0 +1,331 @@
+// The app is a canvas with floating panels ("islands").
+//
+// phpMyAdmin scrolls the whole document, so the main panel is drawn as a fixed frame:
+// #floating_menubar always spans the main column (the core scripts keep its margin in sync
+// with the sidebar), and its ::after paints the canvas around a rounded window that the
+// page scrolls behind.
+
+html {
+  // How far the panels stay from the bottom of the window: the status strip,
+  --dock: var(--status);
+
+  background: var(--canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    --slide: 0s;
+  }
+}
+
+// or an open console, which pushes them up. The core scripts keep the console's height in
+// the body's bottom margin, so it equals the difference between the page's and the body's height.
+@supports (height: anchor-size(--page height)) {
+  html {
+    anchor-name: --page;
+  }
+
+  body {
+    anchor-name: --page-body;
+
+    &:has(#pma_console > .toolbar:not(.collapsed)) {
+      --dock: calc(anchor-size(--page height) - anchor-size(--page-body height) + var(--gap) * 2);
+    }
+  }
+}
+
+body {
+  min-height: 100vh;
+  // The core measures body width to decide which tabs fit, so the panel's right-hand
+  // gap and padding have to live here rather than on #page_content
+  padding-right: calc(var(--gap) + 18px);
+  background: var(--island);
+}
+
+#page_content {
+  margin: 0;
+  padding: 14px 0 calc(var(--status) + 24px) 16px;
+}
+
+#floating_menubar {
+  right: var(--gap);
+  width: auto !important;
+  padding-top: var(--bar); // the breadcrumb is fixed above it
+  // Backs the seam between breadcrumb and tabs, where the page shows through at fractional zoom
+  background: linear-gradient(var(--canvas), var(--canvas)) no-repeat top / 100% calc(var(--bar) + 4px);
+  color: var(--text);
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: var(--bar);
+    right: 0;
+    left: 0;
+    box-sizing: content-box;
+    height: calc(100vh - var(--bar) - var(--dock));
+    // The canvas is the border of the window: the mask cuts out the rounded middle
+    margin: -60px;
+    border: 60px solid transparent;
+    border-radius: calc(var(--radius) + 60px);
+    @include glowing-canvas;
+    background-clip: border-box;
+    mask: linear-gradient(#000, #000) padding-box exclude, linear-gradient(#000, #000) border-box;
+    pointer-events: none;
+    transition: height var(--slide);
+  }
+
+  // Only elements placed in the window itself can measure the page
+  @supports (height: anchor-size(--page height)) {
+    anchor-name: --main;
+
+    &::after {
+      position: fixed;
+      inset-inline: calc(anchor(--main start) + var(--gap) - 1px) anchor(--main end);
+    }
+  }
+}
+
+// Breadcrumb: sits on the canvas and spans the window, like an IDE title bar
+#floating_menubar > #server-breadcrumb {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  @include glowing-canvas;
+}
+
+body:has(#pmalogo) #server-breadcrumb .breadcrumb {
+  padding-left: calc(48px + var(--logo));
+}
+
+#server-breadcrumb {
+  height: var(--bar);
+  cursor: default;
+
+  .breadcrumb {
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 100%;
+    margin: 0;
+    padding: 0 70px 0 38px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    padding: 0;
+
+    + .breadcrumb-item::before {
+      float: none;
+      padding: 0;
+      margin: 0 2px;
+      @include icon("chevron-right", 14px);
+    }
+
+    a {
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+
+      &:hover {
+        background: var(--island);
+        text-decoration: none;
+      }
+    }
+
+    .icon {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 0 8px;
+      pointer-events: none;
+    }
+
+    // The link reaches back under its icon, so both share one hover shape and click area
+    .icon + a {
+      margin-left: -23px;
+      padding-left: 29px;
+    }
+  }
+
+  .breadcrumb-comment {
+    overflow: hidden;
+    padding-left: 10px;
+    color: var(--muted);
+    text-overflow: ellipsis;
+  }
+}
+
+#page_nav_icons {
+  top: 0;
+  right: var(--gap);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: var(--bar);
+  padding: 0;
+
+  #page_settings_icon,
+  #goto_pagetop {
+    padding: 5px;
+    border-radius: var(--radius-sm);
+    line-height: 1;
+
+    &:hover {
+      background: var(--island);
+    }
+  }
+
+  .icon {
+    margin: 0;
+  }
+}
+
+// Main tabs: the top edge of the main panel
+#topmenucontainer {
+  padding: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--island);
+  border-bottom: 1px solid var(--border);
+
+  .navbar {
+    padding: 4px;
+    background: transparent !important;
+  }
+
+  // Margins, not gap: the core's overflow menu only counts outerWidth
+  .nav-item {
+    margin-right: 2px;
+  }
+
+  // Keep the hidden "More" tab measurable, otherwise the core counts it as 0px wide
+  // and it ends up clipped as soon as it is needed
+  #topmenu > .dropdown.d-none {
+    display: block !important;
+    position: absolute;
+    visibility: hidden;
+  }
+
+  .nav-link {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--text);
+      background: var(--hover);
+    }
+
+    .icon {
+      margin: 0;
+    }
+  }
+
+  .active > .nav-link {
+    color: var(--text);
+    background: var(--tab);
+    box-shadow: inset 0 0 0 1px var(--tab-border);
+  }
+
+  .dropdown-item {
+    padding: 0;
+
+    .nav-link {
+      padding: 5px 10px;
+    }
+
+    &:hover .nav-link {
+      background: transparent;
+    }
+  }
+
+  .navbar-toggler {
+    padding: 2px 6px;
+    border-color: var(--border);
+    font-size: 0.875rem;
+  }
+
+  .navbar-toggler-icon {
+    background: var(--muted);
+    -webkit-mask: var(--bs-navbar-toggler-icon-bg) center / contain no-repeat;
+    mask: var(--bs-navbar-toggler-icon-bg) center / contain no-repeat;
+  }
+}
+
+// Masked icons form stacking contexts, so the header needs a level above them,
+// and the column resize handles one above the header
+.table th.position-sticky,
+.table_results > thead > tr > * {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+}
+
+// Holds the column menu, which has to open over the other headings
+.table_results > thead > tr > :first-child {
+  z-index: 4;
+}
+
+.cRsz,
+.cPointer {
+  z-index: 3;
+}
+
+// Home page
+#maincontainer {
+  // Cards and the warnings under them share the edges of the notices that follow
+  > .container-fluid {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  li {
+    margin-bottom: 0;
+  }
+
+  .card {
+    margin-bottom: 12px;
+  }
+}
+
+#pma_errors,
+#pma_demo,
+#pma_footer {
+  padding: 0 16px;
+}
+
+@media (max-width: 767.98px) {
+  #page_nav_icons {
+    display: none;
+  }
+
+  #pmalogo {
+    display: none !important;
+  }
+
+  body #server-breadcrumb .breadcrumb {
+    padding-left: 38px !important;
+    padding-right: 8px;
+    overflow-x: auto;
+  }
+
+  #floating_menubar {
+    right: 0;
+    margin-inline-start: 0 !important; // the open sidebar covers the page here
+  }
+
+  body {
+    padding-right: 0;
+  }
+
+  #page_content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}

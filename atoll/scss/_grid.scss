@@ -1,0 +1,425 @@
+// Data grids and every other table
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--text);
+  --bs-table-hover-bg: var(--row-hover);
+  --bs-table-hover-color: var(--text);
+  --bs-table-active-bg: var(--selection);
+  --bs-table-active-color: var(--text);
+
+  > :not(caption) > * > * {
+    border-bottom: 1px solid var(--border);
+  }
+
+  > thead th,
+  > thead td,
+  > tfoot th {
+    color: var(--muted);
+    background: var(--raised);
+    font-weight: 500;
+    vertical-align: middle;
+
+    a {
+      color: var(--muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--text);
+      }
+    }
+
+    &:has(.ic_s_asc, .ic_s_desc) a {
+      color: var(--accent);
+    }
+  }
+
+  th .icon {
+    margin: 0 0 0 4px;
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  tr.marked,
+  tr.marked > td {
+    --bs-table-bg-state: var(--selection);
+  }
+}
+
+.table-light,
+.table-dark {
+  --bs-table-bg: var(--raised);
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+}
+
+th.header,
+th.header:hover {
+  color: var(--muted);
+  text-decoration: none;
+
+  .sorticon {
+    display: inline-block;
+    background: transparent;
+    width: 14px;
+    height: 14px;
+    margin: 3px 0 0 4px;
+  }
+
+  &.headerSortUp .sorticon,
+  &.headerSortDown .sorticon {
+    background: var(--accent);
+    -webkit-mask: url("../img/icons/arrow-up.svg") center / contain no-repeat;
+    mask: url("../img/icons/arrow-up.svg") center / contain no-repeat;
+  }
+
+  &.headerSortUp .sorticon {
+    -webkit-mask-image: url("../img/icons/arrow-down.svg");
+    mask-image: url("../img/icons/arrow-down.svg");
+  }
+}
+
+// Wide tables scroll inside the panel instead of running out of it
+#page_content .table-responsive-md {
+  max-width: 100%;
+  overflow-x: auto;
+  // Keeps the floating scrollbar under the console
+  isolation: isolate;
+
+  // Room for menus and the cell editor over short tables
+  &:has(.dropdown-menu.show, .cList:not([style*="none"]), .cEdit:not([style*="none"])) {
+    min-height: 320px;
+  }
+
+  // Results are a pane of their own, so the heading and the scrollbar stay in reach
+  &:has(.table_results) {
+    width: fit-content;
+    max-height: calc(100vh - 150px);
+    margin-bottom: 12px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    > .data,
+    .table_results {
+      margin: 0;
+    }
+
+    .table_results {
+      border: 0;
+    }
+  }
+}
+
+@media print {
+  #page_content .table-responsive-md:has(table) {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+// Query results
+.table_results {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  > :not(caption) > * > * {
+    border-right: 1px solid var(--border);
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+
+  > tbody > tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  > thead > tr:first-child > :first-child { border-top-left-radius: 7px; }
+  > thead > tr:first-child > :last-child { border-top-right-radius: 7px; }
+  > tbody > tr:last-child > :first-child { border-bottom-left-radius: 7px; }
+  > tbody > tr:last-child > :last-child { border-bottom-right-radius: 7px; }
+
+  // Empty spacer the templates add when row actions are on one side only
+  > thead td:last-child:has(> span:only-child:empty) {
+    display: none;
+  }
+
+  td.data {
+    font-family: $font-family-monospace;
+    font-size: 0.75rem;
+    line-height: 1.6;
+
+    a {
+      color: var(--accent);
+    }
+  }
+
+  td.data[data-type="int"],
+  td.data[data-type="real"],
+  td.data[data-type="decimal"] {
+    color: var(--code-number);
+  }
+
+  // Row actions become a compact icon strip; the names stay as tooltips and alt text
+  tbody td.d-print-none:not(.data) {
+    padding-right: 4px;
+    padding-left: 4px;
+    border-right: 0;
+
+    .text-nowrap {
+      font-size: 0;
+    }
+
+    a {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 20px;
+      border-radius: 5px;
+
+      &:hover {
+        background: var(--hover);
+      }
+    }
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      --icon-color: var(--muted);
+    }
+
+    a:hover .icon {
+      --icon-color: var(--text);
+    }
+
+    a.delete_row:hover .icon {
+      --icon-color: var(--red);
+    }
+
+    input[type=checkbox] {
+      margin: 0 4px;
+    }
+  }
+}
+
+td.null {
+  color: var(--muted) !important;
+  font-style: normal;
+
+  em {
+    font-style: normal;
+  }
+}
+
+img.fulltext,
+.selectallarrow {
+  opacity: 0.6;
+}
+
+@include when-dark {
+  img.fulltext,
+  .selectallarrow {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+.condition {
+  border-color: var(--border) !important;
+}
+
+th.condition {
+  border-width: 0 1px 1px 0;
+}
+
+.before-condition {
+  border-right-color: var(--border);
+}
+
+// Paging toolbar
+.navigation {
+  width: 100%;
+  margin: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  tbody {
+    display: block;
+  }
+
+  tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  td:empty,
+  td:has(> .hide:only-child),
+  .navigation_separator {
+    display: none;
+  }
+
+  td.largescreenonly:first-of-type {
+    margin-left: auto;
+  }
+
+  label,
+  td.largescreenonly {
+    color: var(--muted);
+  }
+
+  select {
+    margin: 0 0 0 4px;
+  }
+
+  select.pageselector {
+    margin: 0;
+  }
+
+  input[type=submit],
+  input[type=submit]:hover {
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    background: var(--raised);
+  }
+
+  input[type=submit]:hover {
+    border-color: var(--border-strong);
+    background: var(--hover);
+  }
+
+  .btn-link:hover,
+  input.edit_mode_active {
+    color: var(--text);
+    background: var(--selection);
+  }
+}
+
+// Column list, drag and copy helpers
+.coldrop,
+.coldrop-hover {
+  top: 6px !important;
+  left: auto !important;
+  right: 6px;
+  position: absolute;
+  margin: 0;
+  background: var(--muted);
+  -webkit-mask: url("../img/icons/columns-3-cog.svg") center / contain no-repeat;
+  mask: url("../img/icons/columns-3-cog.svg") center / contain no-repeat;
+
+  &:hover {
+    background: var(--text);
+  }
+}
+
+.cList {
+  left: 0;
+  right: auto;
+  min-width: 180px;
+  max-width: none;
+  // Sticks with the heading, so it needs its own scrolling
+  max-height: 280px;
+  margin: 0;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  font-weight: 400;
+  text-align: left;
+  z-index: 5;
+
+  .lDiv div {
+    padding: 3px 8px;
+    border-radius: 5px;
+
+    &:hover {
+      background: var(--selection);
+    }
+  }
+
+  .showAllColBtn {
+    border: 0;
+    border-radius: 5px;
+    font-weight: 500;
+
+    &:hover {
+      background: var(--hover);
+    }
+  }
+}
+
+.cCpy {
+  border: 1px solid var(--popup-border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: var(--popup);
+  box-shadow: var(--shadow);
+}
+
+.colborder:hover {
+  border-right: 2px solid var(--accent-solid);
+}
+
+.colborder_active {
+  border-right-color: var(--accent-solid);
+}
+
+// Inline cell editor
+.cEdit {
+  z-index: 6;
+
+  input[type=text],
+  .edit_box {
+    border: 2px solid var(--accent-solid);
+    border-radius: 4px;
+    color: var(--text);
+    background-color: var(--island);
+    font-family: $font-family-monospace;
+    font-size: 0.75rem;
+  }
+
+  .edit_area {
+    padding: 8px;
+    border: 1px solid var(--popup-border);
+    border-radius: 8px;
+    background-color: var(--popup);
+    box-shadow: var(--shadow);
+  }
+
+  .edit_box_posting,
+  .edit_area_loading {
+    background-color: var(--raised);
+  }
+
+  .cell_edit_hint {
+    color: var(--muted);
+  }
+}
+
+tr.disabled td,
+td.disabled {
+  color: var(--muted);
+  background-color: var(--raised);
+}
+
+.with-selected {
+  margin-left: 1em;
+}
+
+.pma-fieldset.d-print-none {
+  margin-top: 14px;
+}

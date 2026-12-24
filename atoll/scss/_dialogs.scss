@@ -1,0 +1,169 @@
+.modal {
+  --bs-modal-bg: var(--island);
+  --bs-modal-color: var(--text);
+  --bs-modal-border-color: var(--popup-border);
+  --bs-modal-border-radius: 14px;
+  --bs-modal-inner-border-radius: 13px;
+  --bs-modal-header-border-color: var(--border);
+  --bs-modal-footer-border-color: var(--border);
+  --bs-modal-header-padding: 12px 16px;
+  --bs-modal-title-line-height: 1.4;
+}
+
+.modal-content {
+  box-shadow: var(--shadow);
+}
+
+.modal-title {
+  font-size: 0.9375rem;
+}
+
+@include when-dark {
+  .btn-close {
+    filter: invert(1);
+  }
+}
+
+// jQuery UI
+.ui-widget,
+body .ui-widget {
+  font-family: inherit;
+}
+
+.ui-widget-content {
+  color: var(--text);
+  background: var(--island);
+  border-color: var(--border);
+
+  a:not(.btn) {
+    color: var(--accent);
+  }
+}
+
+.ui-widget-header {
+  color: var(--text);
+  background: var(--raised);
+  border-color: var(--border);
+}
+
+.ui-dialog.ui-widget-content {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+
+  .ui-dialog-titlebar {
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .ui-dialog-content {
+    padding: 14px;
+  }
+
+  .ui-dialog-buttonpane {
+    margin: 0;
+    padding: 8px 14px;
+    border-color: var(--border);
+    background: transparent;
+  }
+
+  .ui-dialog-buttonset button.ui-button {
+    margin: 0 0 0 8px;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    background: var(--raised) !important;
+
+    &:hover {
+      border-color: var(--border-strong);
+      background: var(--hover) !important;
+    }
+
+    &:first-child {
+      border-color: var(--accent-solid);
+      color: #fff;
+      background: var(--accent-solid) !important;
+    }
+  }
+}
+
+.ui-widget-overlay {
+  background: #000;
+  opacity: 0.45;
+}
+
+.ui-state-default,
+.ui-widget-content .ui-state-default,
+.ui-widget-header .ui-state-default,
+.ui-button {
+  color: var(--text);
+  background: var(--raised);
+  border-color: var(--border);
+}
+
+.ui-state-hover,
+.ui-widget-content .ui-state-hover,
+.ui-button:hover {
+  color: var(--text);
+  background: var(--hover);
+  border-color: var(--border-strong);
+}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-state-highlight,
+.ui-widget-content .ui-state-highlight {
+  color: var(--text);
+  background: var(--selection);
+  border-color: transparent;
+}
+
+.ui-menu,
+.ui-datepicker,
+.ui-tooltip.ui-widget-content {
+  padding: 5px;
+  border: 1px solid var(--popup-border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--popup);
+  box-shadow: var(--shadow);
+}
+
+@include when-dark {
+  .ui-icon {
+    filter: invert(1) grayscale(1) brightness(1.6);
+  }
+}
+
+// Import by drag and drop
+.pma_sql_import_status,
+.pma_drop_result {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--island);
+  box-shadow: var(--shadow);
+
+  h2 {
+    padding: 8px 12px;
+    color: var(--text);
+    background: var(--raised);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+}
+
+.pma_drop_handler {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#popup_background {
+  background: #000;
+}

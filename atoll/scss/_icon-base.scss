@@ -1,0 +1,33 @@
+// Icons are masks: the shape comes from --icon, the colour from --icon-color
+.icon {
+  width: 16px;
+  height: 16px;
+  margin: 0 0 0 0.3em;
+  padding: 0 !important;
+  vertical-align: middle;
+
+  &[class*=" ic_"],
+  &[class^="ic_"] {
+    background: var(--icon-color);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  &.ic_ajax_clock_small {
+    background: url("../img/ajax_clock_small.gif") center no-repeat;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+
+// The designer's bitmap icons: slide the bitmap out of the box and paint the mask instead
+img[src*="/designer/"]:not([src*="resize"], [src*="_icon"]) {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  object-fit: none;
+  object-position: 100px 100px;
+  background: var(--icon-color);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}

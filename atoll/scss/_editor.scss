@@ -1,0 +1,232 @@
+// Query shown above results
+.result_query {
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  .alert {
+    margin: 0;
+    border-bottom: 1px solid var(--border) !important;
+    border-radius: 0;
+  }
+
+  .sqlOuter {
+    background: transparent;
+  }
+}
+
+div#page_content div.result_query {
+  margin-top: 0;
+}
+
+div.tools,
+.result_query .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 0;
+  border-top: 1px solid var(--border);
+  background: var(--raised);
+  // Collapses the literal "[ ]" the templates print around each link
+  font-size: 0;
+
+  form,
+  a {
+    font-size: 0.75rem;
+  }
+
+  form {
+    margin: 0 6px 0 4px;
+  }
+
+  a,
+  a:link,
+  a:visited,
+  a:hover {
+    padding: 2px 8px;
+    border-radius: 5px;
+    color: var(--muted) !important;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--text) !important;
+    background: var(--hover);
+  }
+}
+
+code,
+pre,
+.sql-highlight {
+  font-family: $font-family-monospace;
+}
+
+code.sql,
+code.php {
+  padding: 10px 14px;
+  max-height: 16em;
+  color: var(--text);
+  font-size: 0.78125rem;
+  line-height: 1.6;
+
+  pre {
+    margin: 0;
+  }
+}
+
+// CodeMirror
+.CodeMirror {
+  color: var(--text);
+  background: var(--island);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-family: $font-family-monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+
+  &.CodeMirror-focused {
+    border-color: var(--accent-solid);
+  }
+}
+
+.CodeMirror-gutters {
+  border-right: 0;
+  border-radius: 7px 0 0 7px;
+  background: transparent;
+}
+
+.CodeMirror-linenumber {
+  color: var(--code-line-number);
+}
+
+.CodeMirror-cursor {
+  border-left: 2px solid var(--text);
+}
+
+.CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected {
+  background: var(--code-selection);
+}
+
+.CodeMirror-line::selection,
+.CodeMirror-line > span::selection,
+.CodeMirror-line > span > span::selection {
+  background: var(--code-selection);
+}
+
+.CodeMirror-activeline-background {
+  background: var(--row-hover);
+}
+
+div.CodeMirror span.CodeMirror-matchingbracket {
+  color: inherit;
+  background: var(--selection);
+}
+
+.CodeMirror-scrollbar-filler,
+.CodeMirror-gutter-filler {
+  background: transparent;
+}
+
+.CodeMirror-hints {
+  padding: 5px;
+  border: 1px solid var(--popup-border);
+  border-radius: 10px;
+  background: var(--popup);
+  box-shadow: var(--shadow);
+  font-family: $font-family-monospace;
+  font-size: 0.78125rem;
+}
+
+.CodeMirror-hint {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: var(--text);
+}
+
+li.CodeMirror-hint-active {
+  color: var(--text);
+  background: var(--selection);
+}
+
+.CodeMirror-lint-tooltip {
+  border: 1px solid var(--popup-border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--popup);
+  box-shadow: var(--shadow);
+}
+
+// Token colours. The extra classes outrank CodeMirror's stylesheet.
+.cm-s-default,
+.cm-s-pma,
+.sql-highlight {
+  span.cm-keyword,
+  span.cm-statement-verb,
+  span.cm-atom {
+    color: var(--code-keyword);
+  }
+
+  span.cm-string,
+  span.cm-mysql-string,
+  span.cm-string-2 {
+    color: var(--code-string);
+  }
+
+  span.cm-number {
+    color: var(--code-number);
+  }
+
+  span.cm-comment {
+    color: var(--code-comment);
+    font-style: italic;
+  }
+
+  span.cm-variable-2,
+  span.cm-variable-3,
+  span.cm-type,
+  span.cm-def {
+    color: var(--code-name);
+  }
+
+  span.cm-builtin,
+  span.cm-attribute,
+  span.cm-tag {
+    color: var(--code-function);
+  }
+
+  span.cm-variable,
+  span.cm-mysql-word,
+  span.cm-operator,
+  span.cm-separator,
+  span.cm-punctuation,
+  span.cm-bracket {
+    color: var(--code-text);
+  }
+
+  span.cm-error {
+    color: var(--red);
+  }
+}
+
+.cm-sql-doc {
+  border-bottom: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+textarea#sqlquery,
+#textSQLDUMP {
+  font-family: $font-family-monospace;
+}
+
+select#fieldsSelect,
+textarea#sqlquery {
+  height: 20rem;
+}

@@ -1,0 +1,539 @@
+// The title bar above and the status strip below span the window; the sidebar sits between them
+#pma_navigation {
+  top: var(--bar);
+  height: calc(100vh - var(--bar) - var(--dock));
+  transition: height var(--slide);
+  overflow: hidden;
+  @include glowing-canvas;
+}
+
+#pma_navigation_content {
+  inset: 0 0 0 var(--gap);
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--island);
+}
+
+// Browsers that cannot measure the console let it cover the foot of the sidebar,
+// so leave enough room to scroll the last rows clear of it
+@supports not (height: anchor-size(--page height)) {
+  body:has(#pma_console > .toolbar:not(.collapsed)) #pma_navigation_tree_content {
+    padding-bottom: 50vh;
+  }
+}
+
+#pma_navigation_header {
+  flex: none;
+  padding: 4px 8px;
+}
+
+#pma_navigation {
+  // In the title bar, between the sidebar toggle and the breadcrumb
+  #pmalogo {
+    position: fixed;
+    top: 0;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    width: var(--logo);
+    height: var(--bar);
+    padding: 0;
+    background: transparent;
+
+    a {
+      display: flex;
+    }
+
+    img {
+      max-width: 100%;
+      height: 20px;
+      object-fit: contain;
+    }
+  }
+
+  #navipanellinks {
+    display: flex;
+    gap: 2px;
+    padding: 0;
+    padding-inline-end: 56px; // the tree controls sit at the end of this row
+    background: transparent;
+
+    a {
+      display: grid;
+      flex: 0 1 26px;
+      place-items: center;
+      min-width: 0;
+      height: 26px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+
+      &.hide {
+        display: none;
+      }
+
+      &:hover {
+        background: var(--hover);
+      }
+    }
+  }
+
+  #serverChoice {
+    padding: 8px 0 0;
+
+    select {
+      width: 100%;
+    }
+  }
+}
+
+// Recent and favourites
+.pma_quick_warp {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0 8px 6px;
+
+  .clearfloat {
+    display: none;
+  }
+
+  .drop_list {
+    float: none;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+
+    &:hover .drop_button {
+      background: var(--hover);
+    }
+
+    ul {
+      right: 8px;
+      left: 8px;
+      top: calc(100% - 4px);
+      max-height: 60vh;
+      padding: 5px !important; // over the tree's own list reset
+      border: 1px solid var(--popup-border);
+      border-radius: 10px;
+      background: var(--popup);
+      box-shadow: var(--shadow);
+    }
+
+    li {
+      padding: 0;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      text-overflow: ellipsis;
+
+      &:hover {
+        background: var(--selection);
+      }
+
+      &:not(:has(a)) {
+        padding: 5px 8px;
+        color: var(--muted);
+        white-space: normal;
+      }
+    }
+
+    a {
+      padding: 4px 8px;
+      color: var(--text);
+      text-decoration: none;
+    }
+  }
+
+  .drop_button.btn {
+    width: 100%;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+// Tree. Heights are set inline by the core scripts for a full-bleed sidebar; flex replaces them.
+#pma_navigation_tree {
+  position: static; // lets the controls below reach the icon row
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  height: auto !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  overflow: hidden;
+
+  &.list_container {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  > ul,
+  > .clearfloat {
+    flex: none;
+  }
+}
+
+#navigation_controls_outer {
+  min-height: 0 !important;
+}
+
+#navigation_controls {
+  // Shares the header's icon row instead of taking one of its own
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  right: 8px;
+  float: none;
+  display: flex;
+  gap: 2px;
+  padding: 0;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-sm);
+
+    &:hover {
+      background: var(--hover);
+    }
+  }
+
+  .icon {
+    margin: 0;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+#pma_navigation_tree_content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+  padding: 4px 6px 12px;
+  border-top: 1px solid var(--border);
+  overflow: hidden auto;
+}
+
+$row: 26px;
+
+#pma_navigation_tree {
+  a {
+    color: var(--text);
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  a.hover_show_full {
+    vertical-align: baseline;
+  }
+
+  .fst-italic,
+  .italics {
+    font-style: normal !important;
+  }
+
+  li {
+    min-height: $row;
+    border-radius: var(--radius-sm);
+    line-height: $row;
+
+    > a,
+    > i {
+      height: $row;
+      padding-left: 4px;
+      line-height: $row;
+    }
+
+    &.activePointer {
+      color: inherit;
+      background: var(--hover);
+    }
+
+    &.selected {
+      color: inherit;
+      background: var(--selection);
+    }
+
+    // Containers wrap their children, so only tint single rows
+    &.activePointer:has(> .list_container:not([style*="none"]) li),
+    &.selected:has(> .list_container:not([style*="none"]) li) {
+      background: transparent;
+
+      > a,
+      > .fst-italic > a {
+        border-radius: 4px;
+      }
+    }
+
+    &.selected:has(> .list_container:not([style*="none"]) li) > a {
+      font-weight: 600;
+    }
+
+    .navItemControls,
+    .dbItemControls {
+      padding-right: 6px;
+    }
+  }
+
+  .ic_b_props {
+    --icon: url("../img/icons/table-2.svg");
+    --icon-color: var(--icon-gray);
+  }
+
+  // "New" entries and group headings are quieter than real objects
+  .new_database > a,
+  .new_table > a,
+  .fst-italic > a {
+    color: var(--muted);
+  }
+
+  div.block {
+    width: 20px;
+    height: $row;
+    min-width: 0;
+
+    &.double {
+      width: 36px;
+    }
+
+    // No connector lines
+    i,
+    b {
+      display: none;
+    }
+
+    a,
+    u {
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: $row;
+      // Group rows get extra padding, which would push their arrow out of line
+      padding: 0;
+    }
+
+    a + a {
+      left: 18px;
+    }
+
+    &.double a,
+    &.double u {
+      left: 0;
+    }
+
+    &.double a + a {
+      left: 18px;
+    }
+
+    img {
+      position: static;
+      margin: 0;
+    }
+
+    .ic_b_plus,
+    .ic_b_minus {
+      width: 14px;
+      height: 14px;
+    }
+
+    // Loading spinner
+    &.throbber img,
+    img.throbber {
+      position: static;
+    }
+  }
+
+  .list_container {
+    margin-left: 9px;
+    padding-left: 9px;
+    border-left: 1px solid var(--border);
+  }
+
+  .last > .list_container {
+    border-left: 1px solid var(--border);
+  }
+
+  // Pager for long lists: « ‹ [page] › »
+  div.pageselector {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 2px 4px 6px;
+    border: 0;
+
+    // The page menu fills the row, so the pager is as wide as the filter above it
+    form {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+    }
+
+    select {
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      padding-block: 0;
+      font-size: 0.75rem;
+      line-height: 22px;
+    }
+
+    // The links are plain "<" and ">>" text, told apart by their place around the form
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      font-size: 0;
+      line-height: 0;
+
+      // Put the outer arrows, not their hover area, on the edge
+      &:first-child {
+        margin-inline-start: -5px;
+      }
+
+      &:last-child {
+        margin-inline-end: -5px;
+      }
+
+      &:hover {
+        background: var(--hover);
+      }
+
+      &::before {
+        @include icon("chevron-right", 14px);
+      }
+
+      &:has(+ form)::before {
+        @include icon("chevron-left", 14px);
+      }
+
+      &:has(+ a + form)::before {
+        @include icon("chevrons-left", 14px);
+      }
+    }
+
+    form + a + a::before {
+      @include icon("chevrons-right", 14px);
+    }
+  }
+}
+
+li.fast_filter,
+li.fast_filter.db_fast_filter {
+  position: relative;
+  margin: 0 0 4px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent !important;
+
+  form {
+    display: block;
+  }
+
+  .input-group {
+    flex-wrap: nowrap;
+  }
+
+  input {
+    width: 100%;
+    font-size: 0.75rem;
+  }
+
+  .searchClauseClear {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+}
+
+#pma_navigation_tree > ul > li.fast_filter {
+  margin: 0;
+  padding: 0 8px 6px;
+}
+
+// Resize handle fills the gap between the two panels
+#pma_navigation_resizer {
+  top: var(--bar);
+  width: 3px;
+  height: calc(100vh - var(--bar) - var(--dock));
+  transition: height var(--slide);
+  background: transparent;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--gap);
+    height: 48px;
+    margin-top: -24px;
+    border-radius: 3px;
+    background: transparent;
+    transition: background-color 0.15s;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -4px;
+  }
+
+  &:hover::after {
+    background: var(--accent-solid);
+  }
+}
+
+// The core moves the toggle along with the sidebar's edge; keep it at the start of the title bar
+#pma_navigation_collapser {
+  top: 3px;
+  inset-inline-start: 0 !important;
+  width: 28px;
+  height: 26px;
+  margin-inline-start: 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 0;
+
+  &::before {
+    @include icon("panel-left");
+    position: absolute;
+    top: 5px;
+    left: 6px;
+  }
+
+  &:hover {
+    background: var(--island);
+  }
+}
+
+// The rest of the gap between the panels; the resize handle takes up its first pixel
+#floating_menubar {
+  border-inline-start: calc(var(--gap) - 1px) solid transparent; // the canvas behind it shows
+}
+
+body:has(#floating_menubar:not(:empty)) #page_content {
+  padding-inline-start: calc(var(--gap) + 17px);
+}
+
+@media (max-width: 767.98px) {
+  body:has(#floating_menubar:not(:empty)) #page_content {
+    padding-inline-start: 12px;
+  }
+}

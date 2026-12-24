@@ -1,0 +1,524 @@
+// Bootstrap's own variables, pointed at the tokens
+:root {
+  --bs-body-bg: var(--island);
+  --bs-body-color: var(--text);
+  --bs-emphasis-color: var(--text);
+  --bs-heading-color: var(--text);
+  --bs-secondary-color: var(--muted);
+  --bs-tertiary-color: var(--muted);
+  --bs-secondary-bg: var(--hover);
+  --bs-tertiary-bg: var(--raised);
+  --bs-border-color: var(--border);
+  --bs-border-color-translucent: var(--border);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent);
+  --bs-code-color: var(--code-name);
+  --bs-form-invalid-color: var(--red);
+  --bs-form-invalid-border-color: var(--red);
+
+  @each $name, $tone in (primary: blue, info: blue, success: green, warning: yellow, danger: red) {
+    --bs-#{$name}-bg-subtle: var(--#{$tone}-bg);
+    --bs-#{$name}-text-emphasis: var(--text);
+    --bs-#{$name}-border-subtle: transparent;
+  }
+
+  --bs-secondary-bg-subtle: var(--raised);
+  --bs-secondary-text-emphasis: var(--text);
+  --bs-light-bg-subtle: var(--raised);
+}
+
+a {
+  color: var(--accent);
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.005em;
+
+  .icon {
+    margin: 0 6px 0 0;
+  }
+}
+
+#page_content > h2:first-child {
+  margin: 4px 0 14px;
+}
+
+hr {
+  border-color: var(--border);
+  opacity: 1;
+}
+
+.text-muted,
+.text-secondary,
+.color_gray {
+  color: var(--muted) !important;
+}
+
+.text-dark { color: var(--text) !important; }
+.text-danger { color: var(--red) !important; }
+.text-success { color: var(--green) !important; }
+.text-primary { color: var(--accent) !important; }
+.bg-light, .bg-white { background-color: var(--raised) !important; }
+
+// Buttons
+.btn,
+.ui-button.ui-widget {
+  --bs-btn-font-weight: 500;
+
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--accent-solid);
+  --bs-btn-border-color: var(--accent-solid);
+  --bs-btn-hover-bg: var(--accent-solid-hover);
+  --bs-btn-hover-border-color: var(--accent-solid-hover);
+  --bs-btn-active-bg: var(--accent-solid-hover);
+  --bs-btn-active-border-color: var(--accent-solid-hover);
+  --bs-btn-disabled-bg: var(--accent-solid);
+  --bs-btn-disabled-border-color: var(--accent-solid);
+
+  .icon {
+    --icon-color: currentcolor !important;
+  }
+}
+
+.btn-secondary,
+.btn-outline-secondary,
+.btn-outline-primary,
+.btn-light,
+.drop_button.btn {
+  --bs-btn-color: var(--text);
+  --bs-btn-bg: var(--button);
+  --bs-btn-border-color: var(--button-border);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--hover);
+  --bs-btn-hover-border-color: var(--button-border);
+  --bs-btn-active-color: var(--text);
+  --bs-btn-active-bg: var(--selection);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--muted);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--border);
+}
+
+.btn-danger,
+.btn-outline-danger {
+  --bs-btn-color: var(--red);
+  --bs-btn-bg: var(--red-bg);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--red);
+  --bs-btn-hover-bg: var(--red-bg);
+  --bs-btn-hover-border-color: var(--red);
+  --bs-btn-active-color: var(--red);
+  --bs-btn-active-bg: var(--red-bg);
+  --bs-btn-active-border-color: var(--red);
+}
+
+.btn-link {
+  --bs-btn-color: var(--accent);
+  --bs-btn-hover-color: var(--accent);
+  --bs-btn-active-color: var(--accent);
+}
+
+button.mult_submit,
+.checkall_box + label {
+  color: var(--text) !important;
+}
+
+// Fields
+.form-control,
+.form-select,
+input:not([type]),
+input[type=text],
+input[type=password],
+input[type=number],
+input[type=search],
+input[type=date],
+input[type=url],
+input[type=email],
+select,
+textarea {
+  color: var(--text);
+  background-color: var(--field);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+
+  &:focus {
+    color: var(--text);
+    background-color: var(--field);
+    border-color: var(--accent-solid);
+    box-shadow: 0 0 0 1px var(--accent-solid);
+    outline: 0;
+  }
+
+  &:disabled {
+    color: var(--muted);
+    background-color: var(--raised);
+  }
+
+  &::placeholder {
+    color: var(--muted);
+  }
+}
+
+input:not([type]),
+input[type=text],
+input[type=password],
+input[type=number],
+input[type=search],
+select,
+textarea {
+  padding: 4px 8px;
+}
+
+.form-select,
+select:not([multiple]):is(:not([size]), [size="1"]) {
+  appearance: none;
+  padding-right: 26px;
+  background-image: url("../img/select-arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 14px;
+}
+
+select option {
+  color: var(--text);
+  background: var(--field);
+}
+
+input[type=checkbox],
+input[type=radio] {
+  accent-color: var(--accent-solid);
+  vertical-align: middle;
+}
+
+.form-check-input {
+  background-color: var(--field);
+  border-color: var(--border-strong);
+
+  &:checked {
+    background-color: var(--accent-solid);
+    border-color: var(--accent-solid);
+  }
+}
+
+// On/off switch. The core slides a wide image behind a mask using inline offsets;
+// this ignores those and draws a track, a thumb and the label of the current state.
+.wrapper.toggleAjax {
+  float: none;
+  margin-bottom: 0;
+}
+
+.toggleButton {
+  width: fit-content !important;
+  height: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 10px;
+  font-size: inherit;
+  line-height: 20px;
+
+  .toggle-container {
+    position: relative;
+    left: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 20px;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 36px;
+      height: 20px;
+      border-radius: 10px;
+      background: var(--switch-off);
+      transition: background-color 0.18s;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      inset-inline-start: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      transition: transform 0.18s;
+    }
+
+    &:hover::before {
+      filter: brightness(1.08);
+    }
+
+    &.on::before {
+      background: var(--accent-solid);
+    }
+
+    &.on::after {
+      transform: translateX(16px);
+    }
+
+    // Waiting for the server
+    &.isActive {
+      opacity: 0.6;
+      cursor: progress;
+    }
+  }
+
+  table {
+    bottom: auto !important;
+  }
+
+  img,
+  td {
+    display: none;
+  }
+
+  .on .toggleOn,
+  .off .toggleOff {
+    display: block;
+    padding: 0;
+    color: var(--text);
+    font-weight: 500;
+
+    > div {
+      width: auto !important;
+    }
+  }
+
+  .off .toggleOff {
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggleButton .toggle-container::before,
+  .toggleButton .toggle-container::after {
+    transition: none;
+  }
+}
+
+.input-group-text {
+  color: var(--muted);
+  background: var(--raised);
+  border-color: var(--border-strong);
+}
+
+.invalid_value,
+input.invalid_value,
+select.invalid_value {
+  background-color: var(--red-bg) !important;
+  border-color: var(--red) !important;
+}
+
+// Surfaces
+.card {
+  --bs-card-bg: transparent;
+  --bs-card-border-color: var(--border);
+  --bs-card-border-radius: 10px;
+  --bs-card-inner-border-radius: 9px;
+  --bs-card-cap-bg: var(--raised);
+  --bs-card-color: var(--text);
+}
+
+.card-header {
+  font-weight: 600;
+}
+
+.card-footer {
+  background: transparent;
+}
+
+.pma-fieldset,
+.pma-fieldset .pma-fieldset {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+
+  legend {
+    padding: 2px 8px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    background: var(--island);
+    font-weight: 600;
+  }
+}
+
+.pma-fieldset.tblFooters,
+.tblFooters {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--text);
+  --bs-list-group-border-color: var(--border);
+  --bs-list-group-action-color: var(--text);
+  --bs-list-group-action-hover-color: var(--text);
+  --bs-list-group-action-hover-bg: var(--hover);
+}
+
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-color: var(--text);
+  --bs-accordion-btn-color: var(--text);
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-active-bg: var(--raised);
+  --bs-accordion-active-color: var(--text);
+}
+
+.badge.bg-secondary {
+  color: var(--muted);
+  background: var(--hover) !important;
+}
+
+.pagination {
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-color: var(--border);
+  --bs-pagination-hover-bg: var(--hover);
+  --bs-pagination-active-bg: var(--accent-solid);
+  --bs-pagination-active-border-color: var(--accent-solid);
+  --bs-pagination-disabled-bg: transparent;
+}
+
+label code {
+  color: inherit;
+}
+
+ul.nav-pills {
+  margin-bottom: 12px;
+
+  // Line up with the content below
+  #page_content > &.m-2 {
+    margin: 0 0 12px !important;
+  }
+}
+
+// Second-level tabs, such as Structure > Relation view
+.nav-pills,
+.nav-tabs {
+  gap: 2px;
+  border: 0;
+
+  .nav-link {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--muted);
+
+    &:hover {
+      color: var(--text);
+      background: var(--hover);
+    }
+
+    &.active {
+      color: var(--text);
+      background: var(--selection);
+    }
+  }
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--popup);
+  --bs-dropdown-color: var(--text);
+  --bs-dropdown-border-color: var(--popup-border);
+  --bs-dropdown-border-radius: 10px;
+  --bs-dropdown-link-color: var(--text);
+  --bs-dropdown-link-hover-color: var(--text);
+  --bs-dropdown-link-hover-bg: var(--selection);
+  --bs-dropdown-link-active-bg: var(--selection);
+  --bs-dropdown-link-active-color: var(--text);
+  --bs-dropdown-padding-y: 5px;
+
+  padding-inline: 5px;
+  box-shadow: var(--shadow);
+
+  .dropdown-item {
+    border-radius: var(--radius-sm);
+  }
+}
+
+// Messages
+.alert,
+.error,
+.confirmation {
+  color: var(--text);
+  border: 0 !important;
+  border-radius: 8px;
+
+  .icon {
+    margin: -2px 6px 0 0;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.error,
+.confirmation {
+  padding: 8px 12px;
+  background: var(--red-bg);
+}
+
+.ajax_notification {
+  top: 52px;
+  width: fit-content;
+  min-width: 180px;
+  max-width: 420px;
+  margin-top: 0;
+  padding: 8px 14px 8px 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  color: var(--text);
+  background-color: var(--raised);
+  background-position: 12px center;
+  box-shadow: var(--shadow);
+}
+
+.tooltip {
+  padding: 5px 9px !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--raised) !important;
+  opacity: 1 !important;
+  font-weight: 400 !important;
+  box-shadow: var(--shadow);
+
+  * {
+    color: var(--text) !important;
+  }
+}
+
+.jqplot-target {
+  color: var(--text);
+}
