@@ -1,0 +1,58 @@
+// A soft glow in the window's top left corner, in one colour that belongs to the open database.
+//
+// CSS cannot hash a string, but it can test which characters the name in the breadcrumb contains.
+// Every character found turns the hue by its own amount, and so do the first and the last one,
+// so the same name always gets the same colour and similar names get different ones.
+
+@use "sass:math";
+@use "sass:string";
+
+$glow-characters: "abcdefghijklmnopqrstuvwxyz0123456789_-";
+
+// An unsupported or missing colour becomes transparent
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+// The canvas with the glow on it. It is placed on the window, not on the element,
+// so the title bar, the sidebar and the gaps read as one surface.
+@mixin glowing-canvas {
+  background:
+    radial-gradient(
+      ellipse var(--glow-width) var(--glow-height) at var(--glow-x) 0,
+      var(--glow),
+      color-mix(in srgb, var(--glow) 74%, transparent) 20%,
+      color-mix(in srgb, var(--glow) 42%, transparent) 42%,
+      color-mix(in srgb, var(--glow) 16%, transparent) 66%,
+      color-mix(in srgb, var(--glow) 4%, transparent) 86%,
+      transparent
+    ) fixed no-repeat,
+    var(--canvas);
+}
+
+// The database is always the second breadcrumb, after the server
+@mixin database-name($test) {
+  :root:has(#server-breadcrumb .breadcrumb-item:nth-child(2) > a[data-raw-text#{$test}]) {
+    @content;
+  }
+}
+
+$hue: "0";
+
+@for $i from 1 through string.length($glow-characters) {
+  $character: string.slice($glow-characters, $i, $i);
+  // Steps of the golden angle keep the characters' turns far apart
+  $turn: math.round(($i * 137.508) % 360);
+
+  @include database-name('*="#{$character}" i') { --glow-#{$i}: #{$turn}; }
+  @include database-name('^="#{$character}" i') { --glow-first: #{math.round(($i * 47.3) % 360)}; }
+  @include database-name('$="#{$character}" i') { --glow-last: #{math.round(($i * 83.7) % 360)}; }
+
+  $hue: "#{$hue} + var(--glow-#{$i}, 0)";
+}
+
+@include database-name("") {
+  --glow: oklch(var(--glow-tone) calc(#{$hue} + var(--glow-first, 0) + var(--glow-last, 0)) / var(--glow-strength));
+}

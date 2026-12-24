@@ -1,0 +1,118 @@
+// Column definitions: create table, add columns, change columns
+.responsivetable:has(> #table_columns) {
+  overflow-x: auto;
+  isolation: isolate;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  > #table_columns {
+    display: table;
+    overflow: visible;
+
+    > caption {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      background: var(--raised);
+      font-weight: 600;
+    }
+
+    // Headings sit in the first body row, so they miss the usual heading style
+    th {
+      color: var(--muted);
+      white-space: nowrap;
+
+      a:not(:has(.icon)) {
+        color: inherit;
+      }
+    }
+
+    th,
+    td {
+      padding: 8px 6px;
+      text-align: start !important;
+
+      &:first-child {
+        padding-inline-start: 12px;
+      }
+
+      &:last-child {
+        padding-inline-end: 12px;
+      }
+    }
+
+    > tbody > tr:last-child > * {
+      border-bottom: 0;
+      padding-bottom: 14px; // clears the floating scrollbar
+    }
+
+    // One height for every kind of field
+    select,
+    input[type=text],
+    textarea {
+      height: 30px;
+      margin: 0;
+    }
+
+    textarea {
+      width: 14em;
+      min-height: 30px;
+      vertical-align: middle;
+    }
+
+    // Second field under a dropdown, such as a custom default value
+    select + input[type=text],
+    select + textarea {
+      margin-top: 6px;
+    }
+
+    .enum_notice {
+      margin: 4px 0 0;
+    }
+  }
+
+  + .tblFooters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+
+    > input[type=checkbox] {
+      margin: 0;
+    }
+
+    > a .icon {
+      display: block;
+      margin: 0;
+    }
+
+    > a + .btn {
+      margin-inline-start: 8px;
+    }
+  }
+}
+
+// Create table: the name row was pinned to the window with a guessed offset. Keep it in the page.
+#table_name_col_no_outer {
+  margin: 0 0 8px;
+}
+
+#table_name_col_no {
+  position: static;
+  margin: 0;
+
+  td {
+    padding-inline: 0 6px;
+  }
+
+  tr + tr {
+    margin-inline-start: 16px;
+  }
+}
+
+// The old offset for that pinned row on small screens
+.responsivetable > #table_columns {
+  margin-top: 0;
+}

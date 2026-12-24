@@ -1,0 +1,95 @@
+// Database > Query > Multi-table query: one card per column, then the SQL editor
+#multi_table_query_form {
+  // The wrappers only group things, so they are not drawn
+  > .pma-fieldset:not(.tblFooters) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    > .pma-fieldset {
+      margin: 0;
+    }
+
+    // SQL editor
+    > .pma-fieldset:last-child {
+      flex: 0 0 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .column_details {
+    display: block;
+    min-width: 296px;
+    padding: 12px;
+    line-height: 28px;
+
+    // Leaves room for the remove button on the same line
+    > .tableNameSelect,
+    > .columnNameSelect {
+      width: 112px;
+      margin: 0;
+      text-overflow: ellipsis;
+    }
+
+    > .columnNameSelect {
+      width: 124px;
+    }
+
+    select,
+    input[type=text] {
+      line-height: 1.5;
+    }
+
+    > .table_alias,
+    > .col_alias {
+      width: 133px;
+      margin: 0;
+    }
+
+    > .btn-link {
+      vertical-align: baseline;
+    }
+  }
+
+  .jsRemoveColumn {
+    top: 13px !important;
+    right: 6px !important;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    background-size: 10px;
+
+    &:hover {
+      background-color: rgba(127, 127, 127, 0.2);
+    }
+  }
+
+  // "Add column" is a tile in the same row, as tall as the cards
+  .query-form__fieldset--inline:has(> #add_column_button) {
+    display: flex;
+    padding: 0;
+    border: 0;
+  }
+
+  #add_column_button {
+    min-width: 120px;
+    min-height: 40px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    color: var(--muted);
+    background: transparent;
+
+    &:hover {
+      color: var(--text);
+      background: var(--hover);
+    }
+  }
+}

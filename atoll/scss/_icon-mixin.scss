@@ -1,0 +1,9 @@
+@mixin icon($name, $size: 16px, $color: var(--icon-gray)) {
+  content: "";
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background: $color;
+  -webkit-mask: url("../img/icons/#{$name}.svg") center / contain no-repeat;
+  mask: url("../img/icons/#{$name}.svg") center / contain no-repeat;
+}

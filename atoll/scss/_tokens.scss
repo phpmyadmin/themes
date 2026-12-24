@@ -1,0 +1,144 @@
+// Design tokens. Change a colour here and the whole theme follows.
+//
+// Colours follow JetBrains' "Islands Light" and "Islands Dark" themes; the comments name the
+// matching theme key or palette entry.
+
+// auto follows the system setting; theme-light.scss and theme-dark.scss fix it
+$scheme: auto !default;
+
+@mixin light {
+  color-scheme: light;
+  --canvas: #ebecf0; // MainWindow.background
+  --glow-tone: 0.72 0.15; // lightness and chroma, the hue comes from the database
+  --glow-strength: 0.28;
+  --island: #fff; // ToolWindow.background
+  --raised: #f7f8fa; // PanelBackground
+  --popup: #fff; // Popup.background
+  --popup-border: #dfe1e5; // Popup.borderColor
+  --hover: #ebecf0; // HoverBackground
+  --field: #fff; // TextField.background
+  --button: #fff;
+  --button-border: #c9ccd6; // Button.startBorderColor
+  --border: #ebecf0; // Borders.color
+  --border-strong: #c9ccd6; // Component.borderColor
+  --switch-off: #818594; // Gray7
+  --text: #000; // Gray1
+  --muted: #6c707e; // StatusBar.Widget.foreground
+  --accent: #315fbd; // Link.activeForeground
+  --accent-solid: #3574f0; // Button.default
+  --accent-solid-hover: #3369d6; // Blue3
+  --selection: #d4e2ff; // selectionBackground
+  --tab: rgba(212, 226, 255, 0.7); // EditorTabs.underlinedTabBackground
+  --tab-border: #a0bdf8; // EditorTabs.underlinedBorderColor
+  --row-hover: #f5f8fe; // CARET_ROW_COLOR
+  --stripe: #f7f8fa; // Table.stripeColor
+  // Icons
+  --icon-gray: #6c707e;
+  --blue: #3574f0;
+  --green: #208a3c;
+  --yellow: #ffaf0f;
+  --key: #e66d17;
+  --orange: #e66d17;
+  --red: #db3b4b; // Label.errorForeground
+  --purple: #834df0;
+  // Notices
+  --green-bg: #f2fcf3;
+  --yellow-bg: #fff5db;
+  --red-bg: #fff2f3;
+  --blue-bg: #edf3ff;
+  --shadow: 0 10px 32px rgba(24, 28, 38, 0.18), 0 2px 6px rgba(24, 28, 38, 0.08);
+  // Editor scheme "Light"
+  --code-text: #080808;
+  --code-selection: #a6d2ff;
+  --code-keyword: #0033b3;
+  --code-string: #067d17;
+  --code-number: #1750eb;
+  --code-comment: #8c8c8c;
+  --code-name: #871094;
+  --code-function: #00627a;
+  --code-line-number: #aeb3c2;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --canvas: #26282b; // MainWindow.background
+  --glow-tone: 0.6 0.14;
+  --glow-strength: 0.32;
+  --island: #191a1c; // ToolWindow.background
+  --raised: #26282b; // BackgroundLight
+  --popup: #26282b; // Popup.background
+  --popup-border: #323438; // Popup.borderColor
+  --hover: #393b40; // hoverBackground
+  --field: #191a1c; // TextField.background
+  --button: transparent; // Button.startBackground
+  --button-border: #4e5157; // Button.startBorderColor
+  --border: #323438; // separatorColor
+  --border-strong: #43454a; // Component.borderColor
+  --switch-off: #5a5d63; // Gray6
+  --text: #d1d3d9; // ForegroundDefault
+  --muted: #9da0a8; // StatusBar.Widget.foreground
+  --accent: #6b9bfa; // Link.activeForeground
+  --accent-solid: #3574f0; // Button.default
+  --accent-solid-hover: #467ff2; // Blue7
+  --selection: #2e436e; // selectionBackground
+  --tab: #25324d; // EditorTabs.underlinedTabBackground
+  --tab-border: #35538f; // EditorTabs.underlinedBorderColor
+  --row-hover: #1f2024; // CARET_ROW_COLOR
+  --stripe: #1f2024;
+  // Icons
+  --icon-gray: #ced0d6;
+  --blue: #548af7;
+  --green: #57965c;
+  --yellow: #f2c55c;
+  --key: #f2c55c;
+  --orange: #e08855;
+  --red: #db5c5c; // Label.errorForeground
+  --purple: #b589ec;
+  // Notices
+  --green-bg: #253627;
+  --yellow-bg: #3d3223;
+  --red-bg: #402929;
+  --blue-bg: #25324d;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  // Editor scheme "Islands Dark"
+  --code-text: #bcbec4;
+  --code-selection: #214283;
+  --code-keyword: #cf8e6d;
+  --code-string: #6aab73;
+  --code-number: #2aacb8;
+  --code-comment: #7a7e85;
+  --code-name: #c77dbb;
+  --code-function: #56a8f5;
+  --code-line-number: #4b5059;
+}
+
+// Rules for the dark look only
+@mixin when-dark {
+  @if $scheme == dark {
+    @media screen { @content; }
+  } @else if $scheme == auto {
+    @media screen and (prefers-color-scheme: dark) { @content; }
+  }
+}
+
+:root {
+  @include light;
+
+  --gap: 4px; // canvas between panels
+  --radius: 10px;
+  --radius-sm: 6px;
+  --bar: 32px; // breadcrumb bar
+  --glow-x: 240px; // centre of the glow, from the left edge
+  --glow-width: 760px;
+  --glow-height: 420px;
+  --logo: 130px; // logo's share of the breadcrumb bar
+  --slide: 0.12s ease-out; // panels making room for the console
+  --status: 28px; // strip under the main panel, holds the collapsed console
+  --icon-color: var(--icon-gray);
+}
+
+@include when-dark {
+  :root {
+    @include dark;
+  }
+}

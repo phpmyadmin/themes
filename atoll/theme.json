@@ -1,0 +1,8 @@
+{
+    "name": "Atoll",
+    "version": "1.0",
+    "description": "Floating-panel, IDE-style theme for phpMyAdmin with automatic light and dark modes",
+    "author": "Narek Meliksetyan",
+    "url": "https://github.com/NarekMeliksetyan/phpmyadmin-theme-atoll",
+    "supports": ["5.2"]
+}

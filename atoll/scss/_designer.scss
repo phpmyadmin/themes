@@ -1,0 +1,134 @@
+// Matched by its content: the core loads pages in place and leaves the body id behind
+#page_content:has(.designer_header) {
+  padding-top: 0;
+}
+
+.designer_header {
+  padding: 5px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--raised);
+}
+
+#name-panel {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.side-menu {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: left;
+
+  &.designer_header a,
+  &.designer_header a.first,
+  &.designer_header a.last {
+    border: 0;
+  }
+
+  a.M_butt,
+  a.M_butt_Selected_down {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    margin: 0;
+    padding: 0 5px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-weight: 400;
+
+    &:hover {
+      border: 0;
+      background: var(--hover);
+      text-decoration: none;
+    }
+
+    span.hide {
+      display: none;
+    }
+  }
+
+  a.M_butt_Selected_down {
+    background: var(--selection);
+  }
+}
+
+.designer_tab {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--island);
+  box-shadow: var(--shadow);
+
+  .header,
+  .tab_zag,
+  .tab_zag_2,
+  .small_tab,
+  .small_tab_pref {
+    color: var(--text);
+    background: var(--raised);
+    font-weight: 600;
+  }
+
+  .small_tab:hover,
+  .small_tab_pref:hover {
+    color: var(--text);
+    background: var(--hover);
+  }
+
+  .tab_zag_2 {
+    background: var(--selection);
+  }
+
+  img[src*="/designer/"] {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.tab_field:hover {
+  background: var(--row-hover);
+}
+
+// The column shown as the table's label
+.tab_field_3,
+.tab_field_3:hover {
+  background: var(--blue-bg);
+}
+
+#designer_hint {
+  padding: 6px 10px;
+  border: 1px solid var(--popup-border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--popup);
+  box-shadow: var(--shadow);
+}
+
+#layer_menu {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--raised);
+}
+
+a.trigger {
+  color: var(--text);
+  background-color: var(--raised);
+  border-color: var(--border);
+  border-radius: 8px 0 0 8px;
+}
+
+// Relation lines are drawn in fixed dark colours, so lighten them on dark
+#canvas {
+  background: transparent;
+}
+
+@include when-dark {
+  #canvas {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}

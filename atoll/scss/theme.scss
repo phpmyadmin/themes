@@ -1,0 +1,30 @@
+@import "tokens";
+@import "icon-mixin";
+@import "bootstrap-config";
+
+// Structure inherited from phpMyAdmin's Bootstrap theme, with every colour replaced by a token
+@import "base/common";
+@import "base/enum-editor";
+@import "base/gis";
+@import "base/navigation";
+@import "base/designer";
+@import "base/codemirror";
+@import "base/jqplot";
+
+// Atoll
+@import "glow";
+@import "elements";
+@import "layout";
+@import "sidebar";
+@import "grid";
+@import "editor";
+@import "query";
+@import "columns";
+@import "console";
+@import "dialogs";
+@import "designer";
+@import "login";
+@import "icon-base";
+@import "icons";
+
+@import "base/print";

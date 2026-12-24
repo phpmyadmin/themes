@@ -1,0 +1,187 @@
+// Collapsed, the console is a label in the status strip. Open, it is a panel of its own.
+#pma_console_container {
+  z-index: 802; // over the sidebar and its resize handle
+  pointer-events: none;
+
+  &:has(> #pma_console > .toolbar:not(.collapsed)) {
+    padding-top: var(--gap);
+    @include glowing-canvas;
+  }
+}
+
+#pma_console {
+  left: var(--gap);
+  overflow: clip;
+  margin-right: calc(var(--gap) * 2);
+  margin-inline-start: 0 !important; // spans the window, not just the main column
+  margin-bottom: var(--gap);
+  border-radius: var(--radius);
+  pointer-events: auto;
+
+  &:has(> .toolbar.collapsed) {
+    width: fit-content;
+    margin-bottom: 0;
+    border-radius: 0;
+
+    > .card {
+      display: none;
+    }
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 36px;
+    padding: 0 8px;
+    border: 0;
+    background: var(--island);
+
+    .button,
+    .text,
+    .switch_button {
+      float: none;
+      margin: 0;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+
+      &:hover,
+      &.active {
+        color: var(--text);
+        background: var(--hover);
+      }
+
+      &.hide {
+        display: none;
+      }
+    }
+
+    .switch_button {
+      margin-inline-end: auto;
+      color: var(--text);
+      font-weight: 500;
+
+      .icon {
+        margin: 0 4px 0 0;
+      }
+    }
+
+    &.collapsed,
+    &.collapsed:not(:hover) {
+      display: flex;
+      height: var(--status);
+      padding: 0 4px;
+      border: 0;
+      background: transparent;
+
+      .switch_button {
+        padding: 1px 8px;
+        color: var(--muted);
+        font-size: 0.75rem;
+
+        &:hover {
+          color: var(--text);
+          background: var(--island);
+        }
+      }
+    }
+  }
+
+  .content {
+    border-top: 1px solid var(--border);
+    background: var(--island);
+
+    &.console_dark_theme,
+    &.console_dark_theme .CodeMirror-wrap {
+      background: #191a1c;
+    }
+  }
+
+  // Rows span the panel; the prompt sits under the toolbar's icon and the code under its title
+  > .content {
+    padding-top: 4px;
+  }
+
+  .message,
+  .query_input {
+    margin: 0;
+    padding: 4px 16px 4px 39px;
+    font-family: $font-family-monospace;
+    font-size: 0.78125rem;
+    line-height: 20px;
+
+    &::before {
+      z-index: 3;
+      top: 4px;
+      left: 20px;
+      pointer-events: none;
+      color: var(--muted);
+    }
+  }
+
+  .query_input {
+    // CodeMirror indents its lines by 16px
+    padding-left: 23px;
+
+    .CodeMirror {
+      line-height: 20px;
+    }
+
+    .CodeMirror-lines {
+      padding: 0;
+    }
+  }
+
+  .message {
+    border-bottom-color: var(--border);
+
+    .query {
+      padding: 0;
+    }
+
+    .text {
+      background: transparent;
+    }
+
+    .action_content {
+      padding: 2px 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--raised);
+      font-family: $font-family-sans-serif;
+    }
+
+    span.action {
+      border-radius: 5px;
+
+      &:hover {
+        background: var(--hover);
+      }
+    }
+
+    .bookmark_label {
+      color: #fff;
+      background: var(--accent-solid);
+    }
+  }
+
+  .CodeMirror {
+    border: 0;
+  }
+
+  .mid_layer {
+    background: #000;
+  }
+
+  .card {
+    border: 0;
+    border-left: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: var(--island);
+
+    &.show {
+      box-shadow: var(--shadow);
+    }
+  }
+}

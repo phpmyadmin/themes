@@ -1,0 +1,72 @@
+body#loginform {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--canvas);
+
+  #page_content {
+    width: 100%;
+    padding: 24px 16px;
+  }
+
+  div.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 28px;
+    border-radius: 16px;
+    background: var(--island);
+    box-shadow: var(--shadow);
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 1.125rem;
+  }
+
+  .card {
+    border: 0;
+  }
+
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .card-header {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  form .card:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .card-footer {
+    margin-top: 18px;
+  }
+
+  .form-control,
+  .form-select {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  #input_go {
+    width: 100%;
+    padding: 7px;
+  }
+}
+
+div#modalOverlay {
+  background: var(--canvas);
+}
