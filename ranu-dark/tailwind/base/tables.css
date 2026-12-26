@@ -1,0 +1,18 @@
+/* Table layout; tailwind/components.css styles tables as the Ranu result
+   grid. */
+.table {
+  th,
+  td {
+    vertical-align: middle;
+
+    > span:empty::before {
+      content: "\200b";
+    }
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .table th.position-sticky {
+    top: 94px;
+  }
+}

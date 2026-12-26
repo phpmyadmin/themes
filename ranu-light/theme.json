@@ -1,0 +1,10 @@
+{
+    "name": "Ranu Light",
+    "version": "1.3.0",
+    "description": "Ranu's light theme for phpMyAdmin",
+    "author": "fikrifyanto",
+    "url": "https://github.com/fikrify/ranu-phpmyadmin",
+    "supports": [
+        "5.2"
+    ]
+}

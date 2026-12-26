@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="spin" width="16" height="16" viewBox="0 0 16 16">
+  <style>
+    path { opacity: 0; }
+    path:first-of-type { opacity: 1; }
+
+    /* No shorthand: it would reset the delays below. */
+    :root:target path {
+      animation-name: frame;
+      animation-duration: 800ms;
+      animation-timing-function: step-end;
+      animation-iteration-count: infinite;
+    }
+
+    path:nth-of-type(2) { animation-delay: -720ms; }
+    path:nth-of-type(3) { animation-delay: -640ms; }
+    path:nth-of-type(4) { animation-delay: -560ms; }
+    path:nth-of-type(5) { animation-delay: -480ms; }
+    path:nth-of-type(6) { animation-delay: -400ms; }
+    path:nth-of-type(7) { animation-delay: -320ms; }
+    path:nth-of-type(8) { animation-delay: -240ms; }
+    path:nth-of-type(9) { animation-delay: -160ms; }
+    path:nth-of-type(10) { animation-delay: -80ms; }
+
+    @keyframes frame {
+      0% { opacity: 1; }
+      10%, 100% { opacity: 0; }
+    }
+  </style>
+  <!-- Braille frames: ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ -->
+  <g fill="none" stroke="#09f" stroke-width="3" stroke-linecap="round">
+    <path d="M5.5 3h0M5.5 8h0M10.5 3h0"/>
+    <path d="M5.5 3h0M10.5 3h0M10.5 8h0"/>
+    <path d="M5.5 3h0M10.5 3h0M10.5 8h0M10.5 13h0"/>
+    <path d="M10.5 3h0M10.5 8h0M10.5 13h0"/>
+    <path d="M5.5 13h0M10.5 3h0M10.5 8h0M10.5 13h0"/>
+    <path d="M5.5 13h0M10.5 8h0M10.5 13h0"/>
+    <path d="M5.5 8h0M5.5 13h0M10.5 13h0"/>
+    <path d="M5.5 3h0M5.5 8h0M5.5 13h0M10.5 13h0"/>
+    <path d="M5.5 3h0M5.5 8h0M5.5 13h0"/>
+    <path d="M5.5 3h0M5.5 8h0M5.5 13h0M10.5 3h0"/>
+  </g>
+</svg>

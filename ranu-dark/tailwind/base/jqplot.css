@@ -1,0 +1,445 @@
+/* jqPlot */
+
+/* jqPlot positions its canvases and labels with inline `left`/`top`, so a
+   plot is always laid out left to right. The build flips physical sides for
+   RTL; these rules use logical sides, and the direction comes through a custom
+   property the flip leaves alone. */
+.jqplot-target {
+  --jqplot-direction: ltr;
+
+  position: relative;
+  direction: var(--jqplot-direction);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 1em;
+}
+
+/* rules applied to all axes */
+.jqplot-axis {
+  color: var(--color-fg-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jqplot-xaxis {
+  margin-top: 10px;
+}
+
+.jqplot-x2axis {
+  margin-bottom: 10px;
+}
+
+.jqplot-yaxis {
+  margin-inline-end: 10px;
+}
+
+.jqplot-y2axis,
+.jqplot-y3axis,
+.jqplot-y4axis,
+.jqplot-y5axis,
+.jqplot-y6axis,
+.jqplot-y7axis,
+.jqplot-y8axis,
+.jqplot-y9axis,
+.jqplot-yMidAxis {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+/* rules applied to all axis tick divs */
+.jqplot-axis-tick,
+.jqplot-xaxis-tick,
+.jqplot-yaxis-tick,
+.jqplot-x2axis-tick,
+.jqplot-y2axis-tick,
+.jqplot-y3axis-tick,
+.jqplot-y4axis-tick,
+.jqplot-y5axis-tick,
+.jqplot-y6axis-tick,
+.jqplot-y7axis-tick,
+.jqplot-y8axis-tick,
+.jqplot-y9axis-tick,
+.jqplot-yMidAxis-tick {
+  position: absolute;
+  white-space: pre;
+}
+
+.jqplot-xaxis-tick {
+  top: 0;
+  /* initial position untill tick is drawn in proper place */
+  inset-inline-start: 15px;
+  vertical-align: top;
+}
+
+.jqplot-x2axis-tick {
+  bottom: 0;
+  /* initial position untill tick is drawn in proper place */
+  inset-inline-start: 15px;
+  vertical-align: bottom;
+}
+
+.jqplot-yaxis-tick {
+  inset-inline-end: 0;
+  /* initial position untill tick is drawn in proper place */
+  top: 15px;
+  text-align: end;
+
+  &.jqplot-breakTick {
+    inset-inline-end: -20px;
+    margin-inline-end: 0;
+    padding: 1px 5px 1px;
+    z-index: 2;
+    font-size: 1.5em;
+  }
+}
+
+.jqplot-y2axis-tick,
+.jqplot-y3axis-tick,
+.jqplot-y4axis-tick,
+.jqplot-y5axis-tick,
+.jqplot-y6axis-tick,
+.jqplot-y7axis-tick,
+.jqplot-y8axis-tick,
+.jqplot-y9axis-tick {
+  inset-inline-start: 0;
+  /* initial position untill tick is drawn in proper place */
+  top: 15px;
+  text-align: start;
+}
+
+.jqplot-yMidAxis-tick {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.jqplot-xaxis-label {
+  margin-top: 10px;
+  font-size: 11pt;
+  position: absolute;
+}
+
+.jqplot-x2axis-label {
+  margin-bottom: 10px;
+  font-size: 11pt;
+  position: absolute;
+}
+
+.jqplot-yaxis-label {
+  margin-inline-end: 10px;
+  font-size: 11pt;
+  position: absolute;
+}
+
+.jqplot-yMidAxis-label {
+  font-size: 11pt;
+  position: absolute;
+}
+
+.jqplot-y2axis-label,
+.jqplot-y3axis-label,
+.jqplot-y4axis-label,
+.jqplot-y5axis-label,
+.jqplot-y6axis-label,
+.jqplot-y7axis-label,
+.jqplot-y8axis-label,
+.jqplot-y9axis-label {
+  font-size: 11pt;
+  margin-inline-start: 10px;
+  position: absolute;
+}
+
+.jqplot-meterGauge-tick {
+  font-size: 0.75em;
+  color: var(--color-fg-2);
+}
+
+.jqplot-meterGauge-label {
+  font-size: 1em;
+  color: var(--color-fg-2);
+}
+
+table {
+  &.jqplot-table-legend {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    margin-left: 12px;
+    margin-right: 12px;
+    background-color: var(--color-popover);
+    border: 1px solid var(--color-line);
+    position: absolute;
+    font-size: 0.75em;
+  }
+
+  &.jqplot-cursor-legend {
+    background-color: var(--color-popover);
+    border: 1px solid var(--color-line);
+    position: absolute;
+    font-size: 0.75em;
+  }
+}
+
+td {
+  &.jqplot-table-legend {
+    vertical-align: middle;
+  }
+
+  &.jqplot-seriesToggle {
+    &:hover,
+    &:active {
+      cursor: pointer;
+    }
+  }
+}
+
+.jqplot-table-legend .jqplot-series-hidden {
+  text-decoration: line-through;
+}
+
+div {
+  &.jqplot-table-legend-swatch-outline {
+    border: 1px solid var(--color-line);
+    padding: 1px;
+  }
+
+  &.jqplot-table-legend-swatch {
+    width: 0;
+    height: 0;
+    border-top-width: 5px;
+    border-bottom-width: 5px;
+    border-left-width: 6px;
+    border-right-width: 6px;
+    border-top-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-right-style: solid;
+  }
+}
+
+.jqplot-title {
+  top: 0;
+  inset-inline-start: 0;
+  padding-bottom: 0.5em;
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+
+table.jqplot-cursor-tooltip {
+  border: 1px solid var(--color-line);
+  font-size: 0.75em;
+}
+
+.jqplot-cursor-tooltip,
+.jqplot-highlighter-tooltip,
+.jqplot-canvasOverlay-tooltip {
+  padding: 4px 8px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-tooltip);
+  color: var(--color-on-tooltip);
+  font-size: var(--text-caption);
+  white-space: nowrap;
+  box-shadow: var(--shadow-pop);
+  z-index: 3;
+}
+
+.jqplot-point-label {
+  font-size: 0.75em;
+  z-index: 2;
+}
+
+td.jqplot-cursor-legend-swatch {
+  vertical-align: middle;
+  text-align: center;
+}
+
+div.jqplot-cursor-legend-swatch {
+  width: 1.2em;
+  height: 0.7em;
+}
+
+.jqplot-error {
+  /* Styles added to the plot target container when there is an error go here. */
+  text-align: center;
+}
+
+.jqplot-error-message {
+  /* Styling of the custom error message div goes here. */
+  position: relative;
+  top: 46%;
+  display: inline-block;
+}
+
+div {
+  &.jqplot-bubble-label {
+    font-size: 0.8em;
+    padding-left: 2px;
+    padding-right: 2px;
+    color: rgb(20%, 20%, 20%);
+
+    &.jqplot-bubble-label-highlight {
+      background: rgba(90%, 90%, 90%, 0.7);
+    }
+  }
+
+  &.jqplot-noData-container {
+    text-align: center;
+    background-color: var(--color-card-inset);
+  }
+}
+
+/* The query mix pie. jqPlot pins the legend to the container's corner and
+   centres the pie in the remaining space; the pie's size follows the height,
+   so cap the width relative to it to keep the legend close at every size.
+   Its grid canvas only paints the light default frame. */
+#serverstatusquerieschart {
+  --chart-height: clamp(22rem, 45vw, 26rem);
+
+  max-width: calc(var(--chart-height) + 14rem);
+  height: var(--chart-height);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-sans);
+
+  .jqplot-grid-canvas {
+    visibility: hidden;
+  }
+
+  table.jqplot-table-legend {
+    max-width: calc(100% - 24px);
+    border-collapse: separate;
+    border-spacing: 6px 3px;
+    border-radius: var(--radius-md);
+    background: var(--color-popover);
+    color: var(--color-fg-2);
+    font-size: var(--text-caption);
+    overflow-wrap: anywhere;
+  }
+
+  td.jqplot-table-legend {
+    padding: 0;
+    border: 0;
+  }
+
+  .jqplot-table-legend-swatch-outline {
+    border: 0;
+    padding: 0;
+  }
+
+  div.jqplot-table-legend-swatch {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+  }
+
+  /* The pie draws its own shadow canvas; on a dark card it only muddies edges. */
+  .jqplot-series-shadowCanvas {
+    visibility: hidden;
+  }
+
+  /* phpMyAdmin hard-codes the bright Tango palette; tone pie and legend alike. */
+  :is(.jqplot-series-canvas, .jqplot-pieRenderer-highlight-canvas, div.jqplot-table-legend-swatch) {
+    filter: saturate(0.8) brightness(0.92);
+  }
+
+  .jqplot-data-label {
+    color: var(--color-fg);
+    font: 500 var(--text-caption) / 1.25 var(--font-mono);
+    text-shadow: 0 1px 2px var(--color-bg), 0 0 3px var(--color-bg);
+  }
+
+  .jqplot-highlighter-tooltip {
+    max-width: calc(100% - 24px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Server monitor: each chart and its legend form one card. jqPlot paints grid
+   and axis lines in light grey on a canvas, so they are dimmed as a layer.
+   monitor.js sizes each chart to its cell; the chart takes the card's
+   content width instead, so jqPlot draws its axis labels inside the card's
+   padding rather than on its edge. The cells' 6px gutters sit outside the
+   content edge. Once it holds charts, a fixed layout shares the column's
+   full width out evenly: monitor.js sizes the cells short of it. Not
+   before: monitor.js measures the gutter from two empty cells first. */
+#chartGrid {
+  margin: -6px;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  &:has(.monitorChart) {
+    width: calc(100% + 12px);
+    table-layout: fixed;
+  }
+
+  /* phpMyAdmin appends rows straight to the table, without a tbody. */
+  tr > td {
+    padding: 6px;
+    vertical-align: top;
+  }
+
+  [id^="gridChartContainer"] {
+    padding: 12px 12px 8px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    background: var(--color-card);
+  }
+
+  div.monitorChart {
+    width: 100% !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    /* The title reads with the page; the build flips this for RTL. */
+    .jqplot-title {
+      padding-inline: 4px;
+      direction: ltr;
+      color: var(--color-fg);
+      text-align: start !important;
+    }
+
+    .jqplot-grid-canvas {
+      opacity: 0.22;
+    }
+
+    /* The newest tick is the trailing edge, "now": centred on the edge it
+       would overflow the card or run into its neighbour. */
+    .jqplot-xaxis > .jqplot-xaxis-tick:last-child {
+      visibility: hidden;
+    }
+  }
+
+  /* The legend phpMyAdmin builds below each chart: inline-sized swatches. */
+  [id^="gridChartContainer"] > div:not(.monitorChart) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding: 4px 4px 0 !important;
+    color: var(--color-fg-2);
+    font-size: var(--text-caption);
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      float: none !important;
+
+      > div {
+        float: none !important;
+      }
+
+      > div:first-child {
+        width: 8px !important;
+        height: 8px !important;
+        border-radius: 50%;
+      }
+
+      > .clearfloat {
+        display: none;
+      }
+    }
+  }
+}

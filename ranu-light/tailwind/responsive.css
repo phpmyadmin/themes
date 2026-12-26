@@ -1,0 +1,457 @@
+@media screen and (max-width: 768px) {
+  body:has(> #pma_navigation),
+  #floating_menubar,
+  #pma_console_container #pma_console {
+    margin-inline: 0 !important;
+  }
+
+  #floating_menubar {
+    position: fixed;
+    inset-inline: 0;
+    width: auto !important;
+    z-index: 110 !important;
+  }
+
+  #pma_console_container {
+    inset-inline: 12px;
+    margin-inline: 0;
+
+    #pma_console > .content {
+      max-block-size: max(0px, calc(100dvh - 96px - var(--console-toolbar-height)));
+    }
+  }
+
+  #server-breadcrumb {
+    block-size: 48px;
+  }
+
+  .breadcrumb-navbar {
+    flex-wrap: nowrap;
+    padding-inline: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    > * {
+      flex: none;
+      white-space: nowrap;
+    }
+  }
+
+  body:has(> #pma_navigation) .breadcrumb-navbar {
+    padding-inline-start: 52px;
+  }
+
+  #page_nav_icons {
+    inset-block-start: 48px;
+    inset-inline-end: 0;
+    z-index: 111;
+    gap: 4px;
+    padding-inline: 8px;
+
+    > :not(:empty) {
+      inline-size: 40px;
+      block-size: 40px;
+    }
+  }
+
+  #topmenucontainer {
+    padding: 0;
+
+    .navbar {
+      block-size: 48px;
+      /* Center the menu toggle under the database drawer toggle. */
+      padding-inline: 6px;
+    }
+
+    .navbar-toggler {
+      display: grid;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      padding: 0;
+      background: transparent;
+      color: var(--color-fg-2);
+
+      /* The visual highlight is smaller than the touch target. */
+      &::before {
+        content: "";
+        grid-area: 1 / 1;
+        inline-size: 32px;
+        block-size: 32px;
+        border-radius: var(--radius-md);
+        background: var(--menu-toggle-fill, transparent);
+      }
+
+      &:focus {
+        box-shadow: none;
+      }
+
+      &:focus-visible::before {
+        outline: 2px solid var(--color-blue-text);
+        outline-offset: 1px;
+      }
+
+      &:active {
+        --menu-toggle-fill: var(--color-hover);
+        color: var(--color-fg);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          --menu-toggle-fill: var(--color-hover);
+          color: var(--color-fg);
+        }
+      }
+
+      &[aria-expanded="true"] {
+        --menu-toggle-fill: var(--color-blue-soft);
+        color: var(--color-blue-text);
+
+        .navbar-toggler-icon {
+          mask-image: url("../img/tabler/x.svg");
+        }
+      }
+
+      .navbar-toggler-icon {
+        grid-area: 1 / 1;
+        inline-size: 18px;
+        block-size: 18px;
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 5h12M3 9h12M3 13h12' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+    }
+  }
+
+  #navbarNav {
+    position: absolute;
+    inset-block-start: calc(100% + 4px);
+    inset-inline: 8px;
+    inline-size: auto !important;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-pop);
+
+    &.collapsing {
+      overflow: hidden !important;
+      transition: none;
+    }
+
+    &.show {
+      max-block-size: min(55dvh, 22rem);
+      overflow: auto !important;
+    }
+  }
+
+  #topmenu {
+    align-items: stretch;
+    padding-block: 4px;
+
+    > li:is(:first-child, :last-child, li + li) {
+      margin-inline: 8px;
+    }
+
+    .nav-link {
+      height: auto;
+      min-block-size: 40px;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+
+      .icon {
+        flex: none;
+      }
+    }
+
+    > .dropdown.d-none:has(> .dropdown-menu > li) {
+      display: block !important;
+      position: static;
+      visibility: visible;
+    }
+
+    > .dropdown.d-none:not(:has(> .dropdown-menu > li)) {
+      display: none !important;
+    }
+
+    > .dropdown > .dropdown-menu {
+      position: static;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+
+      .nav-link {
+        height: auto;
+      }
+    }
+  }
+
+  #pma_navigation {
+    height: 100dvh;
+    pointer-events: none;
+
+    > :is(.pma_drop_handler, .pma_sql_import_status) {
+      pointer-events: auto;
+    }
+
+    > .pma_sql_import_status {
+      max-inline-size: calc(100% - 50px);
+      z-index: 3;
+    }
+
+    > #pma_navigation_resizer {
+      display: none !important;
+      width: 0 !important;
+    }
+
+    > :is(#ranu_mobile_navigation_toggle, #pma_navigation_collapser) {
+      position: fixed;
+      inset-block-start: 4px;
+      inset-inline: 8px auto !important;
+      inline-size: 40px;
+      block-size: 40px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    > #ranu_mobile_navigation_toggle {
+      display: block;
+    }
+
+    &:has(> #ranu_mobile_navigation_toggle) > #pma_navigation_collapser {
+      display: none;
+    }
+
+    > #pma_navigation_content {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0 auto;
+      inline-size: min(20rem, calc(100% - 24px));
+      block-size: 100%;
+      z-index: 1;
+      translate: none !important;
+      transition: none !important;
+      pointer-events: auto;
+    }
+
+    #pmalogo {
+      padding-inline-start: 52px;
+    }
+
+    #pma_navigation_header:not(:has(> #pmalogo)) {
+      padding-block-start: 48px;
+    }
+
+    /* phpMyAdmin tracks expanded branches using jQuery :visible, which
+       needs layout boxes even while the drawer is closed. */
+    &:not([style*="width:"]) > #pma_navigation_content,
+    &[style*="width: 0px"] > #pma_navigation_content,
+    > #ranu_mobile_navigation_toggle[aria-expanded="false"] + #pma_navigation_content {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    > #ranu_mobile_navigation_toggle[aria-expanded="true"] + #pma_navigation_content {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &:has(> #ranu_mobile_navigation_toggle[aria-expanded="true"])::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: var(--color-scrim);
+      pointer-events: auto;
+    }
+  }
+
+  /* Upstream clones clipped tree links into the body on hover. Keep clicks
+     on the actual drawer link, not on a focusable copy outside the drawer. */
+  #full_name_layer {
+    display: none !important;
+  }
+
+  #page_content {
+    margin-inline: 12px;
+  }
+
+  body#loginform {
+    padding-block-start: clamp(16px, 6dvh, 48px);
+  }
+
+  #page_content :is(.nav-pills, .nav-tabs, .tblFooters, .with-selected) {
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+  }
+
+  #page_content .with-selected {
+    margin-inline-start: 0;
+  }
+
+  #page_content :is(.row > *, .d-flex > *):has(:is(.table-responsive, [class*="table-responsive-"], .responsivetable)),
+  #page_content :is(.table-responsive, [class*="table-responsive-"], .responsivetable) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  #page_content :is(.table-responsive, [class*="table-responsive-"], .responsivetable),
+  #page_content .pma-fieldset:has(> #showusage) {
+    overflow-x: auto;
+  }
+
+  #page_content :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
+    max-block-size: max(120px, calc(100dvh - 148px));
+  }
+
+  #page_content table.navigation {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    > tbody > tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding-inline: 4px;
+
+      > td {
+        inline-size: auto;
+        max-inline-size: 100%;
+        white-space: normal;
+      }
+
+      > :is(.navigation_separator, td:has(> div.navigation_separator:only-child)),
+      div.navigation_separator {
+        display: none;
+      }
+
+      > .largescreenonly:not(.hide) {
+        display: block;
+      }
+    }
+
+    td > form {
+      flex-wrap: wrap;
+    }
+
+    td :is(.filter_rows, select) {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    span + .filter_rows {
+      margin-inline: 0;
+    }
+  }
+
+  /* The SQL heading includes an unbroken database.table link. */
+  #sqlqueryform .card-header {
+    display: block;
+    padding-block: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  #sqlqueryform #queryfieldscontainer {
+    > .row > * {
+      flex: 0 0 100%;
+      min-inline-size: 0;
+    }
+
+    #fieldsSelect {
+      block-size: 8rem;
+    }
+
+    :is(.CodeMirror, #sqlquery) {
+      max-inline-size: 100%;
+    }
+
+    :is(.btn-toolbar, .btn-group) {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .btn-toolbar > .btn-group {
+      margin-inline-end: 0 !important;
+    }
+
+    .btn-group > .btn {
+      margin-inline-start: 0;
+    }
+  }
+
+  #page_content .result_query :is(.sqlOuter, .sqlOuter pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  #actions_panel :is(td, select) {
+    max-inline-size: 100%;
+  }
+
+  #page_content:has(> #canvas_outer):not(.content_fullscreen) {
+    --board-inset: 12px;
+    --board-top: 108px;
+
+    &:has(> #name-panel) {
+      --board-top: 143px;
+    }
+  }
+
+  #page_content > #side_menu {
+    inset-block-start: var(--board-top);
+    inset-inline: var(--board-inset) auto;
+    margin-inline: 8px;
+    max-inline-size: calc(100% - 2 * (var(--board-inset) + 8px));
+
+    &.right {
+      inset-inline: auto var(--board-inset);
+    }
+  }
+
+  /* Designer reveals rail labels on mouseenter, including emulated hover
+     after a tap. Keep its icons in reach without covering the open list. */
+  #page_content:has(#layer_menu[style*="display: block"]) > #side_menu .hidable {
+    display: none !important;
+  }
+
+  #layer_menu {
+    /* Keep the list on the opposite edge and clear of the collapsed rail. */
+    inset-inline: auto var(--board-inset);
+    max-inline-size: calc(100% - 2 * (var(--board-inset) + 8px) - 44px);
+
+    &.float-start {
+      inset-inline: var(--board-inset) auto;
+    }
+
+    .designer_Tabs {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  :is(#layer_new_relation, #layer_upd_relation, #designer_optionse) {
+    position: fixed;
+    inset: calc(var(--board-top) + 8px) 8px auto !important;
+    inline-size: max-content !important;
+    max-inline-size: calc(100% - 16px);
+    max-block-size: max(0px, calc(100dvh - var(--board-top) - var(--board-bottom) - 8px));
+    margin-inline: auto;
+    overflow: auto;
+  }
+}
+
+/* Without anchors, phpMyAdmin positions the inline editor inside the grid.
+   Let the document scroll so the editor and date picker are not clipped. */
+@media screen {
+  @supports not ((anchor-scope: --cell) and (position-area: block-end)) {
+    #page_content :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
+      max-block-size: none;
+      overflow: visible;
+    }
+  }
+}

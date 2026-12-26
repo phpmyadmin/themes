@@ -1,0 +1,4272 @@
+/*
+ * Ranu components on phpMyAdmin markup: a panel toolbar over a canvas of
+ * bordered cards, filled borderless fields, a flat blue primary button with a
+ * lit top edge, mono result grids with 28px rows and soft status pills.
+ */
+
+/* Page */
+
+body {
+  @apply bg-canvas font-sans text-body text-fg antialiased;
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+  @apply font-display font-semibold tracking-tight text-fg;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue-text);
+  outline-offset: 2px;
+}
+
+a {
+  transition: color 0.14s var(--ease-out);
+}
+
+.nav-link,
+.dropdown-item,
+.list-group-item-action,
+#topmenu a,
+#page_nav_icons a,
+.pagination a,
+.breadcrumb a,
+.navigation a,
+a:has(.icon) {
+  @apply no-underline;
+}
+
+/* Every page starts 16px under the tabs: the margin collapses with that of
+   the page's first block, which may be smaller or missing. */
+#page_content {
+  @apply mx-4 mt-4 pb-6;
+}
+
+#page_content :is(.container, .container-fluid) {
+  @apply px-0;
+}
+
+/* Some templates add Bootstrap's `!important` margin utilities to their
+   heading; the heading keeps its own rhythm. */
+#page_content h2 {
+  @apply flex items-center gap-2 text-[20px];
+
+  margin-block: 24px 16px !important;
+}
+
+/* A heading alone in a `.row` would sit in a flex line, whose margins do
+   not collapse into the next block's. */
+#page_content .row:has(> h2:only-child, > [class*="col"]:only-child > h2:only-child) {
+  display: block;
+}
+
+#page_content h2 .icon {
+  @apply m-0 size-4 bg-fg-3;
+}
+
+/* What opens a page, after the hidden elements phpMyAdmin puts before it,
+   adds nothing to those 16px: a title drops its larger margin, Tracking its
+   line breaks, and a row of cards, whose margins do not collapse, moves up. */
+#page_content :is(h2, br, .row:has(> [class*="col"] > .card)):not(
+  #page_content :not(.modal, .hide, #page_settings_modal, script, style, br, [type="hidden"], div:empty) ~ *,
+  #page_content :not(.modal, .hide, #page_settings_modal, script, style, br, [type="hidden"], div:empty) ~ * *
+) {
+  &:is(h2) {
+    margin-top: 16px !important;
+  }
+
+  &:is(br) {
+    display: none;
+  }
+
+  &:is(.row) {
+    margin-top: -16px;
+  }
+}
+
+/* Rhythm: unrelated blocks sit 16px apart, a heading 24px above its
+   section and 16px over it. A result grid's own controls (its navigation
+   bars, Extra options and the check-all bar) sit 8px from it, so the grid
+   reads as one group. Margins collapse through phpMyAdmin's wrapper divs
+   and forms, so each block sets only its own. */
+#page_content :is(.card, .alert, .result_query, hr) {
+  @apply my-4;
+}
+
+/* Separate change notices from the edit grid or the SQL card they introduce. */
+#page_content:has(> #insertForm) {
+  > :is(.alert, .result_query:has(> .alert)):has(~ #insertForm),
+  .alert:has(+ :is(.card, .sqlOuter)) {
+    @apply mb-6;
+  }
+}
+
+/* Cards stacked in Home's and Operations' columns carry `.mt-4`/`.mb-2`
+   utilities. Flex columns do not collapse margins, so each card keeps only
+   its top 16px. */
+#page_content .row > [class*="col"] > .card {
+  margin-block: 16px 0 !important;
+}
+
+/* Manage Preferences and Replication wrap their panels in an extra row. */
+#page_content .row:has(> #maincontainer .prefs-form[name="prefs_import"], > #replication) {
+  margin-inline: 0;
+}
+
+/* The Plugins grid's scrolling wrapper is itself a Bootstrap column. */
+#plugins_plugins > .row {
+  margin-inline: 0;
+
+  > .table-responsive {
+    padding-inline: 0;
+
+    > .table > caption {
+      @apply px-2;
+    }
+  }
+}
+
+/* A scrolling table wrapper does not let the table's margin through, so
+   the wrapper carries it. */
+#page_content :is(.table-responsive, [class*="table-responsive-"]) {
+  @apply mb-4;
+
+  > .table {
+    @apply mb-0;
+  }
+}
+
+/* A grid in a scrolling wrapper scrolls inside its card instead of running
+   past the content column: the wrapper takes the table's box, hugs a narrow
+   grid as the table did, and scrolls at every width (Bootstrap's `-md`…
+   wrappers only scroll below that breakpoint). */
+#page_content :is(.table-responsive, [class*="table-responsive-"]):is(:has(> .table), :has(.table_results)) {
+  @apply w-fit max-w-full overflow-x-auto rounded-xl border border-line bg-card;
+
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+
+  > .table {
+    @apply rounded-none border-0;
+  }
+
+  /* A row's menu (Structure's "More") is placed against an ancestor outside
+     the card, so the scrolling card does not clip it. */
+  :is(.dropdown, .dropup, .dropend, .dropstart, .btn-group) {
+    position: static;
+  }
+
+  > .table::after {
+    @apply rounded-none border-0;
+  }
+}
+
+/* Browse scrolls both ways inside its card, at most a window tall under the
+   toolbar: a scrolling box captures sticky cells, so the header pins to the
+   card's top instead of the page's. makegrid.js moves the grid into `.data`. */
+#page_content :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
+  @apply overflow-auto;
+
+  max-height: calc(100dvh - 128px);
+
+  /* Keep the grid flush with the border after makegrid.js moves .data. */
+  > .data:has(> .table_results) {
+    @apply mb-0;
+  }
+
+  /* The wrapper paints the rounded background, even when its overflow is
+     visible so the outer scroller can keep the header sticky. */
+  .table_results {
+    @apply mb-0 rounded-none border-0 bg-transparent;
+
+    > thead th.position-sticky {
+      top: 0;
+    }
+
+    /* Left-side actions leave a trailing spacer in the headers but not in
+       the data rows. It must not reserve width past the row highlight. */
+    &:has(> thead > tr > td.d-print-none:last-child) {
+      > thead > tr > td.d-print-none:last-child,
+      > tbody > .repeating_header_row > th:last-child {
+        display: none;
+      }
+    }
+  }
+
+  .table_results::after {
+    @apply rounded-none border-0 bg-transparent;
+  }
+}
+
+/* Standalone Browse results scroll with their query and controls in one
+   card. phpMyAdmin already reserves the toolbar, sidebar and Console with
+   body padding and margins; the viewport insets let those size the card. */
+@media screen {
+  @supports (anchor-scope: --cell) and (position-area: block-end) {
+    body:has(> #page_content > .sqlqueryresults .table_results) {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #page_content:has(> .sqlqueryresults .table_results) {
+      @apply min-h-0 flex-1 overflow-auto overscroll-contain rounded-xl border border-line bg-panel;
+
+      margin-block-end: 12px;
+      padding: 0 12px 12px;
+      scrollbar-color: var(--color-line-2) transparent;
+      scrollbar-width: thin;
+
+      /* Let the card own both axes so the grid headings stick to it. */
+      > .sqlqueryresults :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
+        max-block-size: none;
+        overflow: visible;
+      }
+
+      /* Keep the non-grid controls along the visible edge when panning columns. */
+      > .sqlqueryresults > :is(.result_query, .navigation, .pma-fieldset, form[name="displayOptionsForm"]),
+      > .sqlqueryresults > form[name="resultsForm"] > .d-print-none {
+        position: sticky;
+        inset-inline-start: 0;
+      }
+    }
+  }
+}
+
+/* Browse's cell editor sits inside that scrolling card, which would clip the
+   options (NULL, ENUM values, keys) and the date picker under the cell. Fixed
+   boxes escape it, and anchors keep them on the cell. makegrid.js sets inline
+   offsets, hence `!important`; insets can't be tried in @position-try over
+   that, so the placement is all `position-area`. The larger block margins
+   hold them clear of the Console button and the sticky tabs. */
+@supports (anchor-scope: --cell) and (position-area: block-end) {
+  .cEdit {
+    anchor-scope: --cell, --cell-options;
+
+    .edit_box {
+      anchor-name: --cell;
+    }
+
+    > :is(.edit_area, .ui-datepicker) {
+      @apply rounded-md border-line-2 shadow-pop;
+
+      position: fixed !important;
+      inset: auto !important;
+      margin: 6px 0 40px;
+      position-area: block-end span-inline-end;
+    }
+
+    > .edit_area {
+      anchor-name: --cell-options;
+      position-anchor: --cell;
+      position-try-fallbacks: flip-inline, --cell-above, --cell-above flip-inline;
+    }
+
+    > .ui-datepicker {
+      position-anchor: --cell-options;
+      position-try-fallbacks: flip-inline, --cell-above, --cell-above flip-inline, --cell-beside, --cell-beside flip-inline;
+    }
+
+    /* The picker takes the room above, so its options stay level with the
+       cell, and at least as wide: the picker goes beside both. */
+    &:has(> .ui-datepicker[style*="display: block"]) > .edit_area {
+      min-width: max(10em, anchor-size(--cell width));
+      position-try-fallbacks: flip-inline, --cell-end, --cell-end flip-inline;
+    }
+
+    /* Too narrow for the picker beside the cell: it takes the taller side and
+       scrolls in what is left there. `span-all` centres it on the cell, as far
+       as the window's edges allow. */
+    @media (max-width: 767.98px) {
+      > .ui-datepicker {
+        max-height: calc(100% - 46px);
+        margin-inline: 8px;
+        overflow: hidden auto;
+        position-area: block-end span-all;
+        position-try: most-block-size --cell-above-capped;
+      }
+    }
+  }
+}
+
+@position-try --cell-above {
+  position-anchor: --cell;
+  position-area: block-start span-inline-end;
+  margin: 100px 0 6px;
+}
+
+@position-try --cell-above-capped {
+  position-anchor: --cell;
+  position-area: block-start span-all;
+  max-height: calc(100% - 106px);
+  margin: 100px 8px 6px;
+}
+
+@position-try --cell-beside {
+  position-anchor: --cell-options;
+  position-area: inline-end span-all;
+  margin: 100px 6px clamp(6px, 100dvh - 550px, 40px);
+}
+
+@position-try --cell-end {
+  position-anchor: --cell;
+  position-area: inline-end span-block-start;
+  margin: 0 6px;
+}
+
+/* A card's padding is its inset: the first and last blocks drop their
+   margins, also through the plain wrapper divs and forms phpMyAdmin puts
+   around them (Structure's `.no_indexes_defined` around its alert), and
+   over the last block's `!important` `.mb-3` (Operations' Table options).
+   `.row`s and their columns keep their gutter margins. */
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row, .row > *),
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row) > :first-child:not(.row, .row > *),
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row) > :first-child:not(.row) > :first-child:not(.row, .row > *) {
+  @apply mt-0;
+}
+
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :last-child,
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :last-child > :last-child,
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :last-child > :last-child > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Sub-navigation, 16px from its neighbours. Bootstrap's `.m-2`/`.p-2`
+   utilities in the markup are `!important`. */
+#page_content :is(.nav-pills, .nav-tabs) {
+  @apply flex w-fit;
+
+  margin: 16px 0 !important;
+  padding: 3px !important;
+}
+
+/* The panel under tabs is a whole card, not one joined to a tab: undo the
+   markup's `.border-top-0`. */
+#page_content .nav-tabs + .tab-content > .tab-pane > .card {
+  border-top: 1px solid var(--color-line) !important;
+}
+
+#page_content .nav-tabs + *,
+#page_content .nav-tabs + .tab-content > * > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Status lays tabs and side-by-side tables straight into `.row`s. With the
+   container's padding gone, the row's negative gutter would push their
+   boxes past the content edge. */
+#page_content .row:has(> .nav) {
+  @apply my-4;
+
+  > .nav {
+    @apply w-fit;
+
+    margin: 0 calc(var(--bs-gutter-x) * 0.5) !important;
+  }
+}
+
+/* Leave room for the query averages' outside markers inside the page gutter. */
+#page_content .row:has(> #serverstatusqueries) + .row > ul {
+  padding-inline-start: calc(var(--bs-gutter-x) / 2 + 1.25rem);
+  list-style: disc outside;
+
+  > li::marker {
+    color: var(--color-fg-2);
+  }
+}
+
+#page_content .row:has(> .table) {
+  @apply mx-0 gap-x-4;
+
+  > .table {
+    @apply mb-0 px-0;
+  }
+}
+
+/* `.hide` loses to the icon's and the alert's own `display`. phpMyAdmin
+   unhides its alert about settings saved in the browser only when there are
+   some; otherwise the alert's links do nothing. */
+.icon.hide,
+.alert.hide {
+  display: none;
+}
+
+code,
+kbd,
+pre,
+samp {
+  @apply font-mono;
+}
+
+code {
+  @apply text-[0.923em] text-fg;
+}
+
+kbd {
+  @apply rounded-sm bg-field px-1.5 py-px text-caption font-medium text-fg-3;
+}
+
+::selection {
+  @apply bg-blue-soft;
+}
+
+.bg-white,
+.bg-light {
+  background-color: var(--color-card) !important;
+}
+
+.text-dark {
+  color: var(--color-fg) !important;
+}
+
+hr {
+  @apply border-line opacity-100;
+}
+
+#pma_footer,
+.footer {
+  @apply text-caption text-fg-3;
+}
+
+/* Toolbar: the breadcrumb is Ranu's 48px panel toolbar; the menu below
+   it is the row of open tabs on the canvas. */
+
+#floating_menubar {
+  @apply bg-canvas;
+}
+
+#server-breadcrumb {
+  @apply border-b border-line bg-panel;
+}
+
+.breadcrumb-navbar {
+  @apply h-12 gap-y-0 text-ui font-medium;
+
+  .breadcrumb-item {
+    @apply gap-1.5;
+
+    + .breadcrumb-item::before {
+      @apply px-1.5 font-medium text-fg-4;
+    }
+
+    a {
+      @apply text-fg-2;
+
+      &:hover {
+        @apply text-fg;
+      }
+    }
+
+    &:last-of-type a {
+      @apply text-body font-semibold tracking-[-0.1px] text-fg;
+    }
+
+    + .breadcrumb-comment {
+      @apply text-fg-3;
+    }
+
+    .icon {
+      @apply m-0;
+    }
+  }
+}
+
+#topmenucontainer {
+  @apply px-0 pt-3 pb-1;
+
+  .navbar {
+    @apply p-0;
+
+    background: transparent !important;
+  }
+
+  .navbar-toggler {
+    @apply rounded-md border-0 bg-field px-2.5 py-1;
+  }
+}
+
+#topmenu {
+  @apply items-center;
+
+  /* Gutters as `li` margins: menu_resizer.js counts only `outerWidth(true)`. */
+  > li + li {
+    @apply ml-1;
+  }
+
+  > li:first-child {
+    @apply ml-4;
+  }
+
+  > li:last-child {
+    @apply mr-4;
+  }
+
+  /* menu_resizer.js reads these widths once after an in-app navigation: More's
+     while it is hidden, and each tab's just after it becomes a menu item. Both
+     must match what the bar shows, or More runs off the window's edge. */
+  > .dropdown.d-none {
+    @apply invisible absolute top-0 left-0;
+
+    display: block !important;
+  }
+
+  > .dropdown-item {
+    @apply w-auto p-0;
+  }
+
+  .nav-link {
+    @apply flex h-[30px] items-center gap-1.5 rounded-md px-2.5 text-ui font-medium whitespace-nowrap text-fg-2;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+
+    .icon {
+      @apply m-0 size-3.5 bg-fg-3;
+
+      mask-size: 14px 14px;
+    }
+  }
+
+  .nav-item.active > .nav-link {
+    @apply bg-tab text-fg;
+
+    .icon {
+      @apply bg-blue-text;
+    }
+  }
+
+  .dropdown-menu {
+    @apply p-1;
+
+    right: 0;
+    left: auto;
+
+    .nav-item {
+      @apply m-0;
+    }
+
+    .nav-link {
+      @apply h-7 w-full rounded-sm px-2;
+    }
+
+    /* The row is only a holder: its link spans it and alone paints the
+       hover and the current page, or the two fills would nest. */
+    .dropdown-item:has(> .nav-link) {
+      @apply min-h-0 bg-transparent p-0;
+    }
+
+    .dropdown-item.active > .nav-link {
+      @apply bg-tab text-fg;
+    }
+  }
+}
+
+/* Toolbar icons also need centering when phpMyAdmin shows settings inline. */
+#page_nav_icons {
+  @apply flex h-12 items-center gap-2 px-3 py-0;
+
+  > :not(:empty) {
+    @apply relative size-[30px] rounded-md;
+
+    transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover;
+
+      > .icon {
+        @apply bg-fg;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+
+    > .icon {
+      @apply absolute inset-0 m-auto;
+    }
+  }
+}
+
+/* Tabs and the standalone navigation pills share one look: a sunken track
+   with a raised thumb on the selected item. */
+.nav-tabs,
+.nav-pills {
+  @apply inline-flex flex-wrap gap-0.5 rounded-md border-0 bg-track p-[3px];
+
+  .nav-link > .icon {
+    @apply m-0 size-3.5 shrink-0;
+
+    mask-size: 14px 14px;
+  }
+
+  .nav-link {
+    @apply m-0 flex h-auto items-center gap-1.5 rounded-sm border-0 bg-transparent px-2.5 py-1 text-[12.5px]/5 font-medium whitespace-nowrap text-fg-2 no-underline;
+
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-blue-text);
+      outline-offset: -2px;
+      box-shadow: none;
+    }
+
+    &:is(.disabled, :disabled) {
+      @apply text-fg-3;
+
+      cursor: not-allowed;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:not(.active, .disabled, :disabled):hover {
+      @apply bg-transparent text-fg;
+    }
+  }
+
+  .nav-link.active,
+  .show > .nav-link {
+    @apply bg-thumb text-fg shadow-thumb;
+  }
+}
+
+/* Cards */
+
+.pma-fieldset,
+.card {
+  @apply rounded-xl border border-line bg-card text-fg;
+}
+
+.pma-fieldset {
+  @apply my-4 px-4 pt-3.5 pb-4;
+
+  > legend {
+    @apply float-left m-0 mb-3.5 w-full max-w-full border-0 bg-transparent p-0 text-body font-semibold text-fg shadow-none;
+
+    ~ * {
+      clear: left;
+    }
+  }
+
+  /* Groups inside a card are sections split by a hairline, as the
+     inspector's Fields and Referenced by. */
+  .pma-fieldset {
+    @apply m-0 mt-3.5 rounded-none border-0 border-t border-line bg-transparent px-0 pt-3.5 pb-0;
+
+    > legend {
+      @apply text-ui;
+    }
+  }
+
+  &:has(+ .tblFooters) {
+    @apply mb-0 rounded-b-none;
+  }
+}
+
+/* Accordions (the Advisor's fired rules): one card, rows split by
+   hairlines. A row's header is a 40px key whose chevron turns as it opens;
+   the open body is a definition list of labels beside their values. */
+.accordion {
+  --bs-accordion-color: var(--color-fg);
+  --bs-accordion-bg: var(--color-card);
+  --bs-accordion-border-color: var(--color-line);
+  --bs-accordion-border-radius: var(--radius-xl);
+  --bs-accordion-inner-border-radius: calc(var(--radius-xl) - 1px);
+  --bs-accordion-btn-padding-x: 16px;
+  --bs-accordion-btn-padding-y: 10px;
+  --bs-accordion-btn-color: var(--color-fg);
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: var(--color-fg);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-btn-icon-width: 14px;
+  --bs-accordion-btn-icon-transform: rotate(-180deg);
+  --bs-accordion-btn-icon-transition: transform 0.2s var(--ease-out);
+  --bs-accordion-btn-focus-box-shadow: inset var(--shadow-focus);
+  --bs-accordion-body-padding-x: 16px;
+  --bs-accordion-body-padding-y: 16px;
+}
+
+.accordion-button {
+  @apply min-h-10 gap-3 text-ui font-medium;
+
+  &:hover {
+    @apply bg-hover;
+  }
+
+  /* Open, the header and its body read as one block. */
+  &:not(.collapsed) {
+    box-shadow: none;
+  }
+
+  &::after,
+  &:not(.collapsed)::after {
+    background: var(--color-fg-3);
+    mask: url("../img/tabler/chevron-down.svg") center / contain no-repeat;
+  }
+}
+
+.accordion-body {
+  @apply pt-1;
+
+  dl {
+    @apply m-0 grid gap-x-6 gap-y-2.5 text-ui;
+
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  dt {
+    @apply font-normal text-fg-3;
+  }
+
+  dd {
+    @apply m-0 text-fg;
+  }
+
+  /* Advisor: the formula and its test are expressions. */
+  dd:nth-of-type(n + 4) {
+    @apply font-mono text-caption leading-[18px];
+  }
+}
+
+/* Multi-table query: the columns are tiles in a wrapping grid, each with
+   its remove key in its own top row, and an "Add column" ghost tile after
+   them. The tile's grid lines the aliases up under the selects they name. */
+#multi_table_query_form > .pma-fieldset:not(.tblFooters) {
+  @apply grid gap-3;
+
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+
+  > .pma-fieldset {
+    @apply m-0 border-t-0 p-0;
+  }
+
+  > .pma-fieldset:last-child {
+    grid-column: 1 / -1;
+  }
+
+  > .column_details {
+    @apply grid content-start items-center gap-x-1.5 gap-y-2.5 rounded-lg border border-line bg-card-inset p-3;
+
+    grid-template-columns: 16px minmax(0, 1fr) auto minmax(0, 1fr) 24px;
+
+    > br {
+      display: none;
+    }
+
+    > :is(select, input[type="text"]) {
+      @apply w-full min-w-0;
+    }
+
+    > .tableNameSelect {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+
+    > span:first-of-type {
+      @apply text-fg-3;
+
+      grid-area: 1 / 3;
+    }
+
+    > .columnNameSelect {
+      grid-area: 1 / 4;
+    }
+
+    /* Bootstrap's `.position-absolute` utility in the markup is `!important`. */
+    > .jsRemoveColumn {
+      position: static !important;
+      grid-area: 1 / 5;
+    }
+
+    > .show_col {
+      grid-area: 2 / 1;
+    }
+
+    > span:nth-of-type(2) {
+      @apply text-fg-2;
+
+      grid-area: 2 / 2 / 3 / -1;
+    }
+
+    > .table_alias {
+      grid-area: 3 / 1 / 4 / 3;
+    }
+
+    > .col_alias {
+      grid-area: 3 / 4;
+    }
+
+    > .criteria_col {
+      grid-area: 4 / 1;
+    }
+
+    > .jsCriteriaButton {
+      @apply justify-self-start;
+
+      grid-area: 4 / 2 / 5 / -1;
+    }
+
+    > .jsCriteriaOptions {
+      @apply min-w-0;
+
+      grid-area: 5 / 1 / 6 / -1;
+    }
+
+    /* The criteria grid fits the tile: its fields give way instead of
+       pushing the box past the tile's edge. */
+    .jsCriteriaOptions .table {
+      @apply mb-0;
+
+      :is(select, input[type="text"]) {
+        @apply w-full min-w-0;
+      }
+
+      input[type="radio"] {
+        @apply me-1.5;
+      }
+    }
+  }
+
+  /* The button is the tile. Chromium lays a fieldset's children out in an
+     inner box that ignores the fieldset's height, so its fieldset steps
+     aside and the button stretches in the grid row itself. */
+  > .pma-fieldset:has(> #add_column_button) {
+    display: contents;
+  }
+
+  #add_column_button {
+    @apply h-auto min-h-24 rounded-lg border border-dashed border-line-2 bg-transparent text-fg-2 hover:bg-hover hover:text-fg;
+  }
+}
+
+/* Query by example: the criteria grid fills its card and scrolls past it
+   only when the columns need more room. Every field fills its column; the
+   markup sizes some fields in `ex` inline, hence `!important`. */
+#formQBE {
+  .jsresponsive > .table {
+    @apply mb-0 min-w-full;
+
+    > tbody > tr > :is(th, td) {
+      @apply px-2.5 py-1.5 align-middle;
+    }
+
+    > tbody > tr > th {
+      @apply w-px bg-transparent text-ui font-medium whitespace-nowrap text-fg-2;
+    }
+
+    > tbody > tr > td {
+      @apply min-w-44;
+
+      > :is(select, input[type="text"]) {
+        width: 100% !important;
+      }
+
+      > strong {
+        @apply font-medium text-fg-2;
+      }
+
+      > input:is([type="radio"], [type="checkbox"]) {
+        @apply ms-1.5 me-2.5 align-[-3px];
+      }
+
+      &:has(> input[name^="criteriaColumnInsert"]) {
+        @apply text-caption leading-[1.9] text-fg-2;
+      }
+    }
+
+    /* Ins/Del and And/Or for a criteria row */
+    .table {
+      @apply mb-0 p-1.5;
+
+      td {
+        @apply font-sans text-caption text-fg-2;
+      }
+
+      strong {
+        @apply font-medium;
+      }
+
+      small {
+        @apply text-caption;
+      }
+
+      input:is([type="radio"], [type="checkbox"]) {
+        @apply ms-1 me-2 align-[-3px];
+      }
+    }
+  }
+
+  > .w-100:has(+ .tblFooters) > .pma-fieldset {
+    @apply mb-0 rounded-b-none;
+  }
+
+  .tblFooters label {
+    @apply me-1.5 text-fg-2;
+  }
+
+  #listTable {
+    @apply w-full max-w-md p-1;
+
+    option {
+      @apply rounded-sm px-2 py-1;
+    }
+  }
+}
+
+/* The SQL card under it spans the content column like the cards above
+   instead of Bootstrap's `.w-50` (`!important`). qbe.js sets the card's
+   content width to its parent's inline, which pushes its padding past the
+   column's edge. */
+#formQBE ~ form > .w-50 {
+  width: 100% !important;
+}
+
+:is(#tblQbe, #tblQbeFooters) {
+  width: auto !important;
+}
+
+/* The card's action bar, as the result grid's pending-changes bar */
+.pma-fieldset.tblFooters,
+div.tools {
+  @apply mt-0 mb-4 flex min-h-12 flex-wrap items-center justify-end gap-2.5 rounded-t-none rounded-b-xl border border-t-0 border-line bg-card px-4 py-2 text-ui text-fg;
+
+  box-shadow: inset 0 1px 0 var(--color-line);
+}
+
+.tblHeaders {
+  @apply bg-field-2 text-fg;
+}
+
+.card {
+  --bs-card-cap-padding-y: 0;
+  --bs-card-cap-padding-x: 1rem;
+  --bs-card-spacer-x: 1rem;
+  --bs-card-spacer-y: 0.875rem;
+  --bs-card-border-color: var(--color-line);
+}
+
+.card-header {
+  @apply flex min-h-11 items-center gap-2 border-b border-line text-body font-semibold text-fg;
+}
+
+.card-footer {
+  @apply border-t border-line bg-transparent py-2;
+}
+
+.list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--color-fg);
+  --bs-list-group-border-color: var(--color-line);
+  --bs-list-group-action-hover-bg: var(--color-hover);
+  --bs-list-group-active-bg: var(--color-blue);
+  --bs-list-group-active-border-color: var(--color-blue);
+}
+
+/* Buttons */
+
+.btn {
+  --bs-btn-focus-box-shadow: var(--shadow-focus);
+
+  @apply tracking-normal;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active,
+    &.active {
+      scale: 0.97;
+    }
+  }
+
+  .icon {
+    @apply m-0 mr-1.5;
+  }
+}
+
+/* The primary action, after Feasible Studio's Button Primary in the
+   selection blue, without its hairline edge: a flat key with a lit inner
+   top edge and a soft drop. Hover washes it lighter, press sinks it under
+   an inner shadow. Several modals mark their confirming button as
+   secondary; it is the primary action all the same. */
+.btn-primary,
+.btn-danger,
+.btn-success,
+:is(#createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton, #saveAndCloseBtn, #rangeSearchModalGo, #dataPointSaveButton) {
+  --bs-btn-color: var(--cx-btn-fg);
+  --bs-btn-hover-color: var(--cx-btn-fg);
+  --bs-btn-active-color: var(--cx-btn-fg);
+  --bs-btn-disabled-color: var(--cx-btn-fg);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-bg: var(--cx-btn);
+  --bs-btn-hover-bg: var(--cx-btn);
+  --bs-btn-active-bg: var(--cx-btn);
+  --bs-btn-disabled-bg: var(--cx-btn);
+  --cx-btn: var(--color-blue);
+  --cx-btn-fg: var(--color-on-accent);
+  --cx-btn-hover-wash: color-mix(in srgb, #fff 10%, transparent);
+  --cx-btn-lit: inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent);
+  --cx-btn-drop: 0 0 1px color-mix(in srgb, #000 3%, transparent), 0 1px 2px color-mix(in srgb, #000 6%, transparent);
+
+  @apply rounded-[10px] font-medium tracking-[-0.1px];
+
+  box-shadow: var(--cx-btn-lit), var(--cx-btn-drop);
+  transition: none;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: var(--cx-btn-lit), inset 0 0 0 999px var(--cx-btn-hover-wash), var(--cx-btn-drop);
+    }
+  }
+
+  &:active,
+  &.active {
+    box-shadow: inset 0 2px 2px color-mix(in srgb, #000 16%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:focus-visible) {
+      scale: 0.97;
+      transition: scale 100ms var(--ease-out);
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: var(--cx-btn-lit), var(--shadow-focus);
+  }
+
+  .icon {
+    background-color: var(--cx-btn-fg) !important;
+  }
+}
+
+.btn-danger {
+  --cx-btn: var(--color-red);
+  --cx-btn-fg: #000;
+}
+
+.btn-success {
+  --cx-btn: var(--color-green);
+  --cx-btn-fg: #000;
+}
+
+/* Every other button is a filled field key, as Discard and Agent. */
+.btn-secondary,
+.btn-outline-secondary,
+.btn-light,
+.btn-outline-primary,
+.btn-outline-dark,
+.btn-outline-danger,
+.btn-outline-success,
+.btn-dark,
+.btn-info,
+.btn-warning {
+  --bs-btn-color: var(--color-fg);
+  --bs-btn-bg: var(--color-field);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--color-fg);
+  --bs-btn-hover-bg: var(--color-field-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--color-fg);
+  --bs-btn-active-bg: var(--color-field-hover);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--color-fg-3);
+  --bs-btn-disabled-bg: var(--color-field-2);
+  --bs-btn-disabled-border-color: transparent;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--color-red);
+  --bs-btn-hover-color: var(--color-red);
+  --bs-btn-hover-bg: var(--color-red-soft);
+  --bs-btn-active-color: var(--color-red);
+  --bs-btn-active-bg: var(--color-red-soft);
+}
+
+.btn-group > .btn-check:checked + .btn,
+.btn-group > .btn.active {
+  @apply bg-blue-soft text-blue-text;
+}
+
+.btn-link {
+  --bs-btn-color: var(--color-blue-text);
+  --bs-btn-hover-color: var(--color-blue-text);
+  --bs-btn-active-color: var(--color-blue-text);
+
+  @apply font-medium;
+}
+
+/* Fields: phpMyAdmin renders many bare inputs. `:where` keeps these at zero
+   specificity so Bootstrap's `.form-control` and layout rules still win. */
+
+:where(
+  input:not([type]),
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  input[type="email"],
+  input[type="search"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="time"],
+  select,
+  textarea
+) {
+  @apply rounded-md border border-transparent bg-field px-2.5 py-[5px] text-ui/[18px] text-fg;
+
+  font: inherit;
+  font-size: var(--text-ui);
+  transition: border-color 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out);
+
+  &:hover {
+    @apply bg-field-hover;
+  }
+}
+
+:where(input:not([type="checkbox"], [type="radio"]), select, textarea):focus {
+  @apply border-blue bg-field outline-0;
+
+  box-shadow: var(--shadow-focus);
+}
+
+:where(input, textarea)::placeholder {
+  @apply text-placeholder;
+}
+
+/* Bare file pickers: the browser's button as a small filled key */
+input[type="file"]:not(.form-control)::file-selector-button {
+  @apply me-2.5 h-7 cursor-pointer rounded-md border-0 bg-field px-3 text-ui font-medium text-fg;
+
+  transition: background-color 0.14s var(--ease-out);
+}
+
+input[type="file"]:not(.form-control)::file-selector-button:hover {
+  @apply bg-field-hover;
+}
+
+/* Bare selects take the chevron `.form-select` draws; `size="1"` is still a
+   dropdown, not a list box. */
+:where(select:not([multiple], [size]:not([size="1"]), .form-select)) {
+  @apply appearance-none bg-no-repeat pr-7;
+
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23737373' d='M18 9c.852 0 1.297.986.783 1.623l-.076.084-6 6a1 1 0 0 1-1.32.083l-.094-.083-6-6-.083-.094A1 1 0 0 1 6 9z'/></svg>");
+  background-position: right 0.625rem center;
+  background-size: 12px 12px;
+}
+
+select[multiple] option:checked {
+  border-radius: var(--radius-sm);
+}
+
+/* List boxes paint their own grey for selected options and ignore an
+   option's background colour, but not a background image. The tint is
+   mixed opaque so that grey does not show through. */
+select[multiple]:not(:disabled) option:checked:not(:disabled) {
+  --cx-option-selected: color-mix(in srgb, var(--color-blue) 16%, var(--color-field));
+
+  background-image: linear-gradient(var(--cx-option-selected), var(--cx-option-selected));
+  color: var(--color-blue-text);
+}
+
+:where(input[type="submit"], input[type="button"], input[type="reset"], button):not(.btn, [class*="ui-"], .navbar-toggler, .btn-close, .mult_submit, .accordion-button) {
+  @apply inline-block h-7 cursor-pointer rounded-md border-0 bg-field px-2.5 text-ui font-medium text-fg;
+
+  transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+  &:hover {
+    @apply bg-field-hover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      scale: 0.97;
+    }
+  }
+}
+
+input[type="range"],
+progress {
+  accent-color: var(--color-blue);
+}
+
+/* Checkboxes and radios: one 16px control everywhere, filled like the
+   fields and blue once on. Switches are drawn below. */
+input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
+  @apply inline-grid size-4 shrink-0 cursor-pointer appearance-none border border-line-2 bg-field align-[-3px];
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 12px;
+  print-color-adjust: exact;
+  transition: background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out);
+
+  &:hover:not(:disabled, :checked, :indeterminate) {
+    @apply border-fg-4 bg-field-hover;
+  }
+
+  &:focus-visible {
+    @apply outline-0;
+
+    box-shadow: var(--shadow-focus);
+  }
+
+  &:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+/* Switches: a 32x18px pill, grey when off and blue once on, with a round
+   thumb that slides across. Bootstrap's is a checkbox; phpMyAdmin's own
+   (Event scheduler, Tracking) is a sliding picture its script lays out with
+   inline sizes, so the picture is hidden and the pill drawn in its place. */
+.form-switch .form-check-input,
+.toggleButton .toggle-container::before {
+  @apply h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-0 bg-switch;
+
+  background-image: radial-gradient(circle, var(--switch-thumb, var(--color-switch-thumb)) 0 6.5px, transparent 7px);
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  transition: background-color 0.16s var(--ease-out);
+}
+
+.form-switch .form-check-input:checked,
+.toggleButton .toggle-container.on::before {
+  --switch-thumb: var(--color-on-accent);
+
+  @apply bg-blue;
+
+  background-position: right center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .form-switch .form-check-input:not(:checked, :disabled):hover,
+  .toggleButton .toggle-container.off:hover::before {
+    --switch-thumb: var(--color-switch-thumb-hover);
+  }
+}
+
+.form-switch {
+  @apply min-h-5;
+
+  padding-inline-start: 42px;
+
+  .form-check-input {
+    @apply mt-px;
+
+    margin-inline-start: -42px;
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    &:focus:not(:focus-visible) {
+      box-shadow: none;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  .form-check-label {
+    @apply leading-5;
+  }
+}
+
+.toggleButton {
+  @apply text-ui;
+
+  width: auto !important;
+
+  .toggle-container {
+    @apply flex cursor-pointer items-center gap-2.5;
+
+    &::before {
+      content: "";
+    }
+
+    &.isActive {
+      @apply cursor-progress;
+    }
+
+    > img,
+    &.on td:not(.toggleOn),
+    &.off td:not(.toggleOff) {
+      @apply hidden;
+    }
+
+    td > div {
+      width: auto !important;
+    }
+  }
+}
+
+.card-body > .wrap > .wrapper {
+  @apply float-none m-0;
+}
+
+/* Bootstrap's `.form-check` floats its own control into the label's
+   indent, 8px before its text; every other one sits in the text flow and
+   keeps 6px to the label or words after it. A lone checkbox in a grid cell
+   has none; a flex bar spaces its items itself. */
+.form-check:not(.form-switch) {
+  padding-inline-start: 24px;
+
+  .form-check-input {
+    margin-inline-start: -24px;
+  }
+}
+
+input:is([type="checkbox"], [type="radio"]):not(.form-check-input, .form-switch *) {
+  @apply m-0;
+
+  &:not(:is(td, th) > :only-child, :is(.tblFooters, div.tools) > *) {
+    @apply me-1.5;
+  }
+}
+
+/* Fields and buttons in running text are split from the words and the
+   buttons beside them by a space only, which reads as touching next to a
+   filled 30px control. */
+:not(.btn-group, .input-group, .tblFooters, .tools, .modal-footer, .d-flex, .d-inline-flex, .btn-toolbar) > :is(.btn, input:is([type="submit"], [type="button"], [type="reset"])) + :is(.btn, input:is([type="submit"], [type="button"], [type="reset"])) {
+  @apply ms-1;
+}
+
+#page_content label.d-block:has(+ :is(input, select, textarea)) {
+  @apply mb-1.5;
+}
+
+/* Browse's row filter and the binary log's file picker */
+#page_content span + .filter_rows,
+#page_content .pma-fieldset > select[name="log"] {
+  @apply mx-1.5;
+}
+
+/* Structure's "Create an index on N columns Go" */
+#index_div .add_index {
+  @apply ms-1.5;
+}
+
+/* Settings import and export: a choice's options line up under its label
+   and stand clear of the next choice, the file picker clear of its label. */
+.prefs-form > label,
+.prefs-form > div > label {
+  @apply leading-7;
+}
+
+.prefsmanage_opts {
+  @apply ms-[26px] mb-2 text-ui text-fg-2;
+
+  > label + input[type="file"] {
+    @apply ms-1.5;
+  }
+
+  .alert {
+    margin-block: 8px 0 !important;
+  }
+}
+
+/* Database search: the next question starts clear of the table list. */
+#page_content .pma-fieldset:has(> #criteriaTables) {
+  @apply mb-4;
+}
+
+/* Central columns' "Add column" bar under its title: table, column, Add. */
+#add_column {
+  @apply mt-1.5;
+
+  > :is(select, .btn) + :is(select, .btn) {
+    @apply ms-2;
+  }
+}
+
+/* Tracking's "Create version": the data manipulation heading starts clear
+   of the definition statements' last line, as the groups above it are split
+   by a blank line. */
+#page_content .card-body:has(> input[name="create_index"]) > br + p {
+  @apply mt-4;
+}
+
+/* Relation view's "+ Add column" under a foreign key's column select */
+#structure_content .add_foreign_key_field {
+  @apply mt-1.5;
+}
+
+/* Relation view: each ON DELETE/ON UPDATE rule is a labelled row under the
+   constraint name, the selects lined up after a fixed label column. */
+#structure_content .formelement:has(> select[name^="on_"]) {
+  @apply mt-1.5 grid grid-cols-[5rem_auto] items-center gap-2 text-caption text-fg-2;
+
+  > select {
+    @apply m-0;
+  }
+}
+
+/* New user: the password strength reading after its field, and the
+   resource limit and SSL fields lined up after their names, one per row. */
+#fieldset_add_user_login div.item > input + span,
+#fieldset_add_user_login #password_strength_meter {
+  @apply ms-2;
+}
+
+#page_content div.item:has(> label:first-child > code):has(> input:not([type="checkbox"], [type="radio"])) {
+  @apply mb-1.5 flex items-center gap-3;
+
+  > label {
+    @apply w-52 shrink-0;
+  }
+}
+
+/* A choice per line, broken by `<br>` */
+input:is([type="checkbox"], [type="radio"]) + label:has(+ br) {
+  @apply leading-7;
+}
+
+/* Add chart: a line per field, 30px fields with 4px above and below */
+#tabGridVariables {
+  label {
+    @apply leading-7;
+  }
+
+  :is(select, input[type="text"]) {
+    @apply my-1;
+  }
+
+  > #chartVariableSettings {
+    @apply mt-1 rounded-lg px-3 py-2;
+  }
+}
+
+/* Change password, as a dialog and on a user's page: the form's own table
+   only lays it out, so it drops the grid's box and phpMyAdmin's `.m-3`.
+   Fields sit 8px apart. */
+#change_password_form .table {
+  @apply w-full border-0 bg-transparent;
+
+  margin: 0 !important;
+
+  td {
+    @apply px-0 py-1;
+  }
+
+  td:first-child:not([colspan]) {
+    @apply w-40 pe-4 whitespace-nowrap;
+  }
+
+  /* Enter and Re-type as two rows of label and field, the strength reading
+     after the first. The labels are bare text, which a grid makes items. */
+  td:has(> #text_pma_change_pw) {
+    @apply grid grid-cols-[max-content_minmax(0,12rem)_max-content_4rem_1fr] items-center gap-2;
+
+    > br {
+      @apply hidden;
+    }
+
+    > :is(input, meter) {
+      @apply w-full;
+    }
+  }
+
+  td:has(> #generated_pw) {
+    @apply flex items-center gap-2;
+
+    > #generated_pw {
+      @apply m-0 max-w-72 min-w-0 flex-1;
+    }
+  }
+
+  /* Phones: labels over fields, the reading under the first field */
+  @media (width < 40rem) {
+    td,
+    td:first-child:not([colspan]) {
+      @apply block w-full pe-0;
+    }
+
+    td:has(> #text_pma_change_pw) {
+      @apply grid-cols-[max-content_max-content_4rem_1fr];
+
+      > input {
+        grid-column: 2 / -1;
+      }
+
+      > input + span {
+        grid-column: 2;
+      }
+    }
+  }
+}
+
+input[type="checkbox"]:not(.form-switch *) {
+  @apply rounded-2xs;
+}
+
+input[type="radio"]:not(.form-switch *) {
+  @apply rounded-full;
+}
+
+input:is([type="checkbox"]:is(:checked, :indeterminate), [type="radio"]:checked):not(.form-switch *) {
+  @apply border-blue bg-blue;
+}
+
+input[type="checkbox"]:checked:not(.form-switch *) {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 8.5l2.5 2.5l5.5-6'/></svg>");
+}
+
+input[type="checkbox"]:indeterminate:not(.form-switch *) {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'><path d='M4.5 8h7'/></svg>");
+}
+
+input[type="radio"]:checked:not(.form-switch *) {
+  background-image: radial-gradient(circle, var(--color-on-accent) 0 3px, transparent 3.5px);
+  background-size: auto;
+}
+
+/* Ranu fields have no steppers. */
+input[type="number"] {
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  @apply m-0 appearance-none;
+}
+
+/* The field fill is tuned for cards and vanishes on the canvas, so fields
+   placed straight on the canvas sit one step up, as the open tab does. */
+#page_content :where(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"], [type="image"], [type="range"], [type="color"]), select, textarea):not(:disabled):not(:where(.pma-fieldset, .card, .navigation, .table, .modal, .ui-dialog, .tools, .tblFooters, .CodeMirror, .input-group) *) {
+  @apply bg-field-canvas;
+
+  &:hover:not(:focus) {
+    @apply bg-field-canvas-hover;
+  }
+}
+
+/* Column and row counts need a few digits, as the index card's own count
+   field. */
+#addColumns input[type="number"] {
+  @apply w-18;
+}
+
+#continueForm input[name="insert_rows"] {
+  @apply mx-1 w-18;
+}
+
+#text_skip_queries,
+#maxsize {
+  @apply w-18;
+}
+
+/* Row counts and offsets run to millions, so they get a few more digits. */
+#limit_to,
+#limit_from {
+  @apply w-28;
+}
+
+/* Import and Export's selects fit their longest option, not the card's
+   width. Scoped to both forms: the designer's schema export reuses
+   `#plugins`. */
+:is(#import_file_form, form[name="dump"]) :is(#charset_of_file, #plugins, #select_sql_compatibility) {
+  @apply w-auto;
+}
+
+/* The file name template fits its text and grows as it is typed. */
+#filename_template {
+  @apply w-auto max-w-96 min-w-32 field-sizing-content;
+}
+
+/* So does the SQL header comment, from a sentence's width up to the card's. */
+#text_sql_header_comment {
+  @apply w-auto max-w-full min-w-80 field-sizing-content;
+}
+
+.form-control,
+.form-select {
+  @apply text-fg;
+
+  &:hover:not(:focus, :disabled) {
+    @apply bg-field-hover;
+  }
+}
+
+.form-control::placeholder {
+  @apply text-placeholder;
+}
+
+.form-label,
+label {
+  @apply text-fg;
+}
+
+.form-text {
+  @apply text-caption text-fg-3;
+}
+
+.input-group-text {
+  @apply border-transparent bg-field-2 text-ui text-fg-2;
+}
+
+/* Input groups on the canvas: one filled 30px control, as the canvas fields.
+   The search icon sits inside its field; a check-all key and its bulk
+   action share one bar split by a hairline. */
+#page_content .input-group:not(:where(.card, .pma-fieldset, .modal, .ui-dialog, .table) *) {
+  @apply h-[30px] w-auto flex-nowrap items-stretch overflow-hidden rounded-md bg-field-2;
+
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  transition: background-color 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out);
+
+  > * {
+    @apply m-0 h-full rounded-none border-0 bg-transparent;
+  }
+
+  > * + * {
+    box-shadow: inset 1px 0 0 var(--color-line);
+  }
+
+  > .input-group-text {
+    @apply gap-2 px-2.5 text-ui text-fg-2;
+
+    .icon {
+      @apply m-0;
+
+      background-color: var(--color-fg-3) !important;
+    }
+  }
+
+  .form-check {
+    @apply m-0 flex min-h-0 items-center gap-2 p-0;
+  }
+
+  .form-check .form-check-input {
+    float: none;
+    margin: 0;
+  }
+
+  .form-check-label {
+    @apply cursor-pointer text-fg-2 hover:text-fg;
+  }
+
+  > .btn {
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: var(--color-hover);
+    --bs-btn-active-bg: var(--color-line-2);
+    --bs-btn-color: var(--color-fg-2);
+    --bs-btn-hover-color: var(--color-fg);
+    --bs-btn-active-color: var(--color-fg);
+
+    @apply px-2.5 py-0 text-ui font-medium;
+
+    /* A segment shrinking inside the clipped bar would open gaps; the
+       pressed fill is its feedback. */
+    &:active {
+      scale: none;
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-focus);
+    }
+
+    .icon {
+      background-color: var(--color-fg-3) !important;
+    }
+
+    &:hover .icon {
+      background-color: var(--color-fg) !important;
+    }
+  }
+
+  > .btn:has(:is(.ic_db_drop, .ic_b_drop)):hover {
+    --bs-btn-hover-color: var(--color-red);
+
+    .icon {
+      background-color: var(--color-red) !important;
+    }
+  }
+
+  /* A search group is one field: no divider after the icon, the fill and
+     focus ring on the whole group. */
+  > .input-group-text:has(+ .form-control) {
+    @apply pr-0;
+  }
+
+  > .input-group-text + .form-control {
+    box-shadow: none;
+  }
+
+  > .form-control {
+    @apply w-52 px-2 shadow-none;
+
+    &:focus {
+      @apply border-0 bg-transparent shadow-none;
+    }
+  }
+
+  &:has(> .form-control):hover:not(:focus-within) {
+    @apply bg-field;
+  }
+
+  &:has(> .form-control:focus) {
+    box-shadow: inset 0 0 0 1px var(--color-blue), var(--shadow-focus);
+  }
+}
+
+textarea#sqlquery,
+.sqlOuter,
+textarea.sql {
+  @apply font-mono;
+}
+
+/* Status: a wash in the colour of its purpose, behind one glyph and without an
+   edge. In dark mode it is translucent, so it lifts off the page, cards and
+   modals alike; light mode mixes it into white, as grey would muddy it. The
+   transparent border shows only in forced colours. Only some of phpMyAdmin's
+   messages bring a glyph, so it is drawn here and theirs hidden; long messages
+   wrap beside it. */
+.alert {
+  --tone: var(--color-fg-3);
+  --glyph: url("../img/tabler/info-circle.svg");
+  --bs-alert-color: var(--color-fg);
+  --bs-alert-bg: color-mix(in srgb, var(--tone) 11%, var(--alert-ground, transparent));
+  --bs-alert-border-color: transparent;
+  --bs-alert-link-color: var(--color-blue-text);
+
+  @apply block ps-[38px] text-ui;
+
+  text-wrap: pretty;
+
+  &::before {
+    @apply absolute start-3.5 size-4;
+
+    content: "";
+    top: calc(var(--bs-alert-padding-y) + (1lh - 16px) / 2);
+    background: var(--tone);
+    mask: var(--glyph) center / contain no-repeat;
+  }
+
+  > :is(.ic_s_success, .ic_s_okay, .ic_s_notice, .ic_s_info, .ic_s_attention, .ic_s_error):first-child,
+  > .text-nowrap:first-child > .ic_s_notice:first-child {
+    @apply hidden;
+  }
+
+  .icon {
+    @apply m-0 mr-2 align-[-3px];
+  }
+
+  > :last-child {
+    @apply mb-0;
+  }
+}
+
+.alert-primary,
+.alert-info {
+  --tone: var(--color-blue);
+}
+
+.alert-success {
+  --tone: var(--color-green);
+  --glyph: url("../img/tabler/circle-check.svg");
+}
+
+.alert-warning {
+  --tone: var(--color-yellow);
+  --glyph: url("../img/tabler/alert-triangle.svg");
+}
+
+.alert-danger {
+  --tone: var(--color-red);
+  --glyph: url("../img/tabler/alert-circle.svg");
+}
+
+/* A failed query: a small red title, the query in a box of its own and the
+   server's answer. phpMyAdmin titles it with an `h1` and leaves an empty code
+   block, empty paragraphs and a line break around the query. */
+.alert:has(> h1) {
+  @apply flex flex-col gap-2 px-4 py-3.5;
+
+  &::before {
+    content: none;
+  }
+
+  > * {
+    @apply m-0;
+  }
+
+  > h1 {
+    @apply flex items-center gap-2 font-sans text-body font-semibold tracking-normal;
+
+    /* Plain red drops below 4.5:1 on light mode's wash. */
+    color: color-mix(in srgb, var(--color-red) 82%, var(--color-fg));
+
+    &::before {
+      @apply size-4 shrink-0;
+
+      content: "";
+      background: var(--tone);
+      mask: var(--glyph) center / contain no-repeat;
+    }
+  }
+
+  > p {
+    @apply flex flex-wrap items-center gap-x-2 text-caption text-fg-2;
+
+    strong {
+      @apply font-medium;
+    }
+
+    .icon {
+      @apply m-0;
+    }
+  }
+
+  > ol {
+    @apply ps-5 text-ui;
+  }
+
+  /* A query that cannot be parsed comes as a bare paragraph. */
+  > pre,
+  > p:has(> .copyQueryBtn) + p {
+    @apply block rounded-lg border border-line bg-card px-3 py-2.5 font-mono text-ui wrap-anywhere text-fg;
+  }
+
+  > pre > code {
+    @apply p-0 whitespace-pre-wrap;
+  }
+
+  > code {
+    @apply text-ui font-medium wrap-anywhere text-fg;
+  }
+
+  > :is(p:empty, p:has(> code:empty), br) {
+    @apply hidden;
+  }
+}
+
+.badge {
+  @apply rounded-xs font-medium;
+}
+
+.badge.bg-secondary,
+.badge.bg-light,
+.badge.text-bg-secondary,
+.badge.text-bg-light {
+  background-color: var(--color-field) !important;
+  color: var(--color-fg-2) !important;
+}
+
+.badge.bg-primary,
+.badge.text-bg-primary,
+.badge.bg-info,
+.badge.text-bg-info {
+  background-color: var(--color-blue-soft) !important;
+  color: var(--color-blue-text) !important;
+}
+
+.badge.bg-success,
+.badge.text-bg-success {
+  background-color: var(--color-green-soft) !important;
+  color: var(--color-green) !important;
+}
+
+.badge.bg-danger,
+.badge.text-bg-danger {
+  background-color: var(--color-red-soft) !important;
+  color: var(--color-red) !important;
+}
+
+.badge.bg-warning,
+.badge.text-bg-warning {
+  background-color: var(--color-yellow-soft) !important;
+  color: var(--color-yellow) !important;
+}
+
+/* Pagination: 28px ghost keys, the current page in the selection blue, as
+   the result grid's page keys. */
+
+:root {
+  --cx-chevron-first: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 7l-5 5l5 5M17 7l-5 5l5 5'/></svg>");
+  --cx-chevron-previous: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 6l-6 6l6 6'/></svg>");
+  --cx-chevron-next: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 6l6 6l-6 6'/></svg>");
+  --cx-chevron-last: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 7l5 5l-5 5M13 7l5 5l-5 5'/></svg>");
+}
+
+.pagination {
+  --bs-pagination-padding-x: 0.5rem;
+  --bs-pagination-padding-y: 0;
+  --bs-pagination-font-size: var(--text-ui);
+  --bs-pagination-color: var(--color-fg-2);
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-width: 0;
+  --bs-pagination-border-radius: var(--radius-md);
+  --bs-pagination-hover-color: var(--color-fg);
+  --bs-pagination-hover-bg: var(--color-hover);
+  --bs-pagination-focus-color: var(--color-fg);
+  --bs-pagination-focus-bg: var(--color-hover);
+  --bs-pagination-focus-box-shadow: var(--shadow-focus);
+  --bs-pagination-active-color: var(--color-blue-text);
+  --bs-pagination-active-bg: var(--color-blue-soft);
+  --bs-pagination-disabled-color: var(--color-fg-4);
+  --bs-pagination-disabled-bg: transparent;
+
+  @apply flex-wrap gap-0.5;
+
+  .page-link {
+    @apply flex h-7 min-w-7 items-center justify-center rounded-md font-medium tabular-nums;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+  }
+}
+
+/* The list navigator (databases, tables and the navigation panel past
+   their page size): "<<", "<", ">" and ">>" links drawn as chevron keys. */
+div.pageselector {
+  @apply flex flex-wrap items-center gap-1 text-ui text-fg-2;
+
+  > a {
+    @apply inline-flex size-7 items-center justify-center rounded-md text-[0px] text-fg-2 no-underline;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &::before {
+      @apply size-3.5 bg-current;
+
+      content: "";
+      mask: var(--cx-chevron-next) center / contain no-repeat;
+    }
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+  }
+
+  > a:has(+ a + form)::before {
+    mask-image: var(--cx-chevron-first);
+  }
+
+  > a:has(+ form)::before {
+    mask-image: var(--cx-chevron-previous);
+  }
+
+  > form + a + a::before {
+    mask-image: var(--cx-chevron-last);
+  }
+}
+
+#pma_navigation div.pageselector {
+  @apply justify-center;
+}
+
+/* Tables: the result grid, always a bordered, rounded box, on the canvas,
+   in cards, in overlays and nested in another table's cell alike. */
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--color-fg);
+  --bs-table-border-color: var(--color-line);
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--color-fg);
+  --bs-table-hover-bg: var(--color-hover);
+  --bs-table-hover-color: var(--color-fg);
+  --bs-table-active-bg: var(--color-blue-soft);
+  --bs-table-active-color: var(--color-fg);
+
+  @apply border-separate border-spacing-0 rounded-xl border border-line bg-card text-ui;
+
+  > :not(caption) > * > * {
+    @apply border-b border-line py-[8.5px];
+  }
+
+  > thead :is(th, td),
+  > tr:first-child > th {
+    @apply border-b border-line bg-card py-[11px] font-sans text-caption font-medium whitespace-nowrap text-fg-3;
+
+    a {
+      @apply text-fg-3 no-underline;
+
+      &:hover {
+        @apply text-fg;
+      }
+    }
+  }
+
+  > tbody th {
+    @apply font-medium;
+  }
+
+  caption {
+    @apply text-ui font-semibold text-fg;
+  }
+
+  tr.marked > * {
+    --bs-table-bg-state: var(--color-blue-soft);
+    --bs-table-color-state: var(--color-fg);
+  }
+
+  .icon {
+    @apply m-0 mr-1;
+  }
+
+  /* Captions and column groups precede the first painted row.
+     Designer cards clip their rows at the card border instead. */
+  &:not(:where(.designer_tab)) > thead:first-of-type > tr:first-child,
+  &:not(:where(.designer_tab), :has(> thead)) > tbody:first-of-type > tr:first-child {
+    > :nth-child(1 of :not(.hide, [hidden], [style*="display: none"])) {
+      @apply rounded-ss-xl;
+    }
+
+    > :nth-last-child(1 of :not(.hide, [hidden], [style*="display: none"], :where(.table_results > thead > tr > td.d-print-none:last-child))) {
+      @apply rounded-se-xl;
+    }
+  }
+
+  &:has(> tbody > tr:not(.hide, [hidden], [style*="display: none"]) > td) {
+    > :last-child > :last-child > * {
+      @apply border-b-0;
+    }
+
+    &:not(:where(.designer_tab)) > :last-child > :last-child {
+      > :nth-child(1 of :not(.hide, [hidden], [style*="display: none"])) {
+        @apply rounded-es-xl;
+      }
+
+      > :nth-last-child(1 of :not(.hide, [hidden], [style*="display: none"])) {
+        @apply rounded-ee-xl;
+      }
+    }
+  }
+
+  /* No data row shown: the empty state below draws the bottom edge. */
+  &:is(:has(> thead > tr > *), :has(> tbody:first-of-type > tr:first-child > th)):not(:has(> tbody > tr:not(.hide, [hidden], [style*="display: none"]) > td)) {
+    @apply rounded-b-none border-b-0;
+  }
+}
+
+/* Inside overlays the table and its header match the overlay. */
+:is(.modal, .ui-dialog) .table,
+:is(.modal, .ui-dialog) .table > thead :is(th, td) {
+  @apply bg-popover;
+}
+
+/* A grid with a header but no data row to show (an empty table's Browse, a
+   filter or search with no match, an empty list in a dialog) says so under
+   its header instead of ending at a bare header. The header is a `thead` or
+   a first row of `th` cells; rows a filter hides do not count. */
+.table:is(:has(> thead > tr > *), :has(> tbody:first-of-type > tr:first-child > th)):not(:has(> tbody > tr:not(.hide, [hidden], [style*="display: none"]) > td))::after {
+  @apply rounded-b-xl border border-t-0 border-line bg-card pt-14 pb-6 text-center text-ui text-fg-3;
+
+  content: "No rows";
+  display: table-caption;
+  caption-side: bottom;
+  background-image: var(--cx-no-rows);
+  background-position: center top 24px;
+  background-repeat: no-repeat;
+  background-size: 20px;
+}
+
+:is(.modal, .ui-dialog) .table::after {
+  @apply bg-popover;
+}
+
+/* With no rows, Browse's action column has nothing to head. */
+.table_results:not(:has(> tbody > tr)) > thead th.column_action:empty {
+  display: none;
+}
+
+.table-sm > :not(caption) > * > * {
+  @apply py-[6.5px];
+}
+
+.table-sm > thead :is(th, td) {
+  @apply py-[9px];
+}
+
+.table-borderless > :not(caption) > * > * {
+  @apply border-b-0;
+}
+
+/* Values: ids, numbers and dates in mono, NULL in the grid's orange. */
+.table_results td.text-end,
+.table_results td.right,
+td.data.text-end {
+  @apply font-mono text-caption tabular-nums;
+}
+
+td.null {
+  @apply font-mono text-caption italic;
+
+  color: var(--color-orange) !important;
+}
+
+/* Collations, `None` defaults and attributes such as UNSIGNED */
+dfn {
+  @apply not-italic;
+}
+
+.table td dfn {
+  @apply font-mono text-caption text-fg-2;
+}
+
+.table td em {
+  @apply not-italic text-fg-3;
+}
+
+.column_attribute {
+  @apply font-mono text-micro text-fg-3;
+}
+
+/* Structure's Information card: Space usage and Row statistics side by
+   side as two equal key-value lists, stacked when the card is narrow.
+   Labels are quiet, values sit at the right edge in mono with their unit
+   just after them. Floats rather than flex: a flex fieldset would draw
+   its floated legend in its top border. */
+#tablestatistics {
+  container-type: inline-size;
+}
+
+#tablestatistics > .pma-fieldset {
+  /* A container keeps this margin from collapsing into the gap above. */
+  @apply mt-0;
+
+  > p {
+    @apply mt-0 mb-3.5;
+  }
+
+  > .table {
+    @apply m-0 max-w-[30rem];
+
+    /* Over the markup's `!important` `.w-auto`. */
+    float: left;
+    width: calc(50% - 12px) !important;
+
+    + .table {
+      @apply ml-6;
+
+      clear: none;
+    }
+
+    > caption {
+      @apply pt-0 pb-2;
+    }
+
+    > :not(caption) > * > * {
+      @apply px-3 py-[8.5px];
+    }
+
+    > tbody th.name {
+      @apply w-full pr-6 font-normal whitespace-nowrap text-fg-2;
+    }
+
+    td:is(.value, .unit) {
+      @apply font-mono text-caption whitespace-nowrap tabular-nums;
+    }
+
+    td.value:has(+ .unit) {
+      @apply pr-1;
+    }
+
+    /* The collation is a value like the others, not a grid's quiet aside. */
+    td.value dfn {
+      @apply text-[length:inherit] text-inherit;
+    }
+
+    td.unit {
+      @apply pl-0 text-fg-3;
+    }
+
+    > tfoot th {
+      @apply text-left;
+    }
+  }
+}
+
+@container (width < 56rem) {
+  #tablestatistics > .pma-fieldset > .table {
+    @apply max-w-none;
+
+    width: 100% !important;
+
+    + .table {
+      @apply mt-3.5 ml-0;
+    }
+  }
+}
+
+/* Column definitions (Structure's Change, Add columns, Create table): a
+   wide form grid. Its wrapper is the card and scrolls sideways; the first
+   row of `th` heads it like a `thead`. Each cell holds one 30px control,
+   or two stacked 4px apart (Default's kind and value, Virtuality's kind and
+   expression), left-aligned under its label. */
+#page_content .responsivetable:has(> #table_columns) {
+  @apply mb-4 max-w-full overflow-x-auto rounded-xl border border-line bg-card;
+
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+
+  /* The action bar under it closes the card. */
+  &:has(+ .tblFooters) {
+    @apply mb-0 rounded-b-none border-b-0;
+  }
+}
+
+#table_columns {
+  @apply mb-0 w-full rounded-none border-0;
+
+  /* The title stays in view while the grid scrolls sideways under it. */
+  > caption {
+    @apply sticky start-0 w-max bg-transparent px-3 pt-3 pb-1 text-left;
+  }
+
+  > tbody > tr > :is(th, td) {
+    @apply px-1.5;
+
+    &:first-child {
+      @apply ps-3;
+    }
+
+    &:last-child {
+      @apply pe-3;
+    }
+  }
+
+  > tbody > tr:first-child > th {
+    @apply py-2.5 text-left align-bottom text-caption font-medium whitespace-nowrap text-fg-3;
+
+    abbr {
+      @apply no-underline;
+    }
+  }
+
+  /* Bootstrap's `.text-center` is `!important`. */
+  > tbody > tr > td {
+    @apply py-2 align-top;
+
+    text-align: start !important;
+  }
+
+  td > :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    @apply block w-32;
+  }
+
+  td > :is(input[name^="field_name"], textarea[name^="field_comments"]) {
+    @apply w-40;
+  }
+
+  td > input[name^="field_length"] {
+    @apply w-24;
+  }
+
+  td > :is(select[name^="field_collation"], [name^="field_default"]) {
+    @apply w-40;
+  }
+
+  td > textarea {
+    @apply h-[30px] min-h-[30px] resize-y;
+  }
+
+  td > * + :not(.hide, [hidden]) {
+    @apply mt-1;
+  }
+
+  td > p {
+    @apply mb-0 text-caption whitespace-nowrap;
+  }
+
+  /* A checkbox sits on the centre line of the 30px fields beside it. */
+  td > input:is([type="checkbox"], [type="radio"]) {
+    @apply my-[7px];
+  }
+}
+
+/* phpMyAdmin draws the results' Copy actions with Insert's icon: Copy to
+   clipboard, each row's Copy, and Copy for the checked rows. */
+#copyToClipBoard .icon.ic_b_insrow,
+.table_results td.d-print-none .icon.ic_b_insrow,
+button.mult_submit[value="copy"] .icon.ic_b_insrow {
+  mask-image: url("../img/tabler/copy.svg");
+}
+
+#copyToClipBoard .icon.ic_b_insrow {
+  background-color: var(--color-fg-2);
+}
+
+/* The sidebar draws a table with Structure's icon and its Tables group with
+   Browse's: both are tables. */
+#pma_navigation_tree .nav_node_table > .block.second .icon.ic_b_props,
+#pma_navigation_tree .tableContainer > .fst-italic > .block.second .icon.ic_b_browse {
+  mask-image: url("../img/tabler/table.svg");
+}
+
+/* Binary log borrows the table icon in its tab and its heading: a log has its
+   own. */
+#topmenu .nav-link[href*="/server/binlog"] .icon.ic_s_tbl,
+#page_content h2:has(+ form[action*="/server/binlog"]) .icon.ic_s_tbl {
+  mask-image: url("../img/tabler/align-box-left-top.svg");
+}
+
+/* Designer shares its icon class with Relation view. */
+#topmenu .nav-link[href*="/database/designer"] .icon.ic_b_relations {
+  mask-image: url("../img/tabler/triangle-square-circle.svg");
+}
+
+/* Create table: the name and column count bar is a card above the grid,
+   and the table options under the grid join its action bar. */
+#table_name_col_no {
+  @apply my-4 w-full;
+
+  > tbody > tr > td {
+    @apply whitespace-nowrap;
+  }
+
+  input[name="table"] {
+    @apply ms-1.5 w-72;
+  }
+
+  #added_fields {
+    @apply mx-1.5 w-18;
+  }
+
+  input[name="submit_num_fields"] {
+    @apply ms-1.5;
+  }
+}
+
+.create_table_form > .responsivetable:has(+ .tblFooters) {
+  @apply rounded-t-xl border border-b-0 border-line bg-card;
+
+  > .table {
+    @apply mb-0 rounded-none border-0;
+  }
+}
+
+#partition_table input[name="partition_expr"] {
+  @apply mx-1.5;
+}
+
+/* Binary log: the grid's first header row holds the page arrows and the
+   full/truncated queries toggle, split by raw " - " text that
+   `font-size: 0` drops. Each is a 28px key on one centre line. */
+#binlogTable > thead > tr:first-child > td {
+  @apply py-1.5;
+
+  font-size: 0;
+
+  > a {
+    @apply mx-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 align-middle text-ui text-fg-2 no-underline;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+  }
+}
+
+/* The full and partial texts toggles of results and the binary log. Each
+   image is a 50x19 raster with the glyph in its middle; its own pixels are
+   pushed out of the box and the Tabler glyph drawn as a mask in their
+   place, so the alt text stays. */
+img:is([src$="/s_fulltext.png"], [src$="/s_partialtext.png"]) {
+  @apply size-4;
+
+  object-position: 100px 0;
+  background: currentColor;
+  mask: url("../img/tabler/arrow-autofit-width.svg") center / contain no-repeat;
+}
+
+img[src$="/s_partialtext.png"] {
+  mask-image: url("../img/tabler/arrow-autofit-content.svg");
+}
+
+/* In results it is a 28px key that keeps the header row's height, its glyph
+   in line with the checkboxes below. js/makegrid.js wraps the link in a span. */
+.table_results th.column_action a:has(> .fulltext) {
+  @apply -my-1.5 -ms-1.5 inline-flex size-7 items-center justify-center rounded-md align-middle hover:bg-hover;
+
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+}
+
+/* Help marks trail the name they explain. */
+.table .icon.ic_b_help {
+  @apply mr-0 ml-1;
+}
+
+/* Insert and Edit: names and types read left to right, level with the
+   first line of their field rather than the middle of a tall textarea. */
+.insertRowTable {
+  @apply w-full!;
+
+  margin: 0 !important;
+
+  > tfoot > tr > th {
+    @apply border-t border-line;
+  }
+
+  td > input[type="file"] {
+    @apply mt-1.5;
+  }
+}
+
+/* Insert's blocks sit 16px apart without the markup's `<br>`s; a further
+   row's Ignore choice sits 8px over the grid it belongs to. */
+#insertForm {
+  > br,
+  ~ br {
+    @apply hidden;
+  }
+
+  > label + br + .table-responsive-lg,
+  > label + .table-responsive-lg {
+    margin-top: 4px !important;
+  }
+}
+
+/* As wide as the actions card under it, not hugging its columns */
+#page_content #insertForm > .table-responsive-lg {
+  @apply w-full;
+}
+
+/* What to do with the rows: one line in its card, the actions at the end */
+#actions_panel > .table {
+  @apply m-0 block w-full border-0 bg-transparent;
+
+  > tbody {
+    @apply flex flex-wrap items-center gap-2.5;
+  }
+
+  > tbody > tr {
+    @apply contents;
+  }
+
+  > tbody > tr > td {
+    @apply w-auto border-0 p-0;
+
+    &:last-child[colspan] {
+      @apply ms-auto;
+    }
+  }
+}
+
+.insertRowTable > tbody > tr > td {
+  @apply align-top;
+
+  &.text-center {
+    @apply leading-[30px];
+
+    text-align: left !important;
+  }
+}
+
+/* Row actions are quiet until hovered; destructive ones turn red. The icon
+   rules need `!important` to beat the generated `.icon.ic_*.ic_*` tints. */
+#page_content .table td .dropdown-toggle {
+  --bs-btn-color: var(--color-fg-2);
+  --bs-btn-hover-color: var(--color-fg);
+  --bs-btn-active-color: var(--color-fg);
+
+  @apply gap-1.5 no-underline;
+
+  &::after {
+    margin: 0;
+  }
+}
+
+/* Each action is its own small key with a hover fill, so Edit, Copy and
+   Delete read as three targets rather than one run of text. The fill is a
+   step up from the hovered row's. The negative margin keeps the row height.
+   The rows of More's menu are not keys. */
+#page_content .table td :is(a:has(.icon):not(.dropdown-item), .btn-link:has(.icon), .dropdown-toggle) {
+  @apply -my-1 inline-flex h-[26px] items-center rounded-md align-middle text-fg-2;
+
+  padding: 0 6px !important;
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+  &:is(:hover, .show) {
+    @apply bg-hover-2 text-fg no-underline;
+  }
+
+  &:has(.ic_b_drop, .ic_b_empty, .ic_b_deltbl, .ic_b_usrdrop):hover {
+    @apply bg-red-soft text-red;
+  }
+}
+
+/* More's menu: the index types, those the column cannot have dimmed in
+   place, then what is not an index under a hairline. */
+#page_content .table td .dropdown-menu {
+  > li > .dropdown-item-text {
+    @apply flex min-h-7 cursor-default items-center px-2 py-0 text-ui text-fg-4;
+  }
+
+  /* The label starts with a non-breaking space. */
+  > li .text-nowrap {
+    @apply flex items-center gap-1;
+  }
+
+  > li .icon {
+    @apply m-0;
+  }
+
+  > .fulltext + li {
+    @apply mt-1 border-t border-line pt-1;
+  }
+}
+
+/* Browse's action cells hold one key each: half the cell padding sets the
+   keys 8px apart, label to next icon 20px, icon to its label 8px. The grid
+   clips each cell's text to its line, which would cut the key's fill. */
+#page_content .table_results td.d-print-none:has(a .icon) {
+  @apply px-1;
+
+  > span {
+    overflow: visible;
+  }
+}
+
+#page_content .table td :is(a, button) .icon {
+  background-color: var(--color-fg-3) !important;
+  transition: background-color 0.14s var(--ease-out);
+}
+
+#page_content .table td :is(a, button):hover .icon {
+  background-color: var(--color-fg) !important;
+}
+
+#page_content .table td :is(a, .btn-link):has(:is(.ic_b_drop, .ic_b_empty, .ic_b_deltbl, .ic_b_usrdrop)):hover .icon {
+  background-color: var(--color-red) !important;
+}
+
+/* Server variables: names and values read left to right as pairs. Fixed
+   columns hold still when a row swaps Edit for Cancel and Save. */
+#page_content .table-responsive:has(> #serverVariables) {
+  width: 100%;
+  container-type: inline-size;
+}
+
+#page_content #serverVariables {
+  table-layout: fixed;
+
+  th:first-child {
+    width: 10.5rem;
+  }
+
+  th:nth-child(2) {
+    width: 24rem;
+  }
+
+  td {
+    vertical-align: baseline;
+  }
+
+  :is(th, td).text-end {
+    text-align: start !important;
+  }
+
+  .editLink,
+  .read_only_var {
+    @apply px-1.5;
+
+    margin-inline-start: -0.375rem;
+  }
+
+  .read_only_var {
+    @apply text-fg-3;
+
+    cursor: not-allowed;
+  }
+
+  .edit > div {
+    @apply -ms-1.5;
+
+    .saveLink {
+      @apply text-blue-text;
+
+      .icon {
+        background-color: currentColor !important;
+      }
+    }
+  }
+
+  .var-name {
+    overflow-wrap: anywhere;
+
+    /* The name links to its manual page: plain text with a quiet help mark. */
+    a {
+      @apply m-0 bg-transparent p-0 text-fg;
+
+      &:hover {
+        @apply text-blue-text;
+      }
+
+      .icon {
+        flex: none;
+        margin-inline: 6px 0;
+      }
+    }
+  }
+
+  .var-value {
+    @apply text-caption/5 tabular-nums;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* A session value belongs to the global value above it. */
+  tr:has(+ tr > td:first-child:empty) > td {
+    border-bottom-color: transparent;
+  }
+
+  tr:has(> td:first-child:empty) > td {
+    @apply text-fg-2;
+
+    padding-block-start: 0;
+  }
+
+  tr:has(> td:first-child:empty) > .var-name {
+    padding-inline-start: 1.25rem;
+  }
+
+  /* Too narrow for three columns: name and actions share a line, the value
+     goes under them, and editing never scrolls Save out of reach. */
+  @container (width < 46rem) {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    > thead {
+      display: none;
+    }
+
+    > tbody > tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+
+      > td {
+        padding-inline: 12px;
+      }
+
+      > td:first-child {
+        grid-area: 1 / 2;
+        border-bottom: 0;
+      }
+
+      > .var-name {
+        grid-area: 1 / 1;
+        border-bottom: 0;
+      }
+
+      > .var-value {
+        grid-area: 2 / 1 / auto / -1;
+        padding-block-start: 0;
+      }
+
+      &:has(> td:first-child:empty) > .var-name {
+        padding-inline-start: 12px;
+      }
+    }
+  }
+}
+
+/* Status variables: fixed columns, so one long value (the server's RSA key)
+   wraps instead of pushing the descriptions off the page. */
+#page_content .responsivetable:has(> #serverStatusVariables) {
+  container-type: inline-size;
+}
+
+#page_content #serverStatusVariables {
+  table-layout: fixed;
+
+  thead th:first-child {
+    width: 30%;
+  }
+
+  thead th:nth-child(2) {
+    width: 24%;
+  }
+
+  tbody > tr > :is(th, td) {
+    vertical-align: baseline;
+    overflow-wrap: anywhere;
+  }
+
+  .name .icon {
+    margin-inline: 2px 0;
+  }
+
+  .value {
+    @apply text-caption/5 tabular-nums;
+
+    text-align: start !important;
+  }
+
+  .value + td {
+    @apply text-fg-2;
+
+    text-wrap: pretty;
+  }
+
+  /* Too narrow for three columns: name, value and description stack. */
+  @container (width < 46rem) {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    > thead {
+      display: none;
+    }
+
+    > tbody > tr {
+      display: block;
+      padding: 8px 12px;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      > :is(th, td) {
+        display: block;
+        width: auto !important;
+        padding: 0;
+        border: 0;
+      }
+
+      > .value {
+        padding-block: 2px;
+      }
+    }
+  }
+}
+
+/* Links related to the filtered category. phpMyAdmin clears its inline
+   `display: none` to show them, but leaves the `.hide` class on. The second
+   selector covers a filter that is already set when the page loads. */
+#linkSuggestions[style]:not([style*="none"]),
+#tableFilter:has(#filterCategory > option:checked:not([value=""]), #filterText:not([value=""])) + #linkSuggestions:not([style*="none"]) {
+  display: block;
+}
+
+#page_content #linkSuggestions > .alert {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+
+  /* Spacing separates the links; `font-size: 0` drops the raw "|"s. */
+  > span {
+    font-size: 0;
+  }
+
+  a {
+    @apply me-4 text-ui font-medium;
+  }
+
+  .icon {
+    @apply m-0;
+  }
+}
+
+/* Processes: queries wrap in the last column instead of widening the page. */
+#page_content .responsivetable:has(> #tableprocesslist) {
+  container-type: inline-size;
+}
+
+#page_content #tableprocesslist {
+  width: 100% !important;
+
+  > * > tr > :is(th, td) {
+    vertical-align: baseline;
+  }
+
+  > thead th {
+    white-space: nowrap;
+
+    a {
+      @apply inline-flex items-center gap-1;
+
+      vertical-align: middle;
+    }
+
+    .icon {
+      @apply m-0;
+    }
+
+    .icon_fulltext {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .kill_process {
+    @apply -mx-2 -my-0.5 inline-flex rounded-sm px-2 py-0.5 text-fg-2 no-underline;
+
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    &:hover {
+      @apply bg-red-soft text-red;
+    }
+  }
+
+  td {
+    &.font-monospace {
+      @apply text-caption/5 tabular-nums;
+    }
+
+    &:nth-child(4) {
+      min-width: 9rem;
+      overflow-wrap: anywhere;
+    }
+
+    &:nth-child(8) {
+      @apply text-fg-2;
+    }
+
+    /* Idle: no query to show. */
+    &:last-child:not(:has(code)) {
+      @apply text-fg-3;
+    }
+  }
+
+  code.sql,
+  code.sql :is(pre, .sql-highlight) {
+    @apply m-0 border-0 bg-transparent p-0 text-caption/5;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  code.sql,
+  .sql-highlight {
+    display: block;
+  }
+
+  /* A very long query scrolls in place, with its scrollbar showing. */
+  code.sql {
+    max-height: 20rem;
+    overflow: auto;
+    text-align: start;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+  }
+
+  .sql-highlight {
+    max-height: none;
+    overflow: visible;
+  }
+
+  @container (width >= 70rem) {
+    > thead th:is(:nth-child(2), :nth-child(7)) {
+      text-align: end;
+    }
+
+    > thead th:nth-child(8) {
+      min-width: 11rem;
+    }
+
+    > thead th:last-child {
+      width: 30%;
+    }
+  }
+
+  /* Narrower: one line of facts per process with its query under them. The
+     headings stay, as a row of sort keys. */
+  @container (width < 70rem) {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    > :is(thead, tbody) > tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      padding: 10px 14px;
+
+      > :is(th, td) {
+        padding: 0;
+        border: 0;
+      }
+    }
+
+    > thead {
+      display: block;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    > thead > tr > th:first-child {
+      display: none;
+    }
+
+    > tbody > tr {
+      position: relative;
+      padding-inline-end: 64px;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      > td:first-child {
+        position: absolute;
+        inset-block-start: 10px;
+        inset-inline-end: 14px;
+      }
+
+      > td:nth-child(2)::before {
+        content: "#";
+        color: var(--color-fg-3);
+      }
+
+      > td:nth-child(7)::after {
+        content: "s";
+        color: var(--color-fg-3);
+      }
+
+      > td:last-child {
+        flex: 1 0 100%;
+        min-width: 0;
+
+        &:not(:has(code)) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+/* A lone notice in a Bootstrap row keeps to the page gutter. */
+#page_content .row:has(> .alert:only-child) {
+  @apply mx-0;
+}
+
+/* Sizes and counts read "128 MiB" in RTL pages too. */
+#page_content :is(#serverVariables, #serverStatusVariables) :is(abbr, .formatted) {
+  unicode-bidi: plaintext;
+  text-decoration-color: var(--color-fg-3);
+  text-underline-offset: 3px;
+}
+
+/* The filters are labelled fields, so the card needs no heading. */
+#page_content #tableFilter:is(:has(+ .table-responsive > #serverVariables), :has(#filterAlert, #showExecuting)) {
+  > .card-header {
+    display: none;
+  }
+
+  #filterText {
+    width: 100%;
+  }
+}
+
+#page_content #tableFilter:has(+ .table-responsive > #serverVariables) #filterText {
+  width: 20rem;
+  max-width: 100%;
+}
+
+/* Processes has one checkbox: it shares the row with Refresh at any width. */
+#page_content #tableFilter:has(#showExecuting) form > * {
+  flex: none;
+  width: auto;
+
+  &:last-child {
+    margin-inline-start: auto;
+  }
+}
+
+#page_content #tableFilter:has(#filterAlert, #showExecuting) {
+  .form-check {
+    @apply m-0 flex min-h-0 items-center gap-2 p-0;
+
+    .form-check-input {
+      float: none;
+      margin: 0;
+    }
+  }
+
+  /* One wrapping row; the text field takes the slack. */
+  @media (width >= 576px) {
+    form > * {
+      flex: none;
+      width: auto;
+    }
+
+    form > :has(> #filterText) {
+      flex: 1 1 11rem;
+      max-width: 21rem;
+    }
+
+    /* Refresh reloads the values; it is not another filter. */
+    form > :last-child {
+      margin-inline-start: auto;
+    }
+  }
+}
+
+/* The check-all / "With selected" bar under a grid: one row, 8px under the
+   grid it acts on. User accounts floats it, which strands the next card
+   against it. */
+#page_content div:not(.row > *, .form-check):has(> .checkall_box),
+#page_content .row:has(> * > .checkall_box) {
+  float: none !important;
+  margin-block: -8px 8px;
+}
+
+/* Databases puts its check-all key in a toolbar over the grid. */
+#page_content .d-flex:has(.checkall_box) {
+  margin-bottom: 8px !important;
+}
+
+#page_content div:not(.form-check):has(> .checkall_box) {
+  @apply flex flex-wrap items-center gap-1;
+
+  /* Database Structure's "With selected:" menu carries a 3em inline margin. */
+  > select {
+    margin: 0 0 0 1rem !important;
+  }
+}
+
+.checkall_box + label {
+  @apply cursor-pointer text-ui text-fg-2 hover:text-fg;
+}
+
+.with-selected {
+  @apply not-italic text-ui text-fg-3;
+}
+
+button.mult_submit {
+  @apply inline-flex h-7 items-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-ui font-medium text-fg-2 hover:bg-hover hover:text-fg;
+
+  transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      scale: 0.97;
+    }
+  }
+}
+
+button.mult_submit .icon {
+  @apply m-0;
+}
+
+/* Bulk actions are row actions too: grey until hovered, Drop then red. */
+#page_content button.mult_submit .icon {
+  background-color: var(--color-fg-3) !important;
+}
+
+#page_content button.mult_submit:hover .icon {
+  background-color: var(--color-fg) !important;
+}
+
+#page_content button.mult_submit:has(.ic_b_drop):hover {
+  @apply text-red;
+
+  .icon {
+    background-color: var(--color-red) !important;
+  }
+}
+
+/* Browse controls above and below a result grid, as its header bar */
+.navigation {
+  @apply my-2 border-separate rounded-xl border border-line bg-card text-ui;
+
+  td {
+    @apply px-1 py-1.5;
+  }
+
+  td > form {
+    @apply relative flex items-center gap-2;
+  }
+
+  input[type="submit"]:not(.btn),
+  input[type="submit"][name="navig"],
+  .btn-link {
+    @apply h-7 rounded-md border-0 bg-transparent px-2 py-0 text-ui font-medium text-fg-2 shadow-none;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+  }
+
+  /* Page keys: phpMyAdmin's "<<", "<", "&nbsp;>" and "&nbsp;>>" values hide
+     under the form's chevron. Text-mode captions keep their words. */
+  input[name="navig"]:is([value="<<"], [value="<"], [value="\a0>"], [value="\a0>>"]) {
+    @apply w-7 px-0;
+
+    &,
+    &:hover {
+      color: transparent;
+    }
+  }
+
+  form:has(> input[name="navig"]:is([value="<<"], [value="<"], [value="\a0>"], [value="\a0>>"]))::after {
+    @apply pointer-events-none absolute inset-0 m-auto size-3.5 bg-fg-2;
+
+    content: "";
+    mask: var(--cx-chevron-next) center / contain no-repeat;
+    transition: background-color 0.14s var(--ease-out);
+  }
+
+  form:has(> input[name="navig"]:is([value="<<"], [value="<"], [value="\a0>"], [value="\a0>>"]):hover)::after {
+    @apply bg-fg;
+  }
+
+  form:has(> input[name="navig"][value="<<"])::after {
+    mask-image: var(--cx-chevron-first);
+  }
+
+  form:has(> input[name="navig"][value="<"])::after {
+    mask-image: var(--cx-chevron-previous);
+  }
+
+  form:has(> input[name="navig"][value="\a0>>"])::after {
+    mask-image: var(--cx-chevron-last);
+  }
+
+  select {
+    @apply mx-0;
+  }
+
+  td.navigation_separator {
+    @apply w-1 p-0;
+  }
+
+  div.navigation_separator {
+    @apply mx-1 block h-4 w-px bg-line text-[0px];
+  }
+}
+
+.navigation_separator {
+  @apply text-fg-4;
+}
+
+/* Extra options belongs to the grid under it. */
+form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
+  margin-bottom: 8px !important;
+}
+
+/* Table and database Structure: the Print / Move columns / Normalize /
+   Data dictionary links under the grid, and the Monitor's and Processes'
+   `.tabLinks` row, as a row of filled 30px keys, as the other secondary
+   buttons; Structure's Add-columns row as a field row. The link and the
+   `.btn-link` Print button differ in border and line height, so the box
+   is set outright. `.tabLinks` is a Bootstrap `.row`: no gutters. */
+#structure-action-links,
+#page_content p:has(> .jsPrintButton),
+#page_content .tabLinks {
+  @apply mx-0 mt-4 mb-3 flex flex-wrap items-center gap-1.5;
+
+  > :is(a, button) {
+    @apply m-0 inline-flex h-[30px] w-auto items-center gap-1.5 rounded-md border-0 bg-field text-ui leading-none font-medium text-fg no-underline;
+
+    padding: 0 10px !important;
+    transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-field-hover text-fg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+
+    &:focus-visible {
+      @apply outline-none;
+
+      box-shadow: var(--shadow-focus);
+    }
+
+    .text-nowrap {
+      @apply inline-flex items-center gap-1.5;
+    }
+
+    .icon {
+      @apply m-0;
+
+      background-color: var(--color-fg-2) !important;
+      transition: background-color 0.14s var(--ease-out);
+    }
+
+    &:hover .icon {
+      background-color: var(--color-fg) !important;
+    }
+  }
+}
+
+/* The Monitor's and Processes' toolbar sits 16px under the status pills
+   and over the chart grid. Its "Done dragging" key is `.hide` until
+   monitor.js shows it with an inline `display: inline`. */
+#page_content .tabLinks {
+  @apply mt-0 mb-4;
+
+  > .hide {
+    display: none;
+  }
+
+  > [style*="display: inline"] {
+    display: inline-flex !important;
+  }
+
+  /* Processes' refresh rate, a labelled field before its key. */
+  > label {
+    @apply m-0 mr-1.5 flex w-auto items-center gap-2 px-0 text-ui text-fg-2;
+  }
+}
+
+#addColumns {
+  @apply mb-4 flex flex-wrap items-center gap-2 text-ui;
+
+  > .icon {
+    @apply m-0;
+
+    background-color: var(--color-fg-3) !important;
+  }
+}
+
+/* The executed query, as the query card's editor */
+.result_query div.sqlOuter,
+#PMA_slidingMessage code.sql {
+  @apply rounded-lg border border-line bg-card px-3 py-2 font-mono text-ui;
+}
+
+/* The bracketed tool links as ghost chips: `font-size: 0` hides the raw
+   "[ ", " ]" and `&nbsp;` text nodes around them. */
+.result_query .tools,
+.result_query div.tools {
+  @apply mt-1.5 mb-0 flex min-h-0 flex-wrap items-center justify-start gap-1 rounded-none border-0 bg-transparent p-0 shadow-none;
+
+  font-size: 0;
+
+  > *,
+  label {
+    font-size: var(--text-caption);
+  }
+
+  > a {
+    @apply inline-flex h-6 items-center rounded-sm px-2 font-medium text-fg-2 no-underline hover:bg-hover hover:text-fg;
+  }
+
+  > form {
+    @apply mr-2 inline-flex items-center gap-1.5;
+  }
+}
+
+/* Overlays: menus, modals and jQuery UI dialogs as popovers */
+
+.modal-content,
+.dropdown-menu,
+.popupContent,
+.cList {
+  @apply shadow-pop;
+}
+
+/* The Monitor's settings, a popover under its key: the two actions as menu
+   rows, a hairline, the refresh rate and column count as labelled fields
+   side by side, then the arrangement links under a divider. The empty
+   `.clearfloat` spacer is the first hairline. */
+.popupContent.settingsPopup {
+  @apply mt-1 w-72 rounded-lg border-line-2 p-1 text-ui;
+
+  > a {
+    @apply flex h-7 items-center gap-2 rounded-sm px-2 text-fg no-underline hover:bg-hover;
+
+    .icon {
+      @apply m-0;
+
+      background-color: var(--color-fg-3) !important;
+    }
+
+    &:hover .icon {
+      background-color: var(--color-fg) !important;
+    }
+  }
+
+  > .clearfloat:empty {
+    @apply mx-1 my-1 h-px bg-line p-0;
+  }
+
+  > .float-start {
+    @apply w-1/2 px-2 pt-1 pb-2 text-caption text-fg-2;
+
+    select {
+      @apply mt-1.5 w-full;
+    }
+  }
+
+  > .clearfloat:not(:empty) {
+    @apply border-t border-line px-2 pt-2.5 pb-1.5 text-caption leading-[1.7] text-fg-2;
+
+    strong {
+      @apply font-medium text-fg;
+    }
+
+    a {
+      @apply text-blue-text no-underline hover:underline;
+    }
+  }
+}
+
+/* Modals scale in from the centre (cx-enter below) instead of Bootstrap's
+   50px slide, and never outgrow the window: the body scrolls between a
+   fixed header and footer. */
+.modal.fade .modal-dialog {
+  transform: none;
+  transition: none;
+}
+
+.modal-content {
+  @apply overflow-hidden rounded-xl;
+
+  max-height: calc(100dvh - var(--bs-modal-margin) * 2);
+}
+
+.modal-header,
+.modal-footer {
+  @apply border-line px-4 py-3;
+}
+
+.modal-body {
+  @apply min-h-0 overflow-y-auto px-4 py-3.5;
+}
+
+/* A modal still waiting for its content (e.g. Preview SQL) shows the
+   loading glyph instead of an empty strip. */
+.modal-body:empty {
+  @apply min-h-24;
+
+  background: var(--loading-glyph) center / 16px 16px no-repeat;
+}
+
+.modal-title {
+  @apply text-body font-semibold text-fg;
+}
+
+/* The confirming action sits rightmost, whatever order the markup uses. */
+.modal-footer {
+  @apply gap-2;
+
+  > * {
+    @apply m-0;
+  }
+
+  > :is(.btn-primary, .btn-danger, #createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton, #saveAndCloseBtn, #rangeSearchModalGo, #dataPointSaveButton) {
+    order: 1;
+  }
+}
+
+/* The modal or dialog is the card: sections inside it lose their own
+   border, fill and padding. */
+:is(.modal-body, .ui-dialog-content) .pma-fieldset:not(.pma-fieldset .pma-fieldset, .tblFooters) {
+  @apply m-0 rounded-none border-0 bg-transparent p-0;
+}
+
+:is(.modal-body, .ui-dialog-content) .pma-fieldset.tblFooters {
+  @apply mt-3 mb-0 rounded-none border-0 bg-transparent px-0;
+}
+
+:is(.modal-body, .ui-dialog-content) .card {
+  @apply m-0 rounded-none border-0 bg-transparent shadow-none;
+
+  > .card-body {
+    @apply p-0;
+  }
+}
+
+/* Tabs span the modal and share its width out between them, on a track in
+   the modal header's colour; light mode's is white, so its track takes the
+   input fields' colour. */
+:is(.modal-body, .ui-dialog-content) .nav-tabs {
+  @apply mb-3 flex w-full bg-track-popover;
+
+  > .nav-item {
+    @apply flex-auto;
+  }
+
+  .nav-link {
+    @apply w-full justify-center;
+  }
+}
+
+/* Page settings shows a tab strip with a single tab: the dialog's title
+   already names it. */
+.ui-dialog-content .nav-tabs:has(> .nav-item:only-child) {
+  @apply hidden;
+}
+
+/* Close keys: one 24px ghost key with the 14px X glyph, in modals, jQuery
+   UI dialogs and alerts alike. */
+.btn-close {
+  --bs-btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23a6a6a6' d='M6.707 5.293 12 10.585l5.293-5.292a1 1 0 0 1 1.414 1.414L13.415 12l5.292 5.293a1 1 0 0 1-1.414 1.414L12 13.415l-5.293 5.292a1 1 0 1 1-1.414-1.414L10.585 12 5.293 6.707a1 1 0 0 1 1.414-1.414'/></svg>");
+  --bs-btn-close-opacity: 1;
+  --bs-btn-close-hover-opacity: 1;
+  --bs-btn-close-focus-opacity: 1;
+
+  @apply box-border size-6 rounded-sm p-0;
+
+  background-size: 14px;
+  transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+  &:hover {
+    --bs-btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23fff' d='M6.707 5.293 12 10.585l5.293-5.292a1 1 0 0 1 1.414 1.414L13.415 12l5.292 5.293a1 1 0 0 1-1.414 1.414L12 13.415l-5.293 5.292a1 1 0 1 1-1.414-1.414L10.585 12 5.293 6.707a1 1 0 0 1 1.414-1.414'/></svg>");
+
+    @apply bg-hover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      scale: 0.97;
+    }
+  }
+}
+
+/* The glyph's right edge lines up with the header's 16px padding. */
+.modal-header .btn-close {
+  @apply p-0;
+
+  margin: -4px -5px -4px auto;
+}
+
+/* Export's rename dialog is marked extra large, which strands each row's
+   Add button far from its field. Its rows fit in 768px once the selects
+   stop growing to the longest table name. */
+#renameExportModal .modal-dialog {
+  --bs-modal-width: 48rem;
+}
+
+#renameExportModal select {
+  @apply max-w-48;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: var(--color-scrim);
+  --bs-backdrop-opacity: 1;
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-color: var(--color-fg);
+  --bs-dropdown-link-hover-color: var(--color-fg);
+  --bs-dropdown-link-hover-bg: var(--color-hover);
+  --bs-dropdown-link-active-color: var(--color-on-accent);
+  --bs-dropdown-link-active-bg: var(--color-blue);
+  --bs-dropdown-item-border-radius: var(--radius-sm);
+  --bs-dropdown-item-padding-y: 0.375rem;
+  --bs-dropdown-item-padding-x: 0.5rem;
+
+  @apply p-1;
+}
+
+/* Menu rows: 28px, icons in the text's grey as the top menu's. */
+.dropdown-item {
+  @apply flex min-h-7 items-center gap-2 rounded-sm px-2 py-0 text-ui;
+}
+
+/* Scoped under the menu to outrank the generated `.icon.ic_*.ic_*` tints. */
+.dropdown-menu .dropdown-item .icon {
+  @apply m-0;
+
+  background-color: var(--color-fg-3) !important;
+}
+
+.dropdown-menu .dropdown-item:is(.active, :active, :hover, :focus) .icon {
+  background-color: var(--color-fg) !important;
+}
+
+.dropdown-divider {
+  @apply mx-1 my-1 border-line opacity-100;
+}
+
+.dropdown-header {
+  @apply px-2 py-1 text-caption font-medium text-fg-3;
+}
+
+/* Toasts take the colour of their purpose, as the page alerts do: blue
+   while loading or informing, green on success, yellow on warning, red on
+   error. The tint is mixed into the popover so the pill stays opaque over
+   the page. */
+#page_content .ajax_notification {
+  --toast: var(--color-blue);
+
+  border-color: color-mix(in srgb, var(--toast) 40%, transparent);
+  background-color: color-mix(in srgb, var(--toast) 14%, var(--color-popover));
+
+  &:has(> .alert-success) {
+    --toast: var(--color-green);
+  }
+
+  &:has(> .alert-warning) {
+    --toast: var(--color-yellow);
+  }
+
+  &:has(> .alert-danger) {
+    --toast: var(--color-red);
+  }
+}
+
+/* The alert inside a toast is reduced to text behind its glyph. */
+#page_content .ajax_notification > .alert {
+  --bs-alert-bg: transparent;
+
+  @apply m-0 inline-flex items-center gap-2 border-0 p-0 text-ui font-medium text-fg;
+
+  &::before {
+    @apply static shrink-0;
+  }
+
+  /* A failed query */
+  &:has(> h1) {
+    @apply items-stretch py-[5px];
+  }
+}
+
+.ui-widget,
+.ui-widget input,
+.ui-widget select,
+.ui-widget textarea,
+.ui-widget button {
+  @apply font-sans;
+}
+
+.ui-widget {
+  font-size: 1em;
+}
+
+.ui-widget.ui-widget-content,
+.ui-widget-content {
+  @apply border border-line-2 bg-popover text-fg;
+
+  background-image: none;
+}
+
+.ui-widget-content a {
+  @apply text-blue-text;
+}
+
+.ui-widget-header {
+  @apply border-0 border-b border-line bg-transparent text-fg;
+
+  background-image: none;
+
+  a {
+    @apply text-fg;
+  }
+}
+
+.ui-state-default,
+.ui-widget-content .ui-state-default,
+.ui-widget-header .ui-state-default,
+.ui-button,
+html .ui-button.ui-state-disabled:hover,
+html .ui-button.ui-state-disabled:active {
+  @apply rounded-md border border-transparent bg-field text-fg;
+
+  background-image: none;
+}
+
+.ui-state-default a,
+.ui-state-default a:link,
+.ui-state-default a:visited,
+a.ui-button,
+a:link.ui-button,
+a:visited.ui-button,
+.ui-button {
+  @apply text-fg;
+}
+
+.ui-state-hover,
+.ui-widget-content .ui-state-hover,
+.ui-widget-header .ui-state-hover,
+.ui-state-focus,
+.ui-widget-content .ui-state-focus,
+.ui-widget-header .ui-state-focus,
+.ui-button:hover,
+.ui-button:focus {
+  @apply border border-transparent bg-field-hover text-fg;
+
+  background-image: none;
+}
+
+.ui-state-hover a,
+.ui-state-hover a:hover,
+.ui-state-hover a:link,
+.ui-state-hover a:visited,
+.ui-state-focus a,
+.ui-state-focus a:hover,
+.ui-state-focus a:link,
+.ui-state-focus a:visited,
+a.ui-button:hover,
+a.ui-button:focus {
+  @apply text-fg;
+}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active,
+a.ui-button:active,
+.ui-button:active,
+.ui-button.ui-state-active:hover {
+  @apply border border-transparent bg-blue text-on-accent;
+
+  background-image: none;
+}
+
+.ui-state-active a,
+.ui-state-active a:link,
+.ui-state-active a:visited {
+  @apply text-on-accent;
+}
+
+.ui-state-highlight,
+.ui-widget-content .ui-state-highlight,
+.ui-widget-header .ui-state-highlight {
+  @apply border border-transparent bg-blue-soft text-fg;
+
+  background-image: none;
+}
+
+.ui-state-error,
+.ui-widget-content .ui-state-error,
+.ui-widget-header .ui-state-error {
+  @apply border border-transparent bg-red-soft text-fg;
+
+  background-image: none;
+}
+
+.ui-widget-overlay {
+  @apply bg-scrim opacity-100;
+}
+
+.ui-corner-all {
+  @apply rounded-lg;
+}
+
+.ui-dialog {
+  @apply p-0 shadow-pop;
+
+  border-radius: var(--radius-xl) !important;
+
+  .ui-dialog-titlebar {
+    @apply rounded-none px-4 py-3;
+  }
+
+  .ui-dialog-title {
+    @apply text-body font-semibold text-fg;
+  }
+
+  .ui-dialog-content {
+    @apply px-4 py-3.5 text-fg;
+  }
+
+  .ui-dialog-buttonpane {
+    @apply mt-0 border-t border-line px-4 py-2.5;
+  }
+
+  .ui-dialog-titlebar-close {
+    @apply -mt-3 size-6 rounded-sm border-0 bg-transparent p-0 text-fg-2;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+
+    .ui-icon {
+      @apply m-0 size-6;
+
+      inset: 0;
+      mask-size: 14px 14px;
+    }
+  }
+
+  .ui-dialog-buttonpane .ui-dialog-buttonset {
+    @apply flex flex-row-reverse gap-2;
+
+    button {
+      @apply m-0;
+    }
+  }
+}
+
+/* Page-related and navigation panel settings, and the trigger, routine and
+   event editors: keep the title and actions in view while fields scroll. */
+.ui-dialog:has(> :is(#page_settings_modal, #pma_navigation_settings, #rteDialog)) {
+  display: flex;
+  flex-direction: column;
+  max-inline-size: calc(100vw - 2rem);
+  max-block-size: calc(100dvh - 1.5rem);
+  margin: 0;
+  overflow: hidden;
+  border-color: var(--color-line-2);
+
+  > :is(.ui-dialog-titlebar, .ui-dialog-buttonpane) {
+    @apply bg-panel px-5;
+
+    flex: none;
+  }
+
+  /* These dialogs' header is darker than other modals': their tabs follow. */
+  .nav-tabs {
+    @apply bg-track-panel;
+  }
+
+  > .ui-dialog-titlebar {
+    @apply py-3.5;
+
+    .ui-dialog-title {
+      @apply m-0 block font-display text-base font-semibold tracking-tight;
+
+      float: none;
+      width: calc(100% - 2rem);
+    }
+
+    .ui-dialog-titlebar-close {
+      inset-inline: auto 1rem;
+    }
+  }
+
+  > :is(#page_settings_modal, #pma_navigation_settings, #rteDialog) {
+    @apply px-5 py-3;
+
+    flex: 1 1 auto;
+    min-block-size: 0 !important;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--color-line-2) transparent;
+
+    /* Keep autofocus legible without ringing the whole row. */
+    :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus {
+      border-color: var(--color-blue-text);
+      box-shadow: none;
+    }
+  }
+}
+
+/* Trigger, routine and event editors: labels in a fixed column, level with
+   the first line of their field, and one width for every short field. */
+.rte_table.table-borderless {
+  @apply m-0 w-full table-fixed rounded-none border-0 bg-transparent;
+
+  > tbody > tr > td {
+    @apply bg-transparent px-0 py-1.5 align-top;
+
+    &:first-child {
+      @apply w-44 pe-4 leading-[30px] text-fg-2;
+    }
+
+    &:has(> input[type="checkbox"]) {
+      @apply leading-[30px];
+    }
+
+    > :is(input[type="text"], select) {
+      @apply max-w-full;
+
+      width: 20rem !important;
+    }
+
+    /* Execute every: a number and its unit share that width. */
+    > .w-50:is(input[type="text"], select) {
+      width: calc(10rem - 4px) !important;
+
+      + .w-50 {
+        @apply ms-1;
+      }
+    }
+
+    > :is(textarea, .CodeMirror) {
+      @apply w-full;
+    }
+  }
+
+  /* A routine's parameters scroll in their own box, not with the dialog. */
+  .routine_params_table {
+    @apply m-0 block w-full overflow-x-auto;
+
+    scrollbar-color: var(--color-line-2) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/* The dialog's title names the form; "Details" stays only as the label of
+   its help link. */
+#rteDialog .card-header {
+  @apply min-h-0 border-0 bg-transparent px-0 pt-0 pb-1 text-caption font-medium text-fg-3;
+
+  &:not(:has(a)) {
+    @apply hidden;
+  }
+}
+
+/* Settings, on the Settings pages and in the settings dialogs: a row per
+   option, its name and description at the start, its control at the end. */
+.config-form {
+  .card-subtitle {
+    @apply text-ui font-normal;
+
+    color: var(--color-fg-2) !important;
+  }
+
+  .optbox > .table {
+    @apply m-0 block w-full rounded-none border-0 bg-transparent;
+
+    > tbody {
+      @apply block;
+    }
+
+    > tbody > tr {
+      @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 py-2.5;
+
+      + tr {
+        @apply border-t border-line;
+      }
+
+      > :is(th, td) {
+        @apply block border-0 bg-transparent p-0;
+      }
+
+      > th {
+        @apply text-start text-ui font-medium;
+
+        overflow-wrap: anywhere;
+
+        small {
+          @apply mt-0.5 block text-caption/[1.45] font-normal text-fg-2;
+        }
+
+        .doc .icon {
+          @apply m-0 ms-1;
+        }
+      }
+
+      /* The control comes first in the markup; reversed, it keeps the end
+         edge and the restore key sits before it. */
+      > td {
+        @apply flex flex-row-reverse flex-wrap items-center gap-2;
+
+        /* One width for every field, over the markup's `.w-75` */
+        > :is(input, select, textarea) {
+          @apply m-0 max-w-full;
+
+          width: 16rem !important;
+        }
+
+        > select {
+          min-width: 16rem;
+          width: auto !important;
+        }
+
+        > .checkbox > input {
+          @apply m-0;
+        }
+
+        /* A value changed from the default */
+        .custom,
+        .custom > input:not(:checked) {
+          border-color: var(--color-approval-line);
+        }
+
+        /* config.js fades these inline. */
+        > :is(.restore-default, .set-value) {
+          opacity: 1 !important;
+
+          .icon {
+            @apply m-0;
+          }
+        }
+
+        .inline_errors {
+          @apply m-0 basis-full text-start;
+        }
+      }
+
+      &:is(.group-field-1, .group-header-2) > th {
+        @apply ps-4;
+      }
+
+      &:is(.group-field-2, .group-header-3) > th {
+        @apply ps-8;
+      }
+
+      &.group-field-3 > th {
+        @apply ps-12;
+      }
+
+      &.group-header {
+        @apply pt-5 pb-1.5;
+
+        > th {
+          @apply col-span-full text-caption text-fg-3;
+        }
+      }
+
+      &.disabled-field {
+        @apply text-fg-3;
+      }
+
+      /* Phones: a field takes the row under its name; a checkbox stays */
+      @media (width < 40rem) {
+        &:not(:has(> td > .checkbox)) {
+          @apply grid-cols-1;
+
+          > td > :is(input, select, textarea) {
+            width: 100% !important;
+          }
+        }
+      }
+    }
+  }
+
+  /* The card's action bar, the confirming action rightmost as in dialogs */
+  .card-footer {
+    @apply flex flex-row-reverse gap-2;
+
+    > .btn {
+      @apply m-0;
+    }
+  }
+}
+
+/* The two Settings tabs phpMyAdmin leaves without an icon */
+#user_prefs_tabs .nav-item:nth-child(-n + 2) > .nav-link::before {
+  @apply size-3.5 shrink-0 bg-fg-3;
+
+  content: "";
+  mask: url("../img/tabler/adjustments.svg") center / contain no-repeat;
+}
+
+#user_prefs_tabs .nav-item:nth-child(2) > .nav-link::before {
+  mask-image: url("../img/tabler/circle-key.svg");
+}
+
+#user_prefs_tabs .nav-item > .nav-link:is(.active, :hover)::before {
+  @apply bg-fg;
+}
+
+/* A notice over a row of cards: flex columns do not collapse margins. */
+#page_content .container-fluid:has(> .row > #user_prefs_tabs) > .alert:has(~ .row .card) {
+  margin-bottom: 0 !important;
+}
+
+/* Two-factor methods: a row each, the description under the name */
+form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
+  @apply m-0 grid! grid-cols-[16px_1fr] items-center gap-x-2.5 gap-y-0.5 border-t border-line py-3;
+
+  &:first-of-type {
+    @apply border-0 pt-0;
+  }
+
+  > input {
+    @apply m-0;
+  }
+
+  > strong {
+    @apply font-medium;
+  }
+
+  > p {
+    @apply col-start-2 m-0 text-ui text-fg-2;
+  }
+
+  ~ .btn {
+    @apply mt-1;
+  }
+}
+
+/* jQuery UI glyphs as Tabler filled icons, tinted by the current text colour */
+.ui-icon-closethick,
+.ui-icon-close,
+.ui-icon-circle-triangle-w,
+.ui-icon-circle-triangle-e,
+.ui-icon-triangle-1-s,
+.ui-icon-triangle-1-e,
+.ui-icon-triangle-1-n,
+.ui-icon-triangle-1-w,
+.ui-icon-check,
+.ui-icon-gripsmall-diagonal-se {
+  background: currentColor !important;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 14px 14px;
+}
+
+.ui-icon-closethick,
+.ui-icon-close {
+  mask-image: url("../img/tabler/x.svg");
+}
+
+.ui-icon-circle-triangle-w,
+.ui-icon-triangle-1-w {
+  mask-image: url("../img/tabler/caret-left.svg");
+}
+
+.ui-icon-circle-triangle-e,
+.ui-icon-triangle-1-e {
+  mask-image: url("../img/tabler/caret-right.svg");
+}
+
+.ui-icon-triangle-1-s {
+  mask-image: url("../img/tabler/caret-down.svg");
+}
+
+.ui-icon-triangle-1-n {
+  mask-image: url("../img/tabler/caret-up.svg");
+}
+
+.ui-icon-check {
+  mask-image: url("../img/tabler/check.svg");
+}
+
+.ui-icon-gripsmall-diagonal-se {
+  @apply opacity-50;
+
+  mask-image: url("../img/tabler/arrow-autofit-content.svg");
+}
+
+/* As wide as its calendar needs: some languages (Arabic) head the columns
+   with whole weekday names. */
+.ui-datepicker {
+  @apply w-max p-2;
+
+  min-width: 17em;
+  max-width: calc(100vw - 16px);
+
+  .ui-timepicker-div,
+  .note {
+    contain: inline-size;
+  }
+
+  .ui-datepicker-header {
+    @apply rounded-md bg-field-2;
+  }
+
+  .ui-datepicker-prev,
+  .ui-datepicker-next {
+    @apply cursor-pointer border-0 bg-none;
+  }
+
+  .ui-datepicker-title {
+    @apply mx-7 flex flex-wrap items-center justify-center gap-x-1.5;
+  }
+
+  .ui-datepicker-title select {
+    @apply w-auto pr-6 pl-2;
+
+    background-position: right 7px center;
+  }
+
+  th {
+    @apply font-mono text-micro font-normal text-fg-3;
+  }
+
+  td a.ui-state-default,
+  td span.ui-state-default {
+    @apply rounded-sm border-transparent bg-transparent text-center;
+  }
+
+  .ui-datepicker-buttonpane button {
+    @apply rounded-md;
+  }
+}
+
+/* Sliders: a thin track, blue up to the thumb. jQuery UI places the thumb's
+   centre with an inline `left`, even in RTL, and only draws a range where
+   asked, so the fill is anchored to the thumb instead. The track runs half a
+   thumb past both ends, which keeps the thumb on it; owners leave 8px of
+   margin for that. RTLCSS would flip `left` and `right`, so the thumb's
+   margins are symmetric and the fill's edges use the `inset` shorthand. */
+.ui-slider.ui-widget-content {
+  @apply h-4 cursor-pointer rounded-full border-0 bg-transparent;
+
+  anchor-scope: --slider-thumb;
+
+  &::before,
+  &::after {
+    @apply pointer-events-none absolute h-1 rounded-full;
+
+    content: "";
+  }
+
+  &::before {
+    @apply -inset-x-2 top-1.5 bg-line-2;
+  }
+
+  &::after {
+    @apply hidden bg-blue;
+  }
+
+  .ui-slider-range {
+    @apply top-1.5 -mx-2 h-1 rounded-full bg-blue;
+  }
+
+  .ui-slider-handle {
+    @apply top-0 -mx-2 size-4 cursor-grab rounded-full border-0 bg-on-accent;
+
+    anchor-name: --slider-thumb;
+    box-shadow: 0 0 0 1px var(--color-line-2), var(--shadow-thumb);
+    transition: box-shadow 0.14s var(--ease-out);
+
+    /* A finger needs more to hold than the thumb shows. */
+    &::after {
+      @apply absolute -inset-2;
+
+      content: "";
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    &.ui-state-active {
+      @apply cursor-grabbing;
+
+      box-shadow: 0 0 0 5px var(--color-blue-soft), var(--shadow-thumb);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-slider.ui-widget-content .ui-slider-handle:hover:not(:focus-visible, .ui-state-active) {
+    box-shadow: 0 0 0 4px var(--color-blue-soft), var(--shadow-thumb);
+  }
+}
+
+@supports (anchor-scope: --slider-thumb) and (right: anchor(--slider-thumb center)) {
+  .ui-slider.ui-widget-content {
+    &::after {
+      @apply block;
+
+      inset: 6px anchor(--slider-thumb center) auto -8px;
+    }
+
+    .ui-slider-range {
+      @apply hidden;
+    }
+  }
+}
+
+/* phpMyAdmin's cursor-tracking jQuery UI tooltips also carry Bootstrap's
+   `.tooltip`, which holds them at opacity 0. Keep them visible and instant. */
+.ui-tooltip.tooltip {
+  @apply max-w-72 rounded-md border border-line-2 bg-tooltip px-2.5 py-1.5 text-caption/[1.45] font-medium text-on-tooltip shadow-pop;
+
+  opacity: 1;
+  text-wrap: pretty;
+}
+
+#pma_navigation_tree_content {
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+}
+
+/* Login: one card centred on the canvas under the phpMyAdmin logo. Cards are
+   darker than the canvas they sit on, as elsewhere in Ranu. */
+
+body#loginform {
+  @apply bg-canvas pt-16;
+
+  .container {
+    @apply max-w-[24rem];
+  }
+
+  h1 {
+    @apply mt-4 mb-8 text-heading font-semibold tracking-tight;
+  }
+
+  .card {
+    @apply text-left shadow-pop;
+  }
+
+  .card-header {
+    @apply px-4;
+  }
+
+  .card-body {
+    @apply p-4;
+  }
+}
+
+/* The login page's PNG logo, swapped for the SVG lockup */
+#imLogo {
+  @apply box-border h-11 w-52 overflow-hidden pl-52;
+
+  background: var(--cx-logo) no-repeat 0 0 / contain;
+}
+
+/* Modals scale from the centre and occasional popovers from their anchor.
+   jQuery UI dialogs only fade because scaling changes their measurements.
+   Reduced motion keeps only the fades. */
+
+@keyframes cx-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cx-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes cx-pop {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+.modal.show .modal-dialog {
+  animation: cx-enter 200ms var(--ease-out) backwards;
+}
+
+.ui-dialog {
+  animation: cx-fade 200ms var(--ease-out) backwards;
+}
+
+/* Monitor sets the physical left offset in both directions before adding
+   .openedPopup. Start scaling only after it measures the full-size panel. */
+.settingsPopup.openedPopup {
+  --monitor-anchor-x: left;
+
+  transform-origin: var(--monitor-anchor-x) top;
+}
+
+.settingsPopup.openedPopup,
+.cList {
+  animation: cx-pop 150ms var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.show .modal-dialog,
+  .settingsPopup.openedPopup,
+  .cList {
+    animation-name: cx-fade;
+  }
+}
