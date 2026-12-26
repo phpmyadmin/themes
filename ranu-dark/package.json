@@ -1,0 +1,16 @@
+{
+  "name": "ranu-dark",
+  "version": "1.3.0",
+  "description": "Ranu's dark theme for phpMyAdmin",
+  "private": true,
+  "license": "GPL-2.0",
+  "scripts": {
+    "build": "tailwindcss -i tailwind/theme.css -o css/theme.css --minify && rtlcss css/theme.css css/theme.rtl.css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "bootstrap": "5.3.8",
+    "rtlcss": "3.5.0",
+    "tailwindcss": "4.3.5"
+  }
+}

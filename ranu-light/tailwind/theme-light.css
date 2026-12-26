@@ -1,0 +1,4 @@
+@import "./theme.css";
+@import "./light.css";
+
+@custom-variant ranu-light (&);

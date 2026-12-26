@@ -1,0 +1,157 @@
+/*
+ * Ranu: a dark and light theme for phpMyAdmin.
+ *
+ * Shared Tailwind CSS entry: base/ holds Bootstrap (themed over its
+ * precompiled build) and phpMyAdmin's base styles; this file declares the
+ * Ranu design tokens as the Tailwind theme and components.css applies them to
+ * phpMyAdmin's markup.
+ * phpMyAdmin's templates carry no Tailwind classes, so no utilities are
+ * generated: components use them through `@apply`.
+ *
+ * Ranu's text colours are named `fg`, `fg-2`… so utilities read `text-fg-2`
+ * rather than `text-text-2`.
+ */
+
+@layer theme;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./base/bootstrap.css";
+@import "./base/fonts.css";
+@import "./base/common.css";
+@import "./base/enum-editor.css";
+@import "./base/gis.css";
+@import "./base/navigation.css";
+@import "./base/designer.css";
+@import "./base/codemirror.css";
+@import "./base/jqplot.css";
+@import "./base/icons.css";
+@import "./base/reboot.css";
+@import "./base/tables.css";
+@import "./base/forms.css";
+@import "./base/breadcrumb.css";
+@import "./base/print.css";
+@import "./components.css";
+@import "./base/loading.css";
+@import "./responsive.css";
+
+/* Ranu's dark theme, the default; light.css holds the light one. */
+@theme static {
+  --color-*: initial;
+  --color-white: #fff;
+
+  /* Grounds, back to front */
+  --color-bg: #000;
+  --color-canvas: #1a1a1a;
+  --color-panel: #111;
+  --color-card: #0a0a0a;
+  --color-card-inset: #161616;
+  --color-popover: #171717;
+  --color-tab: #2a2a2a;
+  --color-thumb: #333;
+  --color-tooltip: #262626;
+  --color-scrim: #000000a6;
+
+  /* Fields */
+  --color-field: #1f1f1f;
+  --color-field-2: #161616;
+  --color-field-hover: #282828;
+  --color-hover: #ffffff0d;
+  /* A control on a row that already carries the hover fill */
+  --color-hover-2: #ffffff1a;
+  --color-editor-line: #ffffff08;
+
+  /* Text */
+  --color-fg: #fff;
+  --color-fg-2: #a6a6a6;
+  /* Any darker drops below 4.5:1 on fields. */
+  --color-fg-3: #878787;
+  --color-fg-4: #5c5c5c;
+  --color-gutter: #4d4d4d;
+
+  /* Lines */
+  --color-line: #ffffff14;
+  --color-line-2: #ffffff24;
+
+  /* Accent: the blue that marks the primary action and the selection */
+  --color-blue: #09f;
+  --color-blue-lower: #0086df;
+  --color-blue-text: #47b5ff;
+  --color-blue-soft: #0099ff29;
+  --color-blue-tint: #47b5ff2e;
+  --color-on-accent: #fff;
+  --color-focus: #0099ff80;
+
+  /* Status and categories */
+  --color-green: #2bd67b;
+  --color-green-soft: #2bd67b24;
+  --color-red: #ff5263;
+  --color-red-soft: #ff526324;
+  --color-red-tint: #ff52632e;
+  --color-yellow: #ffc233;
+  --color-yellow-soft: #ffc23324;
+  --color-orange: #ff9533;
+  --color-purple: #a27bff;
+  --color-purple-soft: #a27bff24;
+  --color-pink: #ff5caa;
+  --color-brand-mysql: #3e9bd2;
+  --color-approval-line: #ffc23352;
+
+  /* Roles that part ways in light mode */
+  --color-track: #0a0a0a;
+  --color-track-popover: #171717;
+  --color-track-panel: #111;
+  --color-switch: #333;
+  --color-switch-thumb: #a6a6a6;
+  --color-switch-thumb-hover: #fff;
+  --color-field-canvas: #2a2a2a;
+  --color-field-canvas-hover: #333;
+  --color-placeholder: #9c9c9c;
+  --color-on-tooltip: #fff;
+  --color-on-tooltip-2: #a6a6a6;
+
+  /* SQL syntax, as the query editor colours it */
+  --color-syntax-keyword: var(--color-pink);
+  --color-syntax-string: #ffb066;
+  --color-syntax-number: var(--color-purple);
+  --color-syntax-comment: var(--color-fg-3);
+  --color-syntax-operator: var(--color-fg-3);
+  --color-syntax-builtin: var(--color-blue-text);
+  --color-syntax-variable: var(--color-yellow);
+
+  /* Shadow colours */
+  --color-shadow-sm: #00000066;
+  --color-shadow-md: #000000b3;
+  --color-shadow-lg: #000000cc;
+
+  /* Type: Ranu's text, display and mono fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-micro: 11px;
+  --text-caption: 12px;
+  --text-ui: 13px;
+  --text-body: 14px;
+  --text-heading: 24px;
+
+  /* Radii: Ranu's corner scale */
+  --radius-2xs: 4px;
+  --radius-xs: 5px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Elevation */
+  --shadow-thumb: 0 1px 2px var(--color-shadow-sm);
+  --shadow-pop: 0 12px 32px -8px var(--color-shadow-lg), 0 2px 6px var(--color-shadow-md);
+  --shadow-focus: 0 0 0 3px var(--color-focus);
+
+  /* Motion: a strong ease-out for UI */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  color-scheme: dark;
+
+  --cx-logo: url("../img/logo.svg");
+  --cx-no-rows: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%235c5c5c' d='M4 11h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2a3 3 0 0 1-2.995-2.824l-.005-.176v-6a1 1 0 0 1 1-1zM21 12v6a3 3 0 0 1-2.824 2.995l-.176.005h-6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1zM18 3a3 3 0 0 1 2.995 2.824l.005.176v2a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h6zM9 4v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2a3 3 0 0 1 2.824-2.995l.176-.005h2a1 1 0 0 1 1 1z'/></svg>");
+}

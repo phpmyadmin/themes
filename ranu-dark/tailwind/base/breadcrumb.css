@@ -1,0 +1,17 @@
+/* Server breadcrumb layout; tailwind/components.css styles it as the toolbar's
+   left cluster. */
+.breadcrumb-navbar {
+  align-items: center;
+  padding: 0 0.75rem 0 2.75rem;
+  margin-bottom: 0;
+  background-color: transparent;
+
+  .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+
+    + .breadcrumb-comment {
+      padding-left: 0.5rem;
+    }
+  }
+}

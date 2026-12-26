@@ -1,0 +1,2459 @@
+#page_content {
+  margin: 0 0.5em;
+}
+
+.data {
+  margin: 0 0 12px;
+}
+
+#navbarDropdown > img {
+  display: none;
+}
+
+textarea {
+  &.char {
+    margin: 6px;
+  }
+
+  &.charField {
+    width: 95%;
+  }
+}
+
+.pma-fieldset {
+  margin-top: 1em;
+  border-radius: 4px 4px 0 0;
+  border: var(--color-line) solid 1px;
+  padding: 0.5em;
+  background: var(--color-field-2);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.pma-fieldset {
+  .pma-fieldset {
+    margin: 0.8em;
+    border: 1px solid var(--color-line);
+    background: var(--color-field-2);
+  }
+
+  legend {
+    float: none;
+    font-weight: bold;
+    color: var(--color-fg);
+    padding: 5px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-popover);
+    max-width: 100%;
+    box-shadow: none;
+    width: initial;
+    font-size: 1em;
+  }
+}
+
+/* 3.4 */
+.datatable {
+  table-layout: fixed;
+}
+
+/* classes */
+.clearfloat {
+  clear: both;
+}
+
+.paddingtop {
+  padding-top: 1em;
+}
+
+.separator {
+  color: var(--color-fg-2);
+  text-shadow: none;
+}
+
+div.tools {
+  padding: 0.2em;
+
+  a {
+    color: var(--color-blue-text) !important;
+  }
+
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  /* avoid a thick line since this should be used under another fieldset */
+  border-top: 0;
+  text-align: right;
+  float: none;
+  clear: both;
+  border-radius: 0 0 4px 4px;
+}
+
+.pma-fieldset.tblFooters {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  /* avoid a thick line since this should be used under another fieldset */
+  border-top: 0;
+  text-align: right;
+  float: none;
+  clear: both;
+  border-radius: 0 0 4px 4px;
+}
+
+div.null_div {
+  height: 20px;
+  text-align: center;
+  font-style: normal;
+  min-width: 50px;
+}
+
+.pma-fieldset {
+  .formelement {
+    float: left;
+    margin-right: 0.5em;
+    /* IE */
+    white-space: nowrap;
+  }
+
+  /* revert for Gecko */
+  div[class=formelement] {
+    white-space: normal;
+  }
+}
+
+button.mult_submit {
+  border: none;
+  background-color: transparent;
+}
+
+/**
+ * marks table rows/cells if the db field is in a where condition
+ */
+.condition {
+  border-color: var(--color-fg) !important;
+}
+
+th.condition {
+  border-width: 1px 1px 0 1px;
+  border-style: solid;
+}
+
+td.condition {
+  border-width: 0 1px 0 1px;
+  border-style: solid;
+}
+
+tr:last-child td.condition {
+  border-width: 0 1px 1px 1px;
+}
+
+/* rtl:begin:remove */
+.before-condition {
+  /* for first th which must have right border set (ltr only) */
+  border-right: 1px solid var(--color-fg);
+}
+
+/* rtl:end:remove */
+
+/**
+ * cells with the value NULL
+ */
+td.null {
+  font-style: italic;
+  color: var(--color-fg-2) !important;
+}
+
+table {
+  .value {
+    text-align: right;
+    white-space: normal;
+  }
+}
+
+.value {
+  font-family: var(--font-mono);
+}
+
+img.lightbulb {
+  cursor: pointer;
+}
+
+/* Doc links in SQL */
+.cm-sql-doc {
+  text-decoration: none;
+  color: inherit !important;
+
+  &:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+}
+
+/* no extra space in table cells */
+td .icon {
+  image-rendering: pixelated;
+  margin: 0;
+}
+
+.selectallarrow {
+  display: none;
+}
+
+.with-selected {
+  margin-left: 1rem;
+}
+
+/* message boxes: error, confirmation */
+#pma_errors,
+#pma_demo,
+#pma_footer {
+  position: relative;
+  padding: 0 0.5em;
+}
+
+.confirmation {
+  color: var(--bs-danger-text-emphasis);
+  background-color: var(--bs-danger-bg-subtle);
+}
+
+/* end messageboxes */
+
+.new_central_col {
+  width: 100%;
+}
+
+.tblcomment {
+  font-size: 70%;
+  font-weight: normal;
+  color: var(--color-blue-text);
+}
+
+.tblHeaders {
+  font-weight: bold;
+  color: var(--color-fg);
+  background: var(--color-hover);
+}
+
+div.tools,
+.tblFooters {
+  font-weight: normal;
+  color: var(--color-fg);
+  background: var(--color-hover);
+}
+
+.tblHeaders a {
+  &:link,
+  &:active,
+  &:visited {
+    color: var(--color-blue-text);
+  }
+}
+
+div.tools a {
+  &:link,
+  &:visited,
+  &:active {
+    color: var(--color-blue-text);
+  }
+}
+
+.tblFooters a {
+  &:link,
+  &:active,
+  &:visited {
+    color: var(--color-blue-text);
+  }
+}
+
+.tblHeaders a:hover,
+div.tools a:hover,
+.tblFooters a:hover {
+  color: #f00;
+}
+
+.error {
+  border: 1px solid var(--bs-danger-border-subtle) !important;
+  margin-left: 2px;
+  padding: 1px 2px;
+  color: var(--bs-danger-text-emphasis);
+  background: var(--bs-danger-bg-subtle);
+}
+
+/* disabled text */
+.disabled {
+  color: var(--color-fg-2);
+
+  a {
+    &:link,
+    &:active,
+    &:visited {
+      color: var(--color-fg-2);
+    }
+
+    &:hover {
+      color: var(--color-fg-2);
+      text-decoration: none;
+    }
+  }
+}
+
+tr.disabled td,
+td.disabled {
+  background-color: var(--color-field-2);
+  color: var(--color-fg-2);
+}
+
+.pre_wrap {
+  white-space: pre-wrap;
+}
+
+.pre_wrap br {
+  display: none;
+}
+
+/**
+ * login form
+ */
+body#loginform {
+  margin: 1em 0 0 0;
+  text-align: center;
+
+  h1,
+  a.logo {
+    display: block;
+    text-align: center;
+  }
+
+  div.container {
+    text-align: left;
+    width: 30em;
+    margin: 0 auto;
+  }
+}
+
+div.container.modal_form {
+  margin: 0 auto;
+  width: 30em;
+  text-align: center;
+  background: var(--color-popover);
+  z-index: 999;
+}
+
+div#modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--color-popover);
+  z-index: 900;
+}
+
+label.col-3.d-flex.align-items-center {
+  font-weight: bolder;
+}
+
+.commented_column {
+  border-bottom: 1px dashed var(--color-fg);
+}
+
+.column_name {
+  font-size: 80%;
+  margin: 5px 2px;
+}
+
+.central_columns_navigation {
+  padding: 1.5% 0 !important;
+}
+
+.message_errors_found {
+  margin-top: 20px;
+}
+
+.repl_gui_skip_err_cnt {
+  width: 30px;
+}
+
+.color_gray {
+  color: var(--color-fg-2);
+}
+
+.max_height_400 {
+  max-height: 400px;
+}
+
+li.last.database {
+  /* Avoid having the last item of the tree hidden behind the scroll bar */
+  margin-bottom: 15px !important;
+}
+
+/* zoom search */
+div#dataDisplay {
+  input,
+  select {
+    margin: 0;
+    margin-right: 0.5em;
+  }
+
+  th {
+    line-height: 2em;
+  }
+}
+
+img.calendar {
+  border: none;
+}
+
+form.clock {
+  text-align: center;
+}
+
+/* Heading */
+#topmenucontainer {
+  padding-right: 1em;
+  width: 100%;
+}
+
+#page_nav_icons {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 99;
+  padding: 0;
+}
+
+#page_settings_icon {
+  cursor: pointer;
+  display: none;
+}
+
+#page_settings_modal,
+#pma_navigation_settings {
+  display: none;
+}
+
+#textSQLDUMP {
+  width: 95%;
+  height: 95%;
+  font-family: var(--font-mono);
+  font-size: 110%;
+}
+
+/* user privileges */
+#fieldset_add_user_login {
+  div.item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.3em;
+    margin-bottom: 0.3em;
+  }
+
+  label {
+    float: left;
+    display: block;
+    width: 10em;
+    max-width: 100%;
+    text-align: right;
+    padding-right: 0.5em;
+    margin-bottom: 0;
+  }
+
+  input {
+    width: 12em;
+    clear: right;
+    max-width: 100%;
+  }
+
+  span.options {
+    float: left;
+    display: block;
+    width: 12em;
+    max-width: 100%;
+    padding-right: 0.5em;
+
+    #select_pred_username,
+    #select_pred_hostname,
+    #select_pred_password {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    input {
+      width: auto;
+    }
+  }
+}
+
+#fieldset_user_priv div.item {
+  float: left;
+  width: 9em;
+  max-width: 100%;
+
+  div.item {
+    float: none;
+  }
+
+  label {
+    white-space: nowrap;
+  }
+
+  select {
+    width: 100%;
+  }
+}
+
+#fieldset_user_global_rights .pma-fieldset,
+#fieldset_user_group_rights .pma-fieldset {
+  float: left;
+}
+
+#fieldset_user_global_rights > legend input {
+  margin-left: 2em;
+}
+/* end user privileges */
+
+/* serverstatus */
+
+.linkElem:hover {
+  text-decoration: underline;
+  color: var(--color-blue-text);
+  cursor: pointer;
+}
+
+h3#serverstatusqueries span {
+  font-size: 60%;
+  display: inline;
+}
+
+caption a.top {
+  float: right;
+}
+
+div#chartVariableSettings {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-field-2);
+  margin-left: 10px;
+}
+
+.popupContent {
+  display: none;
+  position: absolute;
+  border: 1px solid var(--color-line);
+  margin: 0;
+  padding: 3px;
+  background-color: var(--color-popover);
+  z-index: 2;
+  box-shadow: none;
+}
+
+div {
+  &#logTable {
+    padding-top: 10px;
+    clear: both;
+
+    table {
+      width: 100%;
+    }
+  }
+
+  &#queryAnalyzerDialog {
+    min-width: 700px;
+
+    div {
+      &.CodeMirror-scroll {
+        height: auto;
+      }
+
+      &#queryProfiling {
+        height: 300px;
+      }
+    }
+
+    td.explain {
+      width: 250px;
+    }
+
+    table.queryNums {
+      display: none;
+      border: 0;
+      text-align: left;
+    }
+  }
+}
+
+.smallIndent {
+  padding-left: 7px;
+}
+
+/* end serverstatus */
+
+/* profiling */
+
+div#profilingchart {
+  width: 850px;
+  height: 370px;
+  float: left;
+}
+
+#profilingchart .jqplot-highlighter-tooltip {
+  top: auto !important;
+  left: 11px;
+  bottom: 24px;
+}
+
+/* end profiling */
+
+/* table charting */
+#resizer {
+  border: 1px solid var(--color-line);
+}
+
+/* querybox */
+
+#togglequerybox {
+  margin: 0;
+}
+
+textarea {
+  &#sqlquery {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid var(--color-line);
+    padding: 5px;
+    font-family: inherit;
+  }
+
+  &#sql_query_edit {
+    height: 7em;
+    width: 95%;
+    display: block;
+  }
+}
+
+/* end querybox */
+
+/* main page */
+
+#maincontainer {
+  ul {
+    list-style-type: disc;
+    vertical-align: middle;
+  }
+
+  li {
+    margin-bottom: 0.3em;
+  }
+}
+
+#full_name_layer {
+  /* A long name in the navigation tree, laid exactly over its label */
+  position: absolute;
+  margin: -7px 0 0 -9px;
+  padding: 0 8px;
+  z-index: 801;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-md);
+  background: var(--color-popover);
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 28px;
+  white-space: nowrap;
+
+  a {
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+}
+
+#body_browse_foreigners {
+  background: var(--color-field-2);
+  margin: 0.5em 0.5em 0 0.5em;
+}
+
+#selflink {
+  clear: both;
+  display: block;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  width: 98%;
+  margin-left: 1%;
+  text-align: right;
+  border-top: 0.1em solid var(--color-line);
+}
+
+code {
+  font-size: 1em;
+
+  &.php {
+    display: block;
+    padding-left: 1em;
+    margin-top: 0;
+    margin-bottom: 0;
+    max-height: 10em;
+    overflow: auto;
+  }
+
+  &.sql {
+    display: block;
+    padding: 1em;
+    margin-top: 0;
+    margin-bottom: 0;
+    max-height: 10em;
+    overflow: auto;
+  }
+}
+
+.result_query {
+  div.sqlOuter {
+    background: var(--color-field-2);
+    text-align: left;
+  }
+}
+
+#PMA_slidingMessage code.sql {
+  background: var(--color-field-2);
+}
+
+/* for elements that should be revealed only via js */
+.hide {
+  display: none;
+}
+
+#list_server {
+  list-style-type: none;
+  padding: 0;
+}
+
+/**
+  *  Progress bar styles
+  */
+
+div {
+  &.upload_progress {
+    width: 400px;
+    margin: 3em auto;
+    text-align: center;
+  }
+
+  &.upload_progress_bar_outer {
+    border: 1px solid var(--color-fg);
+    width: 202px;
+    position: relative;
+    margin: 0 auto 1em;
+    color: var(--color-fg);
+
+    div.percentage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 202px;
+    }
+  }
+
+  &.upload_progress_bar_inner {
+    background-color: var(--color-hover);
+    width: 0;
+    height: 12px;
+    margin: 1px;
+    overflow: hidden;
+    color: var(--color-fg);
+    position: relative;
+
+    div.percentage {
+      top: -1px;
+      left: -1px;
+    }
+  }
+
+  &#statustext {
+    margin-top: 0.5em;
+  }
+}
+
+/* Ajax notifications: a compact pill centred on the content column just
+   under the toolbar, pinned there while the page scrolls. It shows on every
+   AJAX navigation, so it appears without animation. `#loading_parent` is
+   prepended to `#page_content` by functions.js. */
+#loading_parent {
+  position: sticky;
+  top: 104px;
+  z-index: 1100;
+  width: 100%;
+  height: 0;
+}
+
+.ajax_notification {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  min-height: 36px;
+  margin-inline: auto;
+  padding: 7px 14px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-popover);
+  box-shadow: var(--shadow-pop);
+  color: var(--color-fg);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  text-align: start;
+}
+
+/* Messages can quote values or SQL without a space to wrap at. Bootstrap sets
+   `break-word` on code, which would still hold the pill open. */
+.ajax_notification.dismissable,
+.ajax_notification.dismissable code {
+  overflow-wrap: anywhere;
+}
+
+#popup_background {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: var(--color-scrim);
+  opacity: 1;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+#addColumns input[type=radio] {
+  margin: 3px 0 0;
+  margin-left: 1em;
+}
+
+/**
+ * Indexes
+ */
+#index_frm {
+  .index_info {
+    input[type=text],
+    select {
+      width: 100%;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    > div + div,
+    #advancedOptions > div + div {
+      margin-top: 12px;
+    }
+
+    .label {
+      float: left;
+      min-width: 12em;
+      margin-bottom: 4px;
+    }
+  }
+
+  .add_more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 12px;
+  }
+
+  .slider {
+    flex: 1 1 140px;
+    max-width: 200px;
+    margin: 0 8px;
+  }
+
+  input {
+    margin: 0;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+}
+
+table#index_columns {
+  width: 100%;
+
+  select {
+    width: 85%;
+    float: left;
+  }
+}
+
+#move_columns_dialog {
+  div {
+    padding: 1em;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    background: var(--color-hover);
+    border: 1px solid var(--color-line);
+    color: var(--color-fg);
+    font-weight: bold;
+    margin: 0.4em;
+    padding: 0.2em;
+    border-radius: 2px;
+  }
+}
+
+/* config forms */
+.config-form {
+  fieldset {
+    margin-top: 0;
+    padding: 0;
+    clear: both;
+    border-radius: 0;
+
+    p {
+      margin: 0;
+      padding: 0.5em;
+      background: var(--color-popover);
+      border-top: 0;
+    }
+
+    /* form error list */
+    .errors {
+      margin: 0 -2px 1em;
+      padding: 0.5em 1.5em;
+      background: var(--bs-danger-bg-subtle);
+      border-color: var(--bs-danger-border-subtle);
+      border-style: solid;
+      border-width: 1px 0;
+      list-style: none;
+      font-family: var(--font-sans);
+      font-size: small;
+    }
+
+    /* field error list */
+    .inline_errors {
+      margin: 0.3em 0.3em 0.3em;
+      margin-left: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--bs-danger-text-emphasis);
+      font-size: small;
+    }
+
+    .disabled-notice {
+      margin-left: 1em;
+      font-size: 80%;
+      text-transform: uppercase;
+      color: var(--bs-danger-text-emphasis);
+      cursor: help;
+    }
+  }
+
+  legend {
+    display: none;
+  }
+
+  .field-error {
+    border-color: var(--bs-danger) !important;
+  }
+
+  input {
+    &[type=text],
+    &[type=password],
+    &[type=number] {
+      border: 1px var(--color-line) solid;
+      height: auto;
+
+      &:focus {
+        border: 1px var(--color-blue) solid;
+        background: var(--color-popover);
+      }
+    }
+  }
+
+  select,
+  textarea {
+    border: 1px var(--color-line) solid;
+    height: auto;
+
+    &:focus {
+      border: 1px var(--color-blue) solid;
+      background-color: var(--color-popover);
+    }
+  }
+
+  .field-comment-mark {
+    font-family: serif;
+    color: var(--color-blue-text);
+    cursor: help;
+    padding: 0 0.2em;
+    font-weight: bold;
+    font-style: italic;
+  }
+
+  .field-comment-warning {
+    color: var(--bs-danger-text-emphasis);
+  }
+
+  /* error list */
+  dd {
+    margin-left: 0.5em;
+
+    &::before {
+      content: "\25B8  ";
+    }
+  }
+}
+
+.click-hide-message {
+  cursor: pointer;
+}
+
+/* Shown over any page: its bottom margin collapses into the page's own first
+   one, and sets the gap where the page starts with a card or grid. */
+#prefs_autoload {
+  margin: 12px 16px 16px;
+
+  /* Home's cards sit in flex columns, whose margins do not collapse. */
+  &:has(~ #page_content > #maincontainer) {
+    margin-bottom: 0;
+  }
+}
+
+input#auto_increment_opt {
+  width: min-content;
+}
+
+#placeholder {
+  position: relative;
+  border: 1px solid var(--color-line);
+  float: right;
+  overflow: hidden;
+  width: 450px;
+  height: 300px;
+
+  .button {
+    position: absolute;
+    cursor: pointer;
+  }
+
+  div.button {
+    font-size: smaller;
+    color: var(--color-fg-2);
+    background-color: var(--color-field-2);
+    padding: 2px;
+  }
+}
+
+.wrapper {
+  float: left;
+  margin-bottom: 1.5em;
+}
+
+#openlayersmap {
+  width: 450px;
+  height: 300px;
+}
+
+.placeholderDrag {
+  cursor: move;
+}
+
+#left_arrow {
+  left: 8px;
+  top: 26px;
+}
+
+#right_arrow {
+  left: 26px;
+  top: 26px;
+}
+
+#up_arrow {
+  left: 17px;
+  top: 8px;
+}
+
+#down_arrow {
+  left: 17px;
+  top: 44px;
+}
+
+#zoom_in {
+  left: 17px;
+  top: 67px;
+}
+
+#zoom_world {
+  left: 17px;
+  top: 85px;
+}
+
+#zoom_out {
+  left: 17px;
+  top: 103px;
+}
+
+.colborder {
+  cursor: col-resize;
+  height: 100%;
+  margin-left: -6px;
+  position: absolute;
+  width: 5px;
+}
+
+.colborder_active {
+  border-right: 2px solid #a44;
+}
+
+.pma_table {
+  th.draggable span {
+    display: block;
+    overflow: hidden;
+  }
+}
+
+.pma_table {
+  td {
+    position: static;
+  }
+
+  tbody td span {
+    display: block;
+    overflow: hidden;
+
+    code span {
+      display: inline;
+    }
+  }
+
+  th.draggable {
+    span {
+      margin-right: 10px;
+    }
+  }
+}
+
+.cRsz {
+  position: absolute;
+}
+
+.cCpy {
+  background: #333;
+  color: #fff;
+  font-weight: bold;
+  margin: 0.1em;
+  padding: 0.3em;
+  position: absolute;
+  text-shadow: none;
+  box-shadow: none;
+  border-radius: 0.3em;
+}
+
+.cPointer {
+  height: 20px;
+  width: 10px;
+  margin-top: -10px;
+  margin-left: -5px;
+  background: var(--color-blue-text);
+  mask: url("../img/tabler/caret-down.svg") center / 10px no-repeat;
+  position: absolute;
+}
+
+/* components.css draws the tooltip box (`.ui-tooltip`). */
+.tooltip {
+  z-index: 9999;
+
+  * {
+    background: none !important;
+    color: inherit !important;
+  }
+}
+
+/* The column visibility key sits in the first header cell's right end,
+   centred on the header's text line. makegrid.js writes `left`/`top` on the
+   key for the old layout; it stays unpositioned so they do nothing, and its
+   glyph is centred in `.cDrop`, which is exactly the key's width. */
+.cDrop {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.coldrop {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.14s var(--ease-out);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 12px;
+    height: 12px;
+    margin: auto;
+    background: var(--color-fg-3);
+    mask: url("../img/tabler/caret-down.svg") center / contain no-repeat;
+  }
+
+  &:hover,
+  &.coldrop-hover {
+    background-color: var(--color-hover);
+
+    &::before {
+      background: var(--color-fg);
+    }
+  }
+}
+
+/* A sorted heading: name, direction arrow and sort position on one line. */
+.table_results .sortlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+
+  .soimg {
+    margin: 0;
+  }
+
+  small {
+    color: var(--color-fg-3);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.cList {
+  position: absolute;
+  right: 0;
+  margin-left: 75%;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-popover);
+  box-shadow: var(--shadow-pop);
+  overflow-wrap: break-word;
+  transform-origin: top right;
+
+  .lDiv div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-ui);
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-hover);
+      cursor: pointer;
+    }
+
+    input {
+      cursor: pointer;
+    }
+  }
+}
+
+.showAllColBtn {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin-bottom: 4px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  color: var(--color-blue-text);
+  cursor: pointer;
+  font-size: var(--text-ui);
+  font-weight: 500;
+
+  &:hover {
+    background: var(--color-hover);
+  }
+}
+
+.turnOffSelect {
+  user-select: none;
+}
+
+.navigation {
+  margin: 0.8em 0;
+  border-radius: 5px;
+  background: var(--color-hover);
+
+  td {
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  input {
+    &[type=submit] {
+      background: none;
+      border: 0;
+      filter: none;
+      margin: 0;
+      padding: 0.8em 0.5em;
+      border-radius: 0;
+
+      &:hover {
+        color: var(--color-canvas);
+        cursor: pointer;
+        text-shadow: none;
+        background: var(--color-fg);
+      }
+    }
+  }
+
+  .btn-link {
+    color: var(--color-fg);
+
+    &:hover {
+      color: var(--color-canvas);
+      background: var(--color-fg);
+      text-decoration: none;
+    }
+  }
+
+  select {
+    margin: 0 0.8em;
+  }
+}
+
+.navigation_separator {
+  color: var(--color-fg-2);
+  display: inline-block;
+  font-size: 1.5em;
+  text-align: center;
+  height: 1.4em;
+  width: 1.2em;
+  text-shadow: none;
+}
+
+.cEdit {
+  margin: 0;
+  padding: 0;
+  position: absolute;
+
+  input[type=text] {
+    background: var(--color-popover);
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .edit_area {
+    background: var(--color-popover);
+    border: 1px solid var(--color-line);
+    min-width: 10em;
+    padding: 0.3em 0.5em;
+
+    select,
+    textarea {
+      width: 97%;
+    }
+  }
+
+  .cell_edit_hint {
+    color: var(--color-fg);
+    font-size: 0.8em;
+    margin: 0.3em 0.2em;
+  }
+
+  .edit_box {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: 0;
+    margin: 0;
+    resize: both;
+  }
+
+  .edit_box_posting {
+    background-color: var(--color-popover);
+    padding-inline-end: 1.5em;
+  }
+
+  .edit_area_loading {
+    height: 10em;
+  }
+
+  .goto_link {
+    background: var(--color-field-2);
+    color: var(--color-fg);
+    padding: 0.2em 0.3em;
+  }
+}
+
+.saving_edited_data {
+  padding-inline-start: 20px;
+}
+
+.relationalTable {
+  td {
+    vertical-align: top;
+  }
+
+  select {
+    width: 125px;
+    margin-right: 5px;
+  }
+}
+
+/* css for timepicker */
+.ui-timepicker-div {
+  .ui-widget-header {
+    margin-bottom: 8px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    margin: 8px 4px;
+
+    dt {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-fg-2);
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  .ui-slider {
+    margin: 0 8px;
+  }
+
+  .ui_tpicker_time_input,
+  .ui_tpicker_timezone select {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Room for microseconds */
+  .ui_tpicker_time_input {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  td {
+    font-size: 90%;
+  }
+}
+
+.ui-tpicker-grid-label {
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+body .ui-widget {
+  font-size: 1em;
+}
+
+.ui-dialog .pma-fieldset legend a {
+  color: var(--color-blue-text);
+}
+
+.ui-draggable {
+  z-index: 801;
+}
+
+/* over-riding jqplot-yaxis class */
+.jqplot-yaxis {
+  left: 0 !important;
+  min-width: 25px;
+  width: auto;
+}
+
+.jqplot-axis {
+  overflow: hidden;
+}
+
+div#page_content div {
+  &#tableslistcontainer {
+    margin-top: 1em;
+
+    table.data {
+      border-top: 0.1px solid var(--color-line);
+    }
+  }
+
+  &.result_query {
+    margin-top: 1em;
+  }
+}
+
+table.show_create {
+  margin-top: 1em;
+
+  td {
+    border-right: 1px solid var(--color-line);
+  }
+}
+
+#alias_modal {
+  table {
+    width: 100%;
+  }
+
+  label {
+    font-weight: bold;
+  }
+}
+
+.ui-dialog {
+  position: fixed;
+}
+
+.small_font {
+  font-size: smaller;
+}
+
+/* Console styles: open or closed, in line with the page's 16px margins */
+#pma_console_container {
+  position: fixed;
+  inset: auto 16px 0;
+  margin-inline-start: -1px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+#pma_console {
+  --console-toolbar-height: 36px;
+  --console-sql-direction: ltr;
+
+  position: relative;
+  margin-left: 264px;
+
+  .templates {
+    display: none;
+  }
+
+  > .toolbar,
+  > .content,
+  .mid_layer,
+  .card {
+    pointer-events: auto;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--console-toolbar-height);
+    padding-inline: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+    background: var(--color-panel);
+    color: var(--color-fg-2);
+    font: 500 var(--text-ui) / 1.3 var(--font-sans);
+    white-space: nowrap;
+
+    > * {
+      flex: none;
+    }
+
+    .text {
+      padding-inline: 4px;
+      font-size: var(--text-caption);
+    }
+  }
+
+  > .toolbar {
+    border: 1px solid var(--color-line-2);
+    border-block-end: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    cursor: ns-resize;
+
+    &.collapsed {
+      display: inline-flex;
+      max-width: 100%;
+      vertical-align: bottom;
+      cursor: default;
+      box-shadow: var(--shadow-pop);
+
+      > .button {
+        display: none;
+      }
+    }
+  }
+
+  .switch_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding-inline: 8px;
+    margin-inline-end: auto;
+    border-radius: var(--radius-sm);
+    color: var(--color-fg);
+
+    > .icon {
+      margin: 0;
+    }
+  }
+
+  .console_switch::after,
+  .card > .toolbar > .switch_button::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: var(--color-fg-2);
+  }
+
+  .console_switch::after {
+    mask: url("../img/tabler/caret-down.svg") center / contain no-repeat;
+  }
+
+  .toolbar.collapsed .console_switch::after {
+    transform: rotate(180deg);
+  }
+
+  .card > .toolbar > .switch_button::before {
+    mask: url("../img/tabler/caret-left.svg") center / contain no-repeat;
+  }
+
+  &:dir(rtl) .card > .toolbar > .switch_button::before {
+    transform: scaleX(-1);
+  }
+
+  .toolbar .button,
+  .message span.action {
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    color: var(--color-fg-2);
+    font: 500 var(--text-caption) / 1.3 var(--font-sans);
+  }
+
+  /* Bootstrap also uses .collapse for its disclosure widget. This is a control. */
+  .message span.action {
+    display: inline-block;
+  }
+
+  .message span.action,
+  .toolbar .button,
+  .switch_button {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-hover);
+      color: var(--color-fg);
+    }
+  }
+
+  .toolbar .button.active {
+    background: var(--color-blue-soft);
+    color: var(--color-blue-text);
+  }
+
+  .content {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-color: var(--color-line-2) transparent;
+    padding: 10px 12px;
+    background: var(--color-card);
+    color: var(--color-fg);
+    font: var(--text-ui) / 1.6 var(--font-mono);
+  }
+
+  > .content {
+    max-height: calc(100dvh - var(--console-toolbar-height));
+    margin-bottom: -65px;
+    border-top: 1px solid var(--color-line);
+    border-inline: 1px solid var(--color-line-2);
+
+    &.console_dark_theme {
+      background: var(--color-bg);
+
+      .message:not(.welcome) {
+        background: var(--color-card);
+      }
+    }
+  }
+
+  .message,
+  .query_input {
+    position: relative;
+    padding-block: 6px;
+    padding-inline: 29px 10px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    cursor: text;
+
+    /* Keep the prompt and its gutter on the SQL text's left. */
+    &:dir(rtl) {
+      padding-inline: 10px 29px;
+    }
+
+    &::before {
+      content: ">";
+      position: absolute;
+      inset-block-start: 6px;
+      inset-inline-start: 10px;
+      color: var(--color-blue-text);
+      font: inherit;
+      direction: var(--console-sql-direction);
+    }
+  }
+
+  .message {
+    margin-block-end: 4px;
+    background: var(--color-card-inset);
+
+    &:not(.welcome):hover {
+      border-color: var(--color-line-2);
+    }
+
+    &.welcome {
+      padding: 2px 0 6px;
+      border: 0;
+      background: transparent;
+      color: var(--color-fg-2);
+      font: var(--text-caption) / 1.5 var(--font-sans);
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &.failed,
+    &.failed:hover {
+      border-color: var(--color-red-tint);
+
+      &::before {
+        content: "!";
+        color: var(--color-red);
+      }
+    }
+
+    &.pending::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      inset-block-start: 8px;
+      inset-inline-start: 6px;
+      background: var(--loading-glyph) center / contain no-repeat;
+    }
+
+    > .query {
+      display: block;
+      direction: var(--console-sql-direction);
+      text-align: start;
+    }
+
+    &.collapsed > .query {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    &.expanded > .query {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .text.targetdb,
+    &.collapsed .action.collapse,
+    &.expanded .action.expand {
+      display: none;
+    }
+
+    .action {
+      &.requery,
+      &.profiling,
+      &.explain,
+      &.bookmark {
+        display: none;
+      }
+    }
+
+    &.select .action {
+      &.profiling,
+      &.explain {
+        display: inline-block;
+      }
+    }
+
+    &.history .text.targetdb,
+    &.successed .text.targetdb {
+      display: inline-block;
+    }
+
+    &.history .action {
+      &.requery,
+      &.bookmark {
+        display: inline-block;
+      }
+    }
+
+    &.bookmark .action {
+      &.requery,
+      &.bookmark {
+        display: inline-block;
+      }
+    }
+
+    &.successed .action {
+      &.requery,
+      &.bookmark {
+        display: inline-block;
+      }
+    }
+
+    .action_content {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+      overflow-wrap: anywhere;
+    }
+
+    &.expanded > .action_content {
+      margin-block-end: 4px;
+    }
+
+    &.bookmark .text.targetdb,
+    .text.query_time {
+      display: inline-block;
+    }
+
+    &.failed .text.query_time,
+    .text.failed {
+      display: none;
+    }
+
+    &.failed .text.failed {
+      display: inline-block;
+      color: var(--color-red);
+    }
+
+    .text {
+      padding-inline: 4px;
+      color: var(--color-fg-2);
+      font: var(--text-caption) / 1.5 var(--font-sans);
+    }
+
+    &.collapsed {
+      > .action_content {
+        display: none;
+        position: absolute;
+        inset-block-end: 100%;
+        inset-inline-start: 0;
+        width: max-content;
+        max-width: 100%;
+        padding: 4px;
+        border: 1px solid var(--color-line-2);
+        border-radius: var(--radius-md);
+        background: var(--color-popover);
+        box-shadow: var(--shadow-pop);
+        z-index: 1;
+      }
+
+      &:hover > .action_content {
+        display: flex;
+      }
+    }
+
+    .bookmark_label {
+      display: inline-block;
+      padding-inline: 5px;
+      margin-block-end: 4px;
+      border-radius: var(--radius-xs);
+      background: var(--color-blue-soft);
+      color: var(--color-blue-text);
+
+      &.shared {
+        background: var(--color-purple-soft);
+        color: var(--color-purple);
+      }
+    }
+  }
+
+  .query_input {
+    margin-block-start: 8px;
+    background: var(--color-field-2);
+
+    &:focus-within {
+      border-color: var(--color-blue-lower);
+    }
+
+    .CodeMirror,
+    :is(.console_query_input, .bookmark_add_input) > textarea {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+    }
+
+    :is(.console_query_input, .bookmark_add_input) > textarea {
+      direction: var(--console-sql-direction);
+      display: block;
+      width: 100%;
+      min-height: 4em;
+      padding: 0;
+      resize: vertical;
+
+      &:focus {
+        outline: 0;
+      }
+    }
+  }
+
+  .mid_layer {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    background: var(--color-bg);
+    display: none;
+    cursor: pointer;
+    z-index: 200;
+  }
+
+  .card {
+    position: absolute;
+    width: 94%;
+    height: 100%;
+    min-height: 48px;
+    inset-inline-start: 6%;
+    top: 0;
+    border: 1px solid var(--color-line-2);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    overflow: hidden;
+    background: var(--color-popover);
+    box-shadow: var(--shadow-pop);
+    visibility: hidden;
+    z-index: 300;
+
+    &.show {
+      visibility: visible;
+    }
+
+    > .toolbar {
+      flex: none;
+      border-block-end: 1px solid var(--color-line);
+      cursor: ns-resize;
+    }
+
+    > .content {
+      flex: auto;
+      min-height: 0;
+      background: var(--color-popover);
+    }
+  }
+
+  .button.hide,
+  .message span.text.hide {
+    display: none;
+  }
+}
+
+#pma_console_options > .content {
+  font-family: var(--font-sans);
+
+  > br {
+    display: none;
+  }
+
+  > label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-hover);
+    }
+  }
+}
+
+#pma_bookmarks .content.add_bookmark {
+  .options {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-block-end: 10px;
+    border-block-end: 1px solid var(--color-line);
+    font-family: var(--font-sans);
+  }
+
+  input[type=text] {
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 8px;
+  }
+
+  input[type=checkbox] {
+    margin-inline-end: 6px;
+  }
+}
+
+#debug_console {
+  > .toolbar {
+    /* Put each sort label ahead of its controls in the scrollable toolbar. */
+    > .text:has(+ .switch_button) { order: 1; }
+    > .order { order: 2; }
+    > .text:has(+ .group_queries) { order: 3; }
+    > .order_by { order: 4; }
+    > :is(.group_queries, .ungroup_queries) { order: 5; }
+  }
+
+  &.grouped .ungroup_queries {
+    display: inline-block;
+  }
+
+  &.ungrouped {
+    .group_queries {
+      display: inline-block;
+    }
+
+    .ungroup_queries,
+    .sort_count {
+      display: none;
+    }
+  }
+
+  &.grouped .group_queries {
+    display: none;
+  }
+
+  .count {
+    margin-right: 8px;
+  }
+
+  .show_trace .trace,
+  .show_args .args {
+    display: block;
+  }
+
+  .hide_trace .trace,
+  .hide_args .args,
+  .show_trace .action.dbg_show_trace,
+  .hide_trace .action.dbg_hide_trace {
+    display: none;
+  }
+
+  .traceStep {
+    &.hide_args .action.dbg_hide_args,
+    &.show_args .action.dbg_show_args {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+  }
+
+  .trace.welcome::after,
+  .debug > .welcome::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  .debug_summary {
+    float: left;
+  }
+
+  .trace.welcome .time,
+  .traceStep .file,
+  .script_name {
+    float: right;
+  }
+
+  .traceStep .args pre {
+    margin: 0;
+  }
+}
+
+/* Code mirror console style */
+.cm-s-pma {
+  .CodeMirror-code {
+    font-family: var(--font-mono);
+
+    pre {
+      font-family: var(--font-mono);
+    }
+  }
+
+  .CodeMirror-measure > pre,
+  .CodeMirror-code > pre,
+  .CodeMirror-lines {
+    padding: 0;
+  }
+
+  &.CodeMirror {
+    resize: none;
+    height: auto;
+    width: 100%;
+    min-height: initial;
+    max-height: initial;
+  }
+
+  .CodeMirror-scroll {
+    cursor: text;
+  }
+}
+
+/* PMA drop-improt style */
+
+.pma_drop_handler {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  height: 100%;
+  z-index: 999;
+  color: white;
+  font-size: 30pt;
+  text-align: center;
+  padding-top: 20%;
+}
+
+.pma_sql_import_status {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  right: 25px;
+  width: 400px;
+  border: 1px solid var(--color-line);
+  background: var(--color-field-2);
+  border-radius: 4px;
+  box-shadow: none;
+
+  h2 {
+    background-color: var(--color-hover);
+    padding: 0.1em 0.3em;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: var(--color-fg);
+    font-size: 1.6em;
+    font-weight: normal;
+    text-shadow: none;
+    box-shadow: none;
+  }
+}
+
+.pma_drop_result h2 {
+  background-color: var(--color-hover);
+  padding: 0.1em 0.3em;
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--color-fg);
+  font-size: 1.6em;
+  font-weight: normal;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.pma_sql_import_status {
+  div {
+    height: 270px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    list-style-type: none;
+
+    li {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--color-line);
+      color: rgb(148, 14, 14);
+      background: var(--color-popover);
+
+      .filesize {
+        float: right;
+      }
+    }
+  }
+
+  h2 {
+    .minimize {
+      float: right;
+      margin-right: 5px;
+      padding: 0 10px;
+    }
+
+    .close {
+      float: right;
+      margin-right: 5px;
+      padding: 0 10px;
+      display: none;
+    }
+
+    .minimize:hover,
+    .close:hover {
+      background: rgba(155, 149, 149, 0.78);
+      cursor: pointer;
+    }
+  }
+}
+
+.pma_drop_result h2 .close:hover {
+  background: rgba(155, 149, 149, 0.78);
+  cursor: pointer;
+}
+
+.pma_drop_file_status {
+  color: var(--color-blue-text);
+
+  span.underline:hover {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+}
+
+.pma_drop_result {
+  position: fixed;
+  top: 10%;
+  left: 20%;
+  width: 60%;
+  background: var(--color-popover);
+  min-height: 300px;
+  z-index: 800;
+  box-shadow: none;
+  border-radius: 10px;
+  cursor: move;
+
+  h2 .close {
+    float: right;
+    margin-right: 5px;
+    padding: 0 10px;
+  }
+}
+
+.dependencies_box {
+  background-color: var(--color-popover);
+  border: 3px ridge var(--color-fg);
+}
+
+#composite_index_list {
+  list-style-type: none;
+  list-style-position: inside;
+}
+
+span.drag_icon {
+  display: inline-block;
+  background-color: var(--color-fg-2);
+  mask: url("../img/tabler/caret-up-down.svg") center / contain no-repeat;
+  width: 1em;
+  height: 3em;
+  cursor: move;
+}
+
+.topmargin {
+  margin-top: 1em;
+}
+
+meter {
+  &[value="1"]::-webkit-meter-optimum-value {
+    background: linear-gradient(white 3%, #e32929 5%, transparent 10%, #e32929);
+  }
+
+  &[value="2"]::-webkit-meter-optimum-value {
+    background: linear-gradient(white 3%, #f60 5%, transparent 10%, #f60);
+  }
+
+  &[value="3"]::-webkit-meter-optimum-value {
+    background: linear-gradient(white 3%, #ffd700 5%, transparent 10%, #ffd700);
+  }
+}
+
+/* styles for sortable tables created with tablesorter jquery plugin */
+.tablesorter-header-inner {
+  display: inline-block;
+}
+
+.tablesorter-header:not(.sorter-false) {
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-fg);
+  }
+
+  /* Unsorted columns keep the arrow's room, so sorting moves nothing. */
+  .sorticon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-block: -4px;
+    vertical-align: calc(4px - 0.2em);
+  }
+
+  /* The arrow hangs in the padding: the label stays flush with its numbers. */
+  &.text-end .sorticon {
+    margin-inline-end: -16px;
+  }
+
+  &:is(.tablesorter-headerAsc, .tablesorter-headerDesc) .sorticon {
+    background-color: var(--color-fg-2);
+    mask: url("../img/tabler/caret-up.svg") center / 16px no-repeat;
+  }
+
+  &.tablesorter-headerDesc .sorticon {
+    mask-image: url("../img/tabler/caret-down.svg");
+  }
+}
+
+/* end of styles of sortable tables */
+
+/* styles for jQuery-ui to support rtl languages */
+body .ui-dialog {
+  .ui-dialog-titlebar-close {
+    right: 11px;
+    left: initial;
+  }
+
+  .ui-dialog-title {
+    float: left;
+  }
+
+  .ui-dialog-buttonpane .ui-dialog-buttonset {
+    float: right;
+  }
+}
+/* end of styles for jQuery-ui to support rtl languages */
+
+/* templates/database/multi_table_query */
+
+.multi_table_query_form {
+  .query-form__tr--hide {
+    display: none;
+  }
+
+  .query-form__select--inline {
+    display: inline;
+  }
+
+  .query-form__tr--bg-none {
+    background: none;
+  }
+
+  .query-form__input--wide {
+    width: 91%;
+  }
+
+  .query-form__multi-sql-query {
+    float: left;
+  }
+}
+
+/* templates/database/designer
+   side menu */
+#name-panel {
+  overflow: hidden;
+}
+
+/* Enable scrollable blocks of code */
+.pre-scrollable {
+  max-height: 340px;
+  overflow-y: scroll;
+}
+
+@media only screen and (max-width: 768px) {
+  .responsivetable {
+    overflow-x: auto;
+  }
+
+  body#loginform div.container {
+    width: 100%;
+  }
+
+  .largescreenonly {
+    display: none;
+  }
+
+  .width96 {
+    width: 96% !important;
+  }
+
+  .tdblock tr td {
+    display: block;
+  }
+
+  #table_columns .tablesorter {
+    min-width: 100%;
+  }
+
+  .ui-dialog {
+    margin: 1%;
+    width: 95% !important;
+  }
+}
+
+/* The monitor's tooltip body sits inside the themed jqPlot tooltip. */
+#tooltip_editor {
+  color: var(--color-on-tooltip-2);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+#tooltip_font {
+  font-weight: 600;
+}
+
+#selection_box {
+  z-index: 1000;
+  height: 205px;
+  position: absolute;
+  background-color: #87ceeb;
+  opacity: 0.4;
+  filter: alpha(opacity=40);
+  pointer-events: none;
+}
+
+#filterQueryText {
+  vertical-align: baseline;
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  div.tools {
+    text-align: left;
+  }
+
+  .pma-fieldset.tblFooters,
+  .tblFooters {
+    text-align: left;
+  }
+}
+
+.resize-vertical {
+  resize: vertical;
+}
+
+.table-responsive-md .data {
+  z-index: 9;
+}
+
+.table-responsive-md {
+  max-width: fit-content;
+}

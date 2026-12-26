@@ -1,0 +1,191 @@
+/* The standalone light theme applies this at :root; the legacy build
+ * applies it only after its toolbar script selects light. */
+:root {
+  @variant ranu-light {
+    color-scheme: light;
+
+    --color-bg: #e9e9ec;
+    --color-canvas: #f6f6f7;
+    --color-panel: #fff;
+    --color-card: #fff;
+    --color-card-inset: #fafafb;
+    --color-popover: #fff;
+    --color-tab: #fff;
+    --color-thumb: #fff;
+    --color-tooltip: #46464d;
+    --color-scrim: #1a1a1f40;
+
+    --color-field: #f2f2f4;
+    --color-field-2: #f4f4f6;
+    --color-field-hover: #e5e5e8;
+    --color-hover: #0000000a;
+    --color-hover-2: #00000012;
+    --color-editor-line: #0000000a;
+
+    --color-fg: #3d3d45;
+    --color-fg-2: #686871;
+    /* Any lighter drops below 4.5:1 on cards and fields. */
+    --color-fg-3: #6e6e77;
+    --color-fg-4: #b3b3b9;
+    --color-gutter: #b4b4b9;
+
+    --color-line: #00000014;
+    --color-line-2: #00000021;
+
+    --color-blue: #0088f5;
+    --color-blue-lower: #0077d6;
+    --color-blue-text: #0a6fcc;
+    --color-blue-soft: #0088f51f;
+    --color-blue-tint: #0a6fcc14;
+    --color-focus: #0088f566;
+
+    --color-green: #14955a;
+    --color-green-soft: #14955a1f;
+    --color-red: #d42a3b;
+    --color-red-soft: #d42a3b1a;
+    --color-red-tint: #d42a3b12;
+    --color-yellow: #a87b00;
+    --color-yellow-soft: #a87b001f;
+    --color-orange: #c96a0a;
+    --color-purple: #7247d9;
+    --color-purple-soft: #7247d91f;
+    --color-pink: #c92e80;
+    --color-brand-mysql: #00618a;
+    --color-approval-line: #d9930059;
+    --color-syntax-string: #b4531a;
+
+    --color-shadow-sm: #0000000f;
+    --color-shadow-md: #0000000a;
+    --color-shadow-lg: #00000012;
+
+    --color-track: #e9e9ec;
+    --color-track-popover: var(--color-field);
+    --color-track-panel: var(--color-field);
+    --color-switch: #b4b4b9;
+    --color-switch-thumb: #fff;
+    --color-switch-thumb-hover: #fff;
+    --color-field-canvas: #e9e9ec;
+    --color-field-canvas-hover: #e5e5e8;
+    --color-placeholder: #65656e;
+    --color-on-tooltip: #fff;
+    --color-on-tooltip-2: #ffffffb3;
+
+    --bs-primary: #0088f5;
+    --bs-secondary: #686871;
+    --bs-success: #14955a;
+    --bs-info: #0a6fcc;
+    --bs-warning: #a87b00;
+    --bs-danger: #d42a3b;
+    --bs-light: #f2f2f4;
+    --bs-dark: #3d3d45;
+    --bs-primary-rgb: 0, 136, 245;
+    --bs-secondary-rgb: 104, 104, 113;
+    --bs-success-rgb: 20, 149, 90;
+    --bs-info-rgb: 10, 111, 204;
+    --bs-warning-rgb: 168, 123, 0;
+    --bs-danger-rgb: 212, 42, 59;
+    --bs-light-rgb: 242, 242, 244;
+    --bs-dark-rgb: 61, 61, 69;
+    --bs-primary-text-emphasis: #085eae;
+    --bs-secondary-text-emphasis: #3d3d45;
+    --bs-success-text-emphasis: #0c5936;
+    --bs-info-text-emphasis: #085eae;
+    --bs-warning-text-emphasis: #654a00;
+    --bs-danger-text-emphasis: #7f1923;
+    --bs-light-text-emphasis: #495057;
+    --bs-dark-text-emphasis: #495057;
+    --bs-primary-bg-subtle: #e0f1fe;
+    --bs-secondary-bg-subtle: #f0f0f2;
+    --bs-success-bg-subtle: #e3f2eb;
+    --bs-info-bg-subtle: #e2eef9;
+    --bs-warning-bg-subtle: #f5efe0;
+    --bs-danger-bg-subtle: #fbeaeb;
+    --bs-light-bg-subtle: #fcfcfd;
+    --bs-dark-bg-subtle: #ced4da;
+    --bs-primary-border-subtle: #99cffb;
+    --bs-secondary-border-subtle: #c3c3c6;
+    --bs-success-border-subtle: #a1d5bd;
+    --bs-info-border-subtle: #9dc5eb;
+    --bs-warning-border-subtle: #dcca99;
+    --bs-danger-border-subtle: #eeaab1;
+    --bs-light-border-subtle: #e9ecef;
+    --bs-dark-border-subtle: #adb5bd;
+    --bs-body-color: #3d3d45;
+    --bs-body-color-rgb: 61, 61, 69;
+    --bs-body-bg: #f6f6f7;
+    --bs-body-bg-rgb: 246, 246, 247;
+    --bs-emphasis-color: #3d3d45;
+    --bs-emphasis-color-rgb: 61, 61, 69;
+    --bs-secondary-color: #686871;
+    --bs-secondary-color-rgb: 104, 104, 113;
+    --bs-secondary-bg: #f2f2f4;
+    --bs-secondary-bg-rgb: 242, 242, 244;
+    --bs-tertiary-color: #6e6e77;
+    --bs-tertiary-color-rgb: 110, 110, 119;
+    --bs-tertiary-bg: #fafafb;
+    --bs-tertiary-bg-rgb: 250, 250, 251;
+    --bs-heading-color: #3d3d45;
+    --bs-link-color: #0a6fcc;
+    --bs-link-color-rgb: 10, 111, 204;
+    --bs-link-hover-color: #0a6fcc;
+    --bs-link-hover-color-rgb: 10, 111, 204;
+    --bs-code-color: #c92e80;
+    --bs-highlight-color: #3d3d45;
+    --bs-highlight-bg: #fff3cd;
+    --bs-border-color: rgba(0, 0, 0, 0.08);
+    --bs-border-color-translucent: rgba(0, 0, 0, 0.13);
+    --bs-focus-ring-color: rgba(0, 136, 245, 0.25);
+    --bs-form-valid-color: #14955a;
+    --bs-form-valid-border-color: #14955a;
+    --bs-form-invalid-color: #d42a3b;
+    --bs-form-invalid-border-color: #d42a3b;
+
+    --cx-logo: url("../img/logo-light.svg");
+    --cx-no-rows: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23b3b3b9' d='M4 11h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2a3 3 0 0 1-2.995-2.824l-.005-.176v-6a1 1 0 0 1 1-1zM21 12v6a3 3 0 0 1-2.824 2.995l-.176.005h-6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1zM18 3a3 3 0 0 1 2.995 2.824l.005.176v2a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h6zM9 4v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2a3 3 0 0 1 2.824-2.995l.176-.005h2a1 1 0 0 1 1 1z'/></svg>");
+    --loading-glyph: url("../img/loading-braille-light.svg");
+
+    @media (prefers-reduced-motion: no-preference) {
+      --loading-glyph: url("../img/loading-braille-light.svg#spin");
+    }
+
+    .btn-close {
+      --bs-btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23686871' d='M6.707 5.293 12 10.585l5.293-5.292a1 1 0 0 1 1.414 1.414L13.415 12l5.292 5.293a1 1 0 0 1-1.414 1.414L12 13.415l-5.293 5.292a1 1 0 0 1-1.414-1.414L10.585 12 5.293 6.707a1 1 0 0 1 1.414-1.414'/></svg>");
+
+      &:hover {
+        --bs-btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%233d3d45' d='M6.707 5.293 12 10.585l5.293-5.292a1 1 0 0 1 1.414 1.414L13.415 12l5.292 5.293a1 1 0 0 1-1.414 1.414L12 13.415l-5.293 5.292a1 1 0 0 1-1.414-1.414L10.585 12 5.293 6.707a1 1 0 0 1 1.414-1.414'/></svg>");
+      }
+    }
+
+    .navbar-toggler-icon {
+      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* The dark theme raises these by lightening them, which white cards hide. */
+    .form-control::file-selector-button,
+    .form-control:hover:not(:disabled)::file-selector-button {
+      background-color: var(--color-field-hover);
+    }
+
+    /* Links keep 4.5:1 on every wash. */
+    .alert {
+      --alert-ground: var(--color-card);
+      --bs-link-color-rgb: 8, 94, 174;
+      --bs-link-hover-color-rgb: 8, 94, 174;
+    }
+
+    .btn-danger {
+      --cx-btn-fg: #fff;
+      --cx-btn-hover-wash: color-mix(in srgb, #000 5%, transparent);
+    }
+
+    #canvas_outer {
+      background-color: var(--color-panel);
+    }
+
+    /* Image files carry the dark tones; darken them for white grounds. The
+       designer links its field icons from pmahomme and icons.css swaps them. */
+    img:is([src*="/themes/"][src*="/img/"], [src*="/img/designer/"]):not(#imLogo, #imgpmalogo, [src$="ajax_clock_small.gif"], [src$="/s_fulltext.png"], [src$="/s_partialtext.png"]) {
+      filter: brightness(0.6);
+    }
+  }
+}

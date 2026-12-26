@@ -1,0 +1,591 @@
+/* Designer: a dotted board with the tables as raised cards, a floating
+   tool rail and popover panels, as Ranu's canvas view. */
+.input_tab {
+  background: transparent;
+  color: var(--color-fg);
+}
+
+.content_fullscreen {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-panel);
+}
+
+/* The page: one card between the tabs and the console, the page name as its
+   header and the board under it. The board scrolls, the page does not.
+   `--board-top` is where the board starts: 95px of toolbar and tabs, the 16px
+   margin and the 35px header, which the query builder does without.
+
+   The script puts a left margin inline. Keyed to the board rather than
+   `#designer_body`: phpMyAdmin keeps that body id after an AJAX navigation
+   away from the designer, which left the next page without its margins. */
+#page_content:has(> #canvas_outer) {
+  --board-top: 111px;
+  --board-bottom: 56px;
+  --board-inset: 16px;
+  --board-radius: var(--radius-xl);
+
+  margin: 0 !important;
+  padding-block: var(--board-inset) 0;
+
+  &:has(> #name-panel) {
+    --board-top: 146px;
+  }
+
+  /* Edge to edge */
+  &.content_fullscreen {
+    --board-top: 0px;
+    --board-bottom: 0px;
+    --board-inset: 0px;
+    --board-radius: 0px;
+
+    &:has(> #name-panel) {
+      --board-top: 35px;
+    }
+  }
+}
+
+/* The dots are the scrolling box's own, so they fill it and move with the
+   tables whatever size the script gives the canvas. */
+#canvas_outer {
+  position: relative;
+  display: block;
+  height: calc(100dvh - var(--board-top) - var(--board-bottom));
+  min-height: 240px;
+  margin: 0 var(--board-inset) var(--board-inset);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+  border-radius: var(--board-radius);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(var(--color-line-2) 1px, transparent 1px);
+  background-position: left top;
+  background-size: 20px 20px;
+  background-attachment: local;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+#name-panel ~ #canvas_outer {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+#osn_tab {
+  position: absolute;
+  color: var(--color-fg);
+}
+
+/* The script makes the canvas's box as large as the screen, which would
+   scroll the board by the height of the header. */
+.content_fullscreen #osn_tab {
+  width: auto !important;
+  height: auto !important;
+}
+
+#canvas {
+  background: transparent;
+  color: var(--color-fg);
+}
+
+canvas.designer {
+  display: inline-block;
+  overflow: hidden;
+  text-align: left;
+}
+
+/* Tables: cards with the table name as a drag handle over compact rows. */
+.table.designer_tab {
+  --bs-table-hover-bg: var(--color-hover);
+
+  border-color: var(--color-line-2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-popover);
+  box-shadow: 0 8px 24px -8px var(--color-shadow-lg);
+  font-size: var(--text-caption);
+  z-index: 1;
+  user-select: none;
+
+  > :not(caption) > * > * {
+    padding: 4px 8px;
+    border-bottom: 0;
+    background: transparent;
+    color: var(--color-fg-2);
+  }
+
+  > thead > tr > * {
+    padding-block: 7px;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-fg);
+    font-size: var(--text-caption);
+  }
+
+  > tbody > tr:first-child > * {
+    padding-top: 6px;
+  }
+
+  > tbody > tr:last-child > * {
+    padding-bottom: 6px;
+  }
+
+  img {
+    vertical-align: -2px;
+  }
+
+  td > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    > img {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+.tab_zag,
+.tab_zag_2 {
+  text-align: left;
+  cursor: move;
+  font-weight: 600;
+}
+
+/* A table picked for the query */
+.table.designer_tab > thead > tr > .tab_zag_2 {
+  background: var(--color-blue-soft);
+  color: var(--color-blue-text);
+}
+
+.table.designer_tab > tbody > tr:is(.tab_field, .tab_field_3) {
+  cursor: default;
+
+  &:hover > * {
+    background: var(--color-hover);
+    color: var(--color-fg);
+  }
+}
+
+/* The display field */
+.table.designer_tab > tbody > tr.tab_field_3 > * {
+  background: var(--color-blue-soft);
+  color: var(--color-fg);
+}
+
+#designer_hint {
+  white-space: nowrap;
+  position: absolute;
+  z-index: 3;
+  display: none;
+  padding: 6px 10px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-md);
+  background: var(--color-tooltip);
+  box-shadow: var(--shadow-pop);
+  color: var(--color-on-tooltip);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+/* The tool rail floats 8px inside the board, and scrolls when the window is
+   too short for it. */
+#page_content > #side_menu {
+  max-height: calc(100dvh - var(--board-top) - var(--board-bottom) - 16px);
+  margin: 8px calc(var(--board-inset) + 8px);
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.scroll_tab {
+  width: 100%;
+
+  /* The script appends the rows straight into the table, without a tbody,
+     so the grid's row rules reach one level too deep: they would pad the
+     cells' images and inputs instead of the cells. */
+  > .table {
+    margin: 4px 0;
+
+    td {
+      padding: 3px 6px;
+      border-bottom: 0;
+    }
+
+    td > * {
+      padding: 0;
+      border-bottom: 0;
+    }
+  }
+}
+
+/* The tables list */
+.designer_Tabs {
+  cursor: default;
+  color: var(--color-fg-2);
+  white-space: nowrap;
+  text-decoration: none;
+  margin-left: 2px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+
+  &:hover {
+    background: var(--color-hover);
+    color: var(--color-fg);
+  }
+}
+
+.owner {
+  font-weight: 400;
+  color: var(--color-fg-3);
+}
+
+.table.designer_tab .select_all {
+  width: 1px;
+  cursor: default;
+}
+
+/* The show/hide columns key and the structure key in a card's header */
+.table.designer_tab :is(.small_tab, .small_tab_pref) {
+  width: 1px;
+  padding-inline: 6px 2px;
+  color: var(--color-fg-3);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-fg);
+  }
+}
+
+/* The show/hide key holds the text "v" or ">", which the script reads back:
+   the text is hidden behind a chevron that turns when the columns fold. */
+.table.designer_tab .small_tab {
+  font-size: 0;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+    background: currentColor;
+    mask: url("../img/tabler/chevron-down.svg") center / contain no-repeat;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate 0.15s var(--ease-out);
+    }
+  }
+}
+
+.table.designer_tab:has(> tbody[style*="none"]) .small_tab::before {
+  rotate: -90deg;
+}
+
+.table.designer_tab .small_tab_pref {
+  padding-inline: 2px;
+
+  img {
+    opacity: 0.6;
+  }
+
+  &:hover img {
+    opacity: 1;
+  }
+}
+
+.butt {
+  vertical-align: baseline;
+}
+
+.L_butt2_1 {
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: default;
+
+  &:hover {
+    background: var(--color-hover);
+    color: var(--color-fg);
+  }
+}
+
+/* Floating panels (create and delete relationship, query options) are
+   tables framed by corner images; the inner table is the popover. */
+.table:has(> tbody > tr > .frams1) {
+  border: 0;
+  background: transparent;
+
+  > tbody > tr:is(:first-child, :last-child),
+  > tbody > tr > :is(.frams6, .frams8) {
+    display: none;
+  }
+
+  > tbody > tr > .input_tab {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .input_tab > .table {
+    --bs-bg-opacity: 0;
+
+    border-color: var(--color-line-2);
+    background: var(--color-popover);
+    box-shadow: var(--shadow-pop);
+
+    > :not(caption) > * > * {
+      padding: 6px 12px;
+      border-bottom: 0;
+      color: var(--color-fg-2);
+    }
+
+    strong {
+      color: var(--color-fg);
+      font-weight: 600;
+    }
+  }
+}
+
+.bor {
+  width: 10px;
+  height: 10px;
+}
+
+/* The tool rail */
+.designer_header {
+  z-index: 101;
+  width: 100%;
+  position: fixed;
+  margin: 0;
+  color: var(--color-fg-2);
+  font-weight: 500;
+  text-align: center;
+
+  a,
+  span {
+    display: block;
+    float: left;
+    margin: 0;
+    border: 0;
+  }
+
+  a {
+    &.first {
+      margin-right: 1em;
+    }
+
+    &.last {
+      margin-left: 1em;
+    }
+  }
+}
+
+a {
+  &.M_butt_Selected_down_IE,
+  &.M_butt_Selected_down {
+    background-color: var(--color-blue-soft);
+    color: var(--color-blue-text);
+
+    &:hover {
+      background-color: var(--color-blue-tint);
+    }
+  }
+
+  &.M_butt:hover {
+    background-color: var(--color-hover);
+    color: var(--color-fg);
+  }
+}
+
+/* The tables list stays put while the board scrolls under it. The script
+   writes an inline `top`, and `.float-start` when it swaps the list with the
+   tool rail. */
+#layer_menu {
+  z-index: 98;
+  position: fixed;
+  top: var(--board-top) !important;
+  right: var(--board-inset);
+  margin: 8px;
+  padding: 6px;
+  max-block-size: min(500px, 100dvh - var(--board-top) - var(--board-bottom) - 16px);
+  overflow: auto;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-popover);
+  box-shadow: var(--shadow-pop);
+  color: var(--color-fg-2);
+  font-size: var(--text-caption);
+
+  &.float-start {
+    right: auto;
+  }
+}
+
+#layer_upd_relation {
+  position: absolute;
+  left: 637px;
+  top: 224px;
+  z-index: 100;
+}
+
+#layer_new_relation,
+#designer_optionse {
+  position: absolute;
+  left: 636px;
+  top: 85px;
+  z-index: 100;
+  width: 153px;
+}
+
+#layer_menu_sizer {
+  cursor: ew-resize;
+
+  .icon {
+    margin: 0;
+    background: none;
+  }
+}
+
+.panel {
+  position: fixed;
+  top: 60px;
+  right: 0;
+  width: 350px;
+  max-height: 500px;
+  display: none;
+  overflow: auto;
+  padding-top: 34px;
+  z-index: 102;
+}
+
+a {
+  &.trigger {
+    position: fixed;
+    text-decoration: none;
+    top: 60px;
+    right: 0;
+    color: var(--color-fg);
+    padding: 8px 36px 8px 14px;
+    background: var(--color-popover);
+    border: 1px solid var(--color-line-2);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    display: block;
+    z-index: 102;
+
+    &:hover {
+      color: var(--color-fg);
+      background-color: var(--color-tab);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      right: 14px;
+      width: 16px;
+      background: var(--color-fg-2);
+      mask: url("../img/tabler/square-plus.svg") center / 16px no-repeat;
+    }
+  }
+
+  &.active.trigger {
+    z-index: 999;
+
+    &::after {
+      mask-image: url("../img/tabler/square-minus.svg");
+    }
+  }
+}
+
+.toggle_container .block {
+  background-color: var(--color-card-inset);
+  border-top: 1px solid var(--color-line);
+}
+
+#ab {
+  min-width: 300px;
+
+  .ui-accordion-content {
+    padding: 0;
+  }
+}
+
+#foreignkeychk {
+  text-align: left;
+  cursor: pointer;
+}
+
+.side-menu {
+  float: left;
+  position: fixed;
+  width: auto;
+  height: auto;
+  margin: 8px;
+  padding: 4px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-popover);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+  z-index: 50;
+
+  &.right {
+    float: right;
+    right: 0;
+  }
+
+  .hide {
+    display: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    float: none;
+    padding: 5px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    line-height: 1em;
+    color: var(--color-fg-2);
+    font-size: var(--text-caption);
+    text-decoration: none;
+    transition: background-color 0.14s var(--ease-out);
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* The page name: the card's header, which stays put over the board */
+#name-panel {
+  box-sizing: border-box;
+  height: 35px;
+  margin-inline: var(--board-inset);
+  padding: 8px 16px;
+  border-radius: var(--board-radius) var(--board-radius) 0 0;
+  background: var(--color-panel);
+  box-shadow: 0 0 0 1px var(--color-line);
+  color: var(--color-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  text-align: center;
+
+  #saved_state {
+    color: var(--color-fg-3);
+  }
+}
+
+#container-form {
+  width: 100%;
+  position: absolute;
+  left: 0;
+}

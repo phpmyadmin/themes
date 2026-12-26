@@ -1,0 +1,67 @@
+:root {
+  --loading-glyph: url("../img/loading-braille.svg");
+}
+
+/* Select motion in the page, not in the external SVG image. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --loading-glyph: url("../img/loading-braille.svg#spin");
+  }
+}
+
+/* The app uses both themed icons and direct image references for this loader. */
+img[src$="ajax_clock_small.gif"] {
+  content: var(--loading-glyph) / attr(alt);
+}
+
+.ic_ajax_clock_small {
+  background-color: transparent !important;
+}
+
+.spinner-border,
+.spinner-grow {
+  animation: none;
+  border: 0;
+  opacity: 1;
+  background-color: transparent;
+}
+
+/* phpMyAdmin clears the inline background image for non-loading messages.
+   Processing notifications also clear it, but aren't dismissable. */
+.ajax_notification:is(:not(.dismissable), :not([style*="background-image"])):not(:has(> .alert))::before,
+#newCols > .text-center:only-child:has(> br:only-child)::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 0.375rem;
+  vertical-align: -0.2em;
+}
+
+.ic_ajax_clock_small,
+.spinner-border,
+.spinner-grow,
+.ajax_notification:is(:not(.dismissable), :not([style*="background-image"])):not(:has(> .alert))::before,
+#newCols > .text-center:only-child:has(> br:only-child)::before,
+.cEdit .edit_area_loading,
+.cEdit .edit_box_posting,
+.saving_edited_data,
+/* The loading option is the only option without the default selected attribute. */
+#column-select:has(> option[value=""]:only-child:not([selected])) {
+  background-image: var(--loading-glyph);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.cEdit .edit_box_posting {
+  background-position: right center;
+}
+
+.saving_edited_data {
+  background-position: left center;
+}
+
+#column-select:has(> option[value=""]:only-child:not([selected])) {
+  background-position: right 0.625rem center;
+}

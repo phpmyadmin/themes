@@ -1,0 +1,760 @@
+/* Navigation panel: Ranu's left panel. */
+#pma_navigation {
+  width: 264px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  color: var(--color-fg);
+  z-index: 800;
+
+  ul {
+    margin: 0;
+  }
+
+  form {
+    margin: 0;
+    padding: 0;
+    display: inline;
+  }
+
+  select {
+    &#select_server {
+      width: 100%;
+    }
+  }
+
+  div {
+    &.pageselector {
+      text-align: center;
+      margin: 0;
+      margin-left: 0.75em;
+      border-left: 1px solid var(--color-line);
+    }
+  }
+
+  #pmalogo,
+  #serverChoice,
+  #navipanellinks,
+  #databaseList,
+  div.pageselector.dbselector {
+    text-align: center;
+    padding: 5px 12px 0;
+    border: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* The phpMyAdmin logo in a 48px row level with the toolbar. phpMyAdmin
+     points the image at a PNG; padding pushes it out so the SVG lockup shows. */
+  #pmalogo {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 12px 0 18px;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    #imgpmalogo {
+      box-sizing: border-box;
+      width: 141px;
+      height: 28px;
+      padding-left: 141px;
+      overflow: hidden;
+      background: var(--cx-logo) no-repeat 0 0 / contain;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+
+  #navipanellinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 12px 6px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: var(--radius-md);
+      background: var(--color-field);
+      transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+      &:hover {
+        background: var(--color-field-hover);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        &:active {
+          scale: 0.97;
+        }
+      }
+    }
+  }
+
+  #navipanellinks .icon {
+    margin: 0;
+  }
+
+  #recentTable,
+  #favoriteTable {
+    width: 200px;
+  }
+
+  #serverChoice select {
+    width: 80%;
+  }
+}
+
+#pma_navigation_header {
+  overflow: hidden;
+}
+
+#pma_navigation_content {
+  width: inherit;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  background-color: var(--color-panel);
+
+  > img.throbber {
+    display: none;
+    margin: 0.3em auto 0;
+  }
+}
+
+/* phpMyAdmin sets the outer width to zero on close. Keep its layout and
+   resize measurements immediate; slide only the painted panel. */
+#pma_navigation[style*="width: 0px"] {
+  > #pma_navigation_content,
+  > #pma_navigation_resizer {
+    visibility: hidden;
+  }
+
+  > #pma_navigation_content {
+    pointer-events: none;
+  }
+
+  /* phpMyAdmin includes the resize handle in both fixed layout offsets. */
+  ~ #floating_menubar,
+  ~ #pma_console_container #pma_console {
+    margin-inline-start: 0 !important;
+  }
+
+  ~ #pma_console_container {
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #pma_navigation_content {
+    --sidebar-slide-duration: 180ms;
+
+    transition: translate var(--sidebar-slide-duration) var(--ease-out);
+  }
+
+  #pma_navigation[style*="width: 0px"] > #pma_navigation_content {
+    translate: -100%;
+    /* Retain the last open width until the slide is offscreen. */
+    transition:
+      translate var(--sidebar-slide-duration) var(--ease-out),
+      width 0s var(--sidebar-slide-duration),
+      visibility 0s var(--sidebar-slide-duration);
+
+    &:dir(rtl) {
+      translate: 100%;
+    }
+  }
+}
+
+#pma_navigation_select_database {
+  text-align: left;
+  padding: 0 0 0;
+  border: 0;
+  margin: 0;
+}
+
+#pma_navigation_db_select {
+  margin-top: 0.5em;
+  margin-left: 0.75em;
+
+  select {
+    background-color: var(--color-field);
+    border-radius: var(--radius-md);
+    border: 0;
+    color: var(--color-fg);
+    padding: 6px 10px;
+    margin: 0 0 0;
+    width: 92%;
+  }
+}
+
+#pma_navigation_tree_content {
+  width: 100%;
+  overflow: hidden;
+  overflow-y: auto;
+  position: absolute;
+  height: 100%;
+  /* The row gutter sits inside the scroller, so the scrollbar runs along the
+     panel's edge. */
+  padding-inline-end: 8px;
+}
+
+#pma_navigation_tree {
+  margin-inline-start: 8px;
+  overflow: hidden;
+  color: var(--color-fg-2);
+  height: 74%;
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+
+  > :not(#pma_navigation_tree_content) {
+    margin-inline-end: 8px;
+  }
+
+  a {
+    color: var(--color-fg-2);
+    padding-left: 0;
+    transition: color 0.14s var(--ease-out);
+
+    &:hover {
+      color: var(--color-fg);
+    }
+  }
+
+  ul {
+    clear: both;
+    padding: 0;
+    list-style-type: none;
+    margin: 0;
+
+    ul {
+      position: relative;
+    }
+  }
+
+  /* A row is its item's first 28px, above any expanded children. It is made
+     of: the expander's and the icon's 20px columns; the label, whose link
+     covers the row; phpMyAdmin's empty `.clearfloat`, which paints the fill;
+     and `::before`, which keeps a long name's ellipsis off the row's end.
+     Labels stay inline and unclipped themselves: navigation.js compares their
+     width with the item's to show a long name in full. */
+  li:not(.fast_filter, #navigation_controls_outer) {
+    position: relative;
+    isolation: isolate;
+    margin: 0 0 1px;
+    overflow: clip;
+    color: var(--color-fg-2);
+    line-height: 28px;
+    text-overflow: ellipsis;
+
+    &::before {
+      content: "";
+      float: right;
+      width: 8px;
+      height: 28px;
+    }
+
+    > .clearfloat {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 28px;
+      border-radius: var(--radius-md);
+    }
+
+    > .fst-italic {
+      overflow: clip;
+      text-overflow: ellipsis;
+    }
+
+    > a::after,
+    > .fst-italic > a::after,
+    &.navGroup > .block > .expander::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 28px;
+    }
+
+    /* Keyboard focus rings the row the link covers, drawn inside it, as the
+       item clips its overflow. */
+    > a:focus-visible,
+    > .fst-italic > a:focus-visible {
+      outline: none;
+
+      &::after {
+        border-radius: var(--radius-md);
+        box-shadow: inset 0 0 0 2px var(--color-blue-text);
+      }
+    }
+
+    .block a:focus-visible {
+      outline-offset: -4px;
+      border-radius: var(--radius-md);
+    }
+
+    /* The open item is Ranu's selected row: solid blue, white label. */
+    &.selected {
+      > a:focus-visible::after,
+      > .fst-italic > a:focus-visible::after {
+        box-shadow: inset 0 0 0 2px var(--color-on-accent);
+      }
+
+      > .clearfloat {
+        background: var(--color-blue);
+      }
+
+      > a,
+      > .fst-italic > a,
+      > div.block a {
+        color: var(--color-on-accent);
+      }
+
+      > .icon,
+      > a > .icon,
+      > div.block .icon,
+      > .fst-italic > div.block .icon {
+        background-color: var(--color-on-accent) !important;
+      }
+    }
+
+    /* Hide, and a database's Show hidden items, at the row's end */
+    .navItemControls,
+    .dbItemControls {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      z-index: 1;
+
+      a {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: var(--radius-sm);
+      }
+
+      .icon {
+        margin: 0;
+        background-color: var(--color-fg-3);
+      }
+
+      a:hover .icon {
+        background-color: var(--color-fg);
+      }
+    }
+
+    .navItemControls {
+      display: none;
+    }
+
+    &:has(> .dbItemControls)::before {
+      width: 30px;
+    }
+
+    &.selected > .navItemControls .icon,
+    &.selected > .fst-italic > .navItemControls .icon {
+      background-color: var(--color-on-accent);
+    }
+  }
+
+  /* phpMyAdmin marks only rows without open children as hovered; every row
+     answers here, unless the pointer is on one of its children. Like all row
+     hovers it is instant: the pointer crosses many on its way. */
+  @media (hover: hover) {
+    li:not(.fast_filter, #navigation_controls_outer):hover:not(:has(> .list_container:hover)) {
+      &:not(.selected) {
+        color: var(--color-fg);
+
+        > .clearfloat {
+          background: var(--color-hover);
+        }
+
+        > a,
+        > .fst-italic > a {
+          color: var(--color-fg);
+        }
+      }
+
+      > .navItemControls,
+      > .fst-italic > .navItemControls {
+        display: block;
+      }
+
+      &:has(> .navItemControls, > .fst-italic > .navItemControls)::before {
+        width: 30px;
+      }
+    }
+  }
+
+  @media (hover: none) {
+    li.activePointer {
+      > .navItemControls,
+      > .fst-italic > .navItemControls {
+        display: block;
+      }
+
+      &::before {
+        width: 30px;
+      }
+    }
+  }
+
+  li {
+    white-space: nowrap;
+    clear: both;
+    min-height: 16px;
+  }
+
+  img {
+    margin: 0;
+  }
+
+  i {
+    display: block;
+  }
+
+  div {
+    &.block {
+      display: flex;
+      width: 20px;
+      height: 28px;
+      margin-left: 2px;
+      float: left;
+
+      &.second {
+        margin-left: 0;
+        margin-right: 6px;
+      }
+
+      &.double {
+        width: 40px;
+      }
+
+      /* Ranu's tree shows depth by indent alone, without connector lines. */
+      i,
+      b {
+        display: none;
+      }
+
+      a,
+      u {
+        flex: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      /* Above the label's link, which covers the row. Some expanders carry
+         `.container`, which Bootstrap pads. */
+      a {
+        position: relative;
+        z-index: 1;
+        padding: 0;
+      }
+
+      .icon {
+        margin: 0;
+      }
+    }
+
+    /* A non-breaking space follows a group's icon. */
+    &.fst-italic > .block.second {
+      margin-right: 2px;
+    }
+  }
+
+  /* A group's name is no link, so its expander covers the row. */
+  li.navGroup > .block > .expander {
+    position: static;
+  }
+
+  @media (hover: hover) {
+    li:not(.selected) > .block > .expander:hover .icon {
+      background-color: var(--color-fg);
+    }
+  }
+
+  .list_container {
+    padding: 1px 0 0 16px;
+
+    li.last.database {
+      /* Revert the effect of the rule that is applied on all the tree */
+      margin-bottom: 0 !important;
+    }
+  }
+
+  /* A long list's filter and pages take the width of its rows. */
+  li.fast_filter:not(.db_fast_filter) {
+    margin: 0;
+    padding: 3px 0 4px;
+    line-height: 1.5;
+  }
+
+  .list_container div.pageselector {
+    margin: 0 0 4px;
+    border: 0;
+    line-height: 1.5;
+  }
+}
+
+/* Fast filter: Ranu's filled search field, its clear key inside the
+   field's right edge as the same X glyph dialogs close with. */
+li.fast_filter {
+  padding: 4px 12px 4px 0.75em;
+  margin-left: 0.75em;
+  list-style: none;
+
+  .input-group {
+    position: relative;
+  }
+
+  input {
+    width: 100%;
+    height: 28px;
+    padding-right: 28px;
+    font-size: 13px;
+    border-radius: var(--radius-md) !important;
+  }
+
+  .input-group > .searchClauseClear {
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    z-index: 5;
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--color-fg-3);
+    font-size: 0;
+    translate: 0 -50%;
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 12px;
+      height: 12px;
+      margin: auto;
+      background: currentColor;
+      mask: url("../img/tabler/x.svg") center / contain no-repeat;
+    }
+
+    &:hover {
+      background: var(--color-hover);
+      color: var(--color-fg);
+    }
+  }
+
+  /* Nothing to clear while the field is empty. */
+  .input-group:has(> .searchClause:placeholder-shown) > .searchClauseClear {
+    display: none;
+  }
+
+  &.db_fast_filter {
+    border: 0;
+    margin-left: 0;
+  }
+}
+
+#navigation_controls_outer {
+  min-height: 21px !important;
+
+  &.activePointer {
+    background-color: transparent !important;
+  }
+}
+
+#navigation_controls {
+  float: right;
+  display: flex;
+  gap: 2px;
+  padding-right: 12px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      background: var(--color-hover);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+  }
+
+  .icon {
+    margin: 0;
+  }
+}
+
+/* Resize handler */
+#pma_navigation_resizer {
+  width: 1px !important;
+  height: 100%;
+  background-color: var(--color-line);
+  cursor: col-resize;
+  position: fixed;
+  top: 0;
+  left: 264px;
+  z-index: 801;
+}
+
+#ranu_mobile_navigation_toggle {
+  display: none;
+}
+
+/* phpMyAdmin updates the native toggle's arrow text and title on resize. */
+#pma_navigation_collapser,
+#ranu_mobile_navigation_toggle {
+  width: 26px;
+  height: 26px;
+  margin: 11px 0 0 8px;
+  color: var(--color-fg-2);
+  background: transparent;
+  font-size: 0;
+  position: fixed;
+  top: 0;
+  left: 264px;
+  cursor: pointer;
+  z-index: 800;
+  border-radius: var(--radius-md);
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+    background: currentColor;
+    mask: url("../img/tabler/layout-sidebar.svg") center / contain no-repeat;
+  }
+
+  &:dir(rtl)::before {
+    scale: -1 1;
+  }
+
+  &:hover {
+    background: var(--color-hover);
+    color: var(--color-fg);
+  }
+}
+
+/* Quick warp links */
+.pma_quick_warp {
+  margin-top: 5px;
+  margin-left: 2px;
+  position: relative;
+
+  .drop_list {
+    float: left;
+    margin-left: 3px;
+    padding: 2px 0;
+
+    /* Keep the upstream hover fallback when the optional script isn't loaded. */
+    &:has(> .drop_button[aria-expanded="true"]),
+    &:not(:has(> .drop_button[aria-expanded])):is(:hover, :focus-within) {
+      > .drop_button {
+        background: var(--color-hover);
+      }
+
+      > ul {
+        display: block;
+      }
+    }
+
+    ul {
+      position: absolute;
+      margin: 0;
+      padding: 4px;
+      overflow: hidden;
+      overflow-y: auto;
+      list-style: none;
+      background: var(--color-popover);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-pop);
+      top: 100%;
+      left: 3px;
+      right: 0;
+      display: none;
+      z-index: 802;
+    }
+
+    li {
+      white-space: nowrap;
+      padding: 0;
+      border-radius: 6px;
+
+      img {
+        vertical-align: sub;
+      }
+
+      &:hover {
+        background: var(--color-hover);
+      }
+    }
+
+    a {
+      display: block;
+      overflow: hidden;
+      padding: 0 8px;
+      color: var(--color-fg);
+      font-size: 13px;
+      line-height: 28px;
+      text-overflow: ellipsis;
+
+      &.favorite_table_anchor {
+        clear: left;
+        float: left;
+        padding: 0.1em 0.3em 0;
+      }
+    }
+  }
+
+  .drop_button {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 0.625rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-field);
+    color: var(--color-fg-2);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
